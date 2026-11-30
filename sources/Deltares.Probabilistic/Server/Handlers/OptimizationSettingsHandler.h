@@ -73,7 +73,7 @@ namespace Deltares::Server
             else if (property_ == "elite_count") return settings->generation_counters.elite_count;
             else if (property_ == "population_count") return settings->generation_counters.population_count;
             else if (property_ == "stop_after_non_improving_generations") return settings->generation_counters.stop_after_non_improving_generations;
-            else if (property_ == "seed") return settings->random_settings.Seed;
+            else if (property_ == "seed") return settings->Seed;
             else if (property_ == "cross_over_fractions_count" || property_ == "mutation_fractions_count") return 3;
             else return DerivedObjectHandler::GetIntValue(settings, property_);
         }
@@ -87,7 +87,7 @@ namespace Deltares::Server
             else if (property_ == "elite_count") settings->generation_counters.elite_count = value;
             else if (property_ == "population_count") settings->generation_counters.population_count = value;
             else if (property_ == "stop_after_non_improving_generations") settings->generation_counters.stop_after_non_improving_generations = value;
-            else if (property_ == "seed") settings->random_settings.Seed = value;
+            else if (property_ == "seed") settings->Seed = value;
             else DerivedObjectHandler::SetIntValue(settings, property_, value);
         }
 
