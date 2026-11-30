@@ -23,9 +23,7 @@
 #include <string>
 
 #include "DerivedObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/CombinedLimitStateFunction.h"
-
 
 namespace Deltares::Server
 {
@@ -35,9 +33,9 @@ namespace Deltares::Server
     class CombinedLimitStateFunctionHandler : public DerivedObjectHandler<Reliability::CombinedLimitStateFunction, Reliability::LimitStateFunction>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::CombinedLimitStateFunction;
+            return "combined_limit_state_function";
         }
 
         int GetIntValue(const std::shared_ptr<Reliability::CombinedLimitStateFunction>& limitStateFunction, const std::string& property_) override

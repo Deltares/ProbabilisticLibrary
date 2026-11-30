@@ -36,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::LengthEffectProject;
+            return "length_effect_project";
         }
 
         double GetValue(const std::shared_ptr<Reliability::LengthEffectProject>& project, const std::string& property_) override

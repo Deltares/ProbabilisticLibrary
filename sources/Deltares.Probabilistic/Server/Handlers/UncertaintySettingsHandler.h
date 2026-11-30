@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Uncertainty/SettingsS.h"
 
 namespace Deltares::Server
@@ -34,9 +33,9 @@ namespace Deltares::Server
     class UncertaintySettingsHandler : public DerivedObjectHandler<Uncertainty::SettingsS, Models::ModelProjectSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::UncertaintySettings;
+            return "uncertainty_settings";
         }
 
         double GetValue(const std::shared_ptr<Uncertainty::SettingsS>& settings, const std::string& property_) override

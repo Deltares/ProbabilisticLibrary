@@ -28,7 +28,6 @@
 #include "ModelParameterHandler.h"
 #include "StoredObjectHandler.h"
 #include "ValidationReportHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Model/ModelProject.h"
 
 namespace Deltares::Server
@@ -39,9 +38,9 @@ namespace Deltares::Server
     class ModelProjectHandler : public StoredObjectHandler<Models::ModelProject>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::Project;
+            return "project";
         }
 
         int GetIdValue(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_) override

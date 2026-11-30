@@ -20,6 +20,8 @@
 // All rights reserved.
 //
 #pragma once
+#include <string>
+#include <vector>
 
 namespace Deltares::Probabilistic::Test
 {
@@ -34,6 +36,8 @@ namespace Deltares::Probabilistic::Test
         static void TestSettings();
         static void TestProjectEntries();
         static void TestCreateDestroyAllEntries();
+    private:
+        static std::vector<std::string> GetAllEntries();
     };
 }
 

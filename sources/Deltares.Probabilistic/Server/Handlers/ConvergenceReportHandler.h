@@ -23,7 +23,6 @@
 
 #include <string>
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/ConvergenceReport.h"
 
 namespace Deltares::Server
@@ -35,9 +34,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ConvergenceReport;
+            return "convergence_report";
         }
 
         double GetValue(const std::shared_ptr<Reliability::ConvergenceReport>& convergence_report, const std::string& property_) override

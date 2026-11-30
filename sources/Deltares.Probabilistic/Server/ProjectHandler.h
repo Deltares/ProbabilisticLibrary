@@ -25,7 +25,6 @@
 #include <mutex>
 
 #include "BaseHandler.h"
-#include "ProjectEntries.h"
 #include "../Reliability/ReliabilityProject.h"
 #include "../Model/RunProject.h"
 
@@ -118,7 +117,7 @@ namespace Deltares::Server
         SensitivityProjectHandler sensitivityProjectHandler;
         UncertaintyProjectHandler uncertaintyProjectHandler;
 
-        std::unordered_map<ObjectType, ObjectHandler*> handlers;
+        std::unordered_map<std::string, ObjectHandler*> handlers;
 
         void DestroyObjects();
     };

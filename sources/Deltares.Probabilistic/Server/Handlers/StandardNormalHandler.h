@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Statistics/StandardNormal.h"
 #include "../../Statistics/ProbabilityValue.h"
 
@@ -36,9 +35,10 @@ namespace Deltares::Server
     class StandardNormalHandler : public StoredObjectHandler<Statistics::ProbabilityValue>
     {
     public:
-        ObjectType GetObjectType() override
+
+        std::string GetIdentifier() override
         {
-            return ObjectType::StandardNormal;
+            return "standard_normal";
         }
 
         double GetValue(int id, const std::string& property_) override

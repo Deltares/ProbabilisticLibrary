@@ -26,7 +26,6 @@
 #include "LimitStateFunctionHandler.h"
 #include "DesignPointHandler.h"
 #include "ReliabilitySettingsHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/ReliabilityProject.h"
 
 namespace Deltares::Server
@@ -37,9 +36,9 @@ namespace Deltares::Server
     class ReliabilityProjectHandler : public DerivedObjectHandler<Reliability::ReliabilityProject, Models::ModelProject>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::Project;
+            return "project";
         }
 
         int GetIdValue(const std::shared_ptr<Reliability::ReliabilityProject>& project, const std::string& property_) override

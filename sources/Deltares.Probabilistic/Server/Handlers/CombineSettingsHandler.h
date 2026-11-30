@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Combine/CombineSettings.h"
 
 namespace Deltares::Server
@@ -34,9 +33,9 @@ namespace Deltares::Server
     class CombineSettingsHandler : public StoredObjectHandler<Reliability::CombineSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::CombineSettings;
+            return "combine_settings";
         }
 
         std::string GetStringValue(const std::shared_ptr<Reliability::CombineSettings>& settings, const std::string& property_) override

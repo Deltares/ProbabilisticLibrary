@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/LimitStateFunction.h"
 
 namespace Deltares::Server
@@ -34,9 +33,9 @@ namespace Deltares::Server
     class LimitStateFunctionHandler : public StoredObjectHandler<Reliability::LimitStateFunction>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::LimitStateFunction;
+            return "limit_state_function";
         }
 
         double GetValue(const std::shared_ptr<Reliability::LimitStateFunction>& limitStateFunction, const std::string& property_) override

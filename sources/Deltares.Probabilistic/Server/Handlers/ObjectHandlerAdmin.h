@@ -23,17 +23,18 @@
 
 #include <mutex>
 #include <unordered_map>
-#include "../ProjectEntries.h"
 
 namespace Deltares::Server
 {
+    class ObjectHandler;
+
     class ObjectHandlerAdmin
     {
     private:
         int new_id = 0;
         std::mutex mtx;
 
-        std::unordered_map<int, ObjectType> types;
+        std::unordered_map<int, ObjectHandler*> handlers;
 
     public:
 
@@ -45,41 +46,41 @@ namespace Deltares::Server
             return new_id;
         }
 
-        void RegisterType(int id, ObjectType objectType)
+        void RegisterType(int id, ObjectHandler* objectType)
         {
             std::lock_guard lock(mtx);
 
-            types[id] = objectType;
+            handlers[id] = objectType;
         }
 
-        ObjectType GetObjectType(int id)
+        ObjectHandler* GetObjectHandler(int id)
         {
-            return types[id];
+            return handlers[id];
         }
 
         void Remove(int id)
         {
             std::lock_guard lock(mtx);
 
-            types.erase(id);
+            handlers.erase(id);
         }
 
         bool Contains(int id)
         {
-            const auto it = types.find(id);
-            if (it == types.end()) return false;
+            const auto it = handlers.find(id);
+            if (it == handlers.end()) return false;
 
             return true;
         }
 
         bool IsEmpty() const
         {
-            return types.empty();
+            return handlers.empty();
         }
 
         int GetSize() const
         {
-            return static_cast<int>(types.size());
+            return static_cast<int>(handlers.size());
         }
     };
 }

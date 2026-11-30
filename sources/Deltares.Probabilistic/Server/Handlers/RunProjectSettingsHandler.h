@@ -23,7 +23,6 @@
 #include <string>
 
 #include "DerivedObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Model/RunProjectSettings.h"
 
 namespace Deltares::Server
@@ -34,9 +33,9 @@ namespace Deltares::Server
     class RunProjectSettingsHandler : public DerivedObjectHandler<Models::RunProjectSettings, Models::ModelProjectSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::RunProjectSettings;
+            return "run_project_settings";
         }
 
         std::string GetStringValue(const std::shared_ptr<Models::RunProjectSettings>& settings, const std::string& property_) override

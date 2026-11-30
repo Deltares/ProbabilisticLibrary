@@ -36,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ContributingStochast;
+            return "contributing_stochast";
         }
 
         double GetValue(const std::shared_ptr<Statistics::ContributingStochast>& contributingStochast, const std::string& property_) override

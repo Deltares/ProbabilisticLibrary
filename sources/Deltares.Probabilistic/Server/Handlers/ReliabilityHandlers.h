@@ -38,14 +38,12 @@
 #include "ReliabilitySettingsHandler.h"
 #include "StatisticsHandlers.h"
 
-#include "../ProjectEntries.h"
-
 namespace Deltares::Server
 {
     class ReliabilityHandlers
     {
     public:
-        void InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers, StatisticsHandlers* statisticsHandlers);
+        void InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers, StatisticsHandlers* statisticsHandlers);
 
         FragilityCurveHandler fragilityCurveHandler;
         DesignPointHandler designPointHandler;

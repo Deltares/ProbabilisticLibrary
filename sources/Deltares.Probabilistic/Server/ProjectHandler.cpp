@@ -30,7 +30,7 @@ namespace Deltares::Server
 
     bool ProjectHandler::CanHandle(const std::string& object_type_string)
     {
-        return ProjectEntries::CanHandle(object_type_string);
+        return handlers.contains(object_type_string);
     }
 
     int ProjectHandler::GetNewId()
@@ -40,13 +40,17 @@ namespace Deltares::Server
 
     int ProjectHandler::Create(const std::string& object_type_string)
     {
+        if (!CanHandle(object_type_string))
+        {
+            throw Reliability::ProbabilisticLibraryException("type not supported: " + object_type_string);
+        }
+
         if (isMultiThread)
         {
             DestroyObjects();
         }
 
-        ObjectType object_type = ProjectEntries::GetType(object_type_string);
-        return handlers[object_type]->Create();
+        return handlers[object_type_string]->Create();
     }
 
     void ProjectHandler::Destroy(int id)
@@ -69,8 +73,7 @@ namespace Deltares::Server
         {
             if (admin.Contains(id))
             {
-                ObjectType objectType = admin.GetObjectType(id);
-                handlers[objectType]->Destroy(id);
+                admin.GetObjectHandler(id)->Destroy(id);
             }
         }
     }
@@ -85,8 +88,7 @@ namespace Deltares::Server
             {
                 if (admin.Contains(id))
                 {
-                    ObjectType objectType = admin.GetObjectType(id);
-                    handlers[objectType]->Destroy(id);
+                    admin.GetObjectHandler(id)->Destroy(id);
                 }
             }
 
@@ -101,86 +103,72 @@ namespace Deltares::Server
 
     double ProjectHandler::GetValue(int id, const std::string& property_)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetValue(id, property_);
+        return admin.GetObjectHandler(id)->GetValue(id, property_);
     }
 
     void ProjectHandler::SetValue(int id, const std::string& property_, double value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetValue(id, property_, value);
+        admin.GetObjectHandler(id)->SetValue(id, property_, value);
     }
 
     std::string ProjectHandler::GetStringValue(int id, const std::string& property_)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetStringValue(id, property_);
+        return admin.GetObjectHandler(id)->GetStringValue(id, property_);
     }
 
     void ProjectHandler::SetStringValue(int id, const std::string& property_, const std::string& value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetStringValue(id, property_, value);
+        admin.GetObjectHandler(id)->SetStringValue(id, property_, value);
     }
 
     int ProjectHandler::GetIntValue(int id, const std::string& property_)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetIntValue(id, property_);
+        return admin.GetObjectHandler(id)->GetIntValue(id, property_);
     }
 
     int ProjectHandler::GetIdValue(int id, const std::string& property_)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetIdValue(id, property_);
+        return admin.GetObjectHandler(id)->GetIdValue(id, property_);
     }
 
     void ProjectHandler::SetIntValue(int id, const std::string& property_, int value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetIntValue(id, property_, value);
+        admin.GetObjectHandler(id)->SetIntValue(id, property_, value);
     }
 
     bool ProjectHandler::GetBoolValue(int id, const std::string& property_)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetBoolValue(id, property_);
+        return admin.GetObjectHandler(id)->GetBoolValue(id, property_);
     }
 
     void ProjectHandler::SetBoolValue(int id, const std::string& property_, bool value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetBoolValue(id, property_, value);
+        admin.GetObjectHandler(id)->SetBoolValue(id, property_, value);
     }
 
     double ProjectHandler::GetIntArgValue(int id1, int id2, const std::string& property_)
     {
-        ObjectType objectType = admin.GetObjectType(id1);
-        return handlers[objectType]->GetIntArgValue(id1, id2, property_);
+        return admin.GetObjectHandler(id1)->GetIntArgValue(id1, id2, property_);
     }
 
     void ProjectHandler::SetIntArgValue(int id1, int id2, const std::string& property_, double value)
     {
-        ObjectType objectType = admin.GetObjectType(id1);
-        return handlers[objectType]->SetIntArgValue(id1, id2, property_, value);
+        return admin.GetObjectHandler(id1)->SetIntArgValue(id1, id2, property_, value);
     }
 
     int ProjectHandler::GetIndexedIntValue(int id, const std::string& property_, int index)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetIndexedIntValue(id, property_, index);
+        return admin.GetObjectHandler(id)->GetIndexedIntValue(id, property_, index);
     }
 
     int ProjectHandler::GetIndexedIdValue(int id, const std::string& property_, int index)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetIndexedIdValue(id, property_, index);
+        return admin.GetObjectHandler(id)->GetIndexedIdValue(id, property_, index);
     }
 
     void ProjectHandler::SetArrayValue(int id, const std::string& property_, double* values, int size)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetArrayValue(id, property_, values, size);
+        admin.GetObjectHandler(id)->SetArrayValue(id, property_, values, size);
     }
 
     std::vector<int> ProjectHandler::GetArrayIntValue(int id, const std::string& property_)
@@ -190,26 +178,22 @@ namespace Deltares::Server
 
     void ProjectHandler::SetArrayIntValue(int id, const std::string& property_, int* values, int size)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetArrayIntValue(id, property_, values, size);
+        admin.GetObjectHandler(id)->SetArrayIntValue(id, property_, values, size);
     }
 
     double ProjectHandler::GetArgValue(int id, const std::string& property_, double argument)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetArgValue(id, property_, argument);
+        return admin.GetObjectHandler(id)->GetArgValue(id, property_, argument);
     }
 
     void ProjectHandler::SetArgValue(int id, const std::string& property_, double argument, double value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetArgValue(id, property_, argument, value);
+        admin.GetObjectHandler(id)->SetArgValue(id, property_, argument, value);
     }
 
     double ProjectHandler::GetIndexedValue(int id, const std::string& property_, int index)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetIndexedValue(id, property_, index);
+        return admin.GetObjectHandler(id)->GetIndexedValue(id, property_, index);
     }
 
     void ProjectHandler::SetIndexedValue(int id, const std::string& property_, int index, double value)
@@ -219,62 +203,52 @@ namespace Deltares::Server
 
     double ProjectHandler::GetIndexedIndexedValue(int id, const std::string& property_, int index1, int index2)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->GetIndexedIndexedValue(id, property_, index1, index2);
+        return admin.GetObjectHandler(id)->GetIndexedIndexedValue(id, property_, index1, index2);
     }
 
     void ProjectHandler::SetIndexedIndexedValue(int id, const std::string& property_, int index1, int index2, double value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->SetIndexedIndexedValue(id, property_, index1, index2, value);
+        return admin.GetObjectHandler(id)->SetIndexedIndexedValue(id, property_, index1, index2, value);
     }
 
     void ProjectHandler::SetIndexedIndexedIntValue(int id, const std::string& property_, int index1, int index2, int value)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        return handlers[objectType]->SetIndexedIndexedIntValue(id, property_, index1, index2, value);
+        return admin.GetObjectHandler(id)->SetIndexedIndexedIntValue(id, property_, index1, index2, value);
     }
 
     void ProjectHandler::Execute(int id, const std::string& method_)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->Execute(id, method_);
+        admin.GetObjectHandler(id)->Execute(id, method_);
     }
 
     void ProjectHandler::SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetProgressCallBacks(id, progress, detailed, textual);
+        admin.GetObjectHandler(id)->SetProgressCallBacks(id, progress, detailed, textual);
     }
 
     void ProjectHandler::SetCallBack(int id, const std::string& property_, Models::ZValuesCallBack callback)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetCallBack(id, property_, callback);
+        admin.GetObjectHandler(id)->SetCallBack(id, property_, callback);
     }
 
     void ProjectHandler::SetMultipleCallBack(int id, const std::string& property_, Models::ZValuesMultipleCallBack callback)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetMultipleCallBack(id, property_, callback);
+        admin.GetObjectHandler(id)->SetMultipleCallBack(id, property_, callback);
     }
 
     void ProjectHandler::SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callback)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetEmptyCallBack(id, property_, callback);
+        admin.GetObjectHandler(id)->SetEmptyCallBack(id, property_, callback);
     }
 
     void ProjectHandler::SetModelSampleCallBack(int id, const std::string& property_, Models::ModelSampleCallback callback)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetModelSampleCallBack(id, property_, callback);
+        admin.GetObjectHandler(id)->SetModelSampleCallBack(id, property_, callback);
     }
 
     void ProjectHandler::SetMultipleModelSampleCallBack(int id, const std::string& property_, Models::MultipleModelSampleCallback callback)
     {
-        ObjectType objectType = admin.GetObjectType(id);
-        handlers[objectType]->SetMultipleModelSampleCallBack(id, property_, callback);
+        admin.GetObjectHandler(id)->SetMultipleModelSampleCallBack(id, property_, callback);
     }
 
     int ProjectHandler::GetStatus(const std::string& command) const
@@ -288,10 +262,12 @@ namespace Deltares::Server
 
     void ProjectHandler::InitializeHandlers()
     {
-        modelHandlers.InitializeHandlers(handlers);
-        statisticsHandlers.InitializeHandlers(handlers, &modelHandlers);
-        reliabilityHandlers.InitializeHandlers(handlers, &modelHandlers, &statisticsHandlers);
-        optimizationHandlers.InitializeHandlers(handlers, &modelHandlers);
+        std::vector<ObjectHandler*> newHandlers;
+
+        modelHandlers.InitializeHandlers(newHandlers);
+        statisticsHandlers.InitializeHandlers(newHandlers, &modelHandlers);
+        reliabilityHandlers.InitializeHandlers(newHandlers, &modelHandlers, &statisticsHandlers);
+        optimizationHandlers.InitializeHandlers(newHandlers, &modelHandlers);
 
         reliabilityHandlers.fragilityCurveHandler.designPointIdCallback = [this](const std::shared_ptr<Reliability::DesignPoint>& designPoint) {return this->reliabilityHandlers.designPointHandler.GetObjectId(designPoint); };
 
@@ -335,17 +311,18 @@ namespace Deltares::Server
         optimizationHandlers.optimizationProjectHandler.SetBaseHandler(&statisticsHandlers.modelProjectHandler);
         optimizationHandlers.optimizationSettingsHandler.SetBaseHandler(&statisticsHandlers.modelProjectSettingsHandler);
 
-        handlers[ObjectType::UncertaintyResult] = &uncertaintyResultHandler;
-        handlers[ObjectType::SensitivityResult] = &sensitivityResultHandler;
-        handlers[ObjectType::SensitivityValue] = &sensitivityValueHandler;
-        handlers[ObjectType::SensitivitySettings] = &sensitivitySettingsHandler;
-        handlers[ObjectType::UncertaintySettings] = &uncertaintySettingsHandler;
-        handlers[ObjectType::SensitivityProject] = &sensitivityProjectHandler;
-        handlers[ObjectType::UncertaintyProject] = &uncertaintyProjectHandler;
+        newHandlers.push_back(&uncertaintyResultHandler);
+        newHandlers.push_back(&sensitivityResultHandler);
+        newHandlers.push_back(&sensitivityValueHandler);
+        newHandlers.push_back(&sensitivitySettingsHandler);
+        newHandlers.push_back(&uncertaintySettingsHandler);
+        newHandlers.push_back(&sensitivityProjectHandler);
+        newHandlers.push_back(&uncertaintyProjectHandler);
 
-        for (const auto& [objectType, handler] : handlers)
+        for (auto* handler : newHandlers)
         {
             handler->SetAdmin(&this->admin);
+            handlers[handler->GetIdentifier()] = handler;
         }
     }
 

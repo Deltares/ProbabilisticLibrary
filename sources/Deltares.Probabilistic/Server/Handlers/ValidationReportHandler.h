@@ -25,7 +25,6 @@
 
 #include "MessageHandler.h"
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Logging/ValidationReport.h"
 
 namespace Deltares::Server
@@ -37,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ValidationReport;
+            return "validation_report";
         }
 
         int GetIntValue(const std::shared_ptr<Logging::ValidationReport>& validationReport, const std::string& property_) override

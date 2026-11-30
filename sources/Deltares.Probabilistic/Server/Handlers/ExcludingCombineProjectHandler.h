@@ -38,9 +38,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ExcludingCombineProject;
+            return "excluding_combine_project";
         }
 
         bool GetBoolValue(const std::shared_ptr<Reliability::ExcludingCombineProject>& project, const std::string& property_) override

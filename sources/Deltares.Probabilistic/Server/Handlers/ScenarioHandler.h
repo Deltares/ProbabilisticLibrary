@@ -36,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::Scenario;
+            return "scenario";
         }
 
         double GetValue(const std::shared_ptr<Statistics::Scenario>& scenario, const std::string& property_) override

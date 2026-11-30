@@ -25,7 +25,6 @@
 
 #include "BaseCorrelationMatrixHandler.h"
 #include "CombineSettingsHandler.h"
-#include "BaseCorrelationMatrixHandler.h"
 #include "DesignPointHandler.h"
 #include "SelfCorrelationMatrixHandler.h"
 #include "StoredObjectHandler.h"
@@ -40,9 +39,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::CombineProject;
+            return "combine_project";
         }
 
         bool GetBoolValue(const std::shared_ptr<Reliability::CombineProject>& project, const std::string& property_) override

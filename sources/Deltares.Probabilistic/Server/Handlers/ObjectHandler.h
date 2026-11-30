@@ -38,6 +38,7 @@ namespace Deltares::Server
         virtual ~ObjectHandler() = default;
         virtual void SetAdmin(ObjectHandlerAdmin* admin) { }
 
+        virtual std::string GetIdentifier() { return "unknown"; }
         virtual int Create() { return -1; }
         virtual void Destroy(int id) {}
         virtual double GetValue(int id, const std::string& property_) { return 0; }

@@ -34,9 +34,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::HistogramValue;
+            return "histogram_value";
         }
 
         double GetValue(const std::shared_ptr<Statistics::HistogramValue>& histogramValue, const std::string& property_) override

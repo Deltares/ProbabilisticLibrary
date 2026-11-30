@@ -40,9 +40,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::DesignPoint;
+            return "design_point";
         }
 
         double GetValue(const std::shared_ptr<Reliability::DesignPoint>& designPoint, const std::string& property_) override

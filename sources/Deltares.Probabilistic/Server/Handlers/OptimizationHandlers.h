@@ -25,14 +25,13 @@
 #include "OptimizationResultHandler.h"
 #include "OptimizationSettingsHandler.h"
 #include "OptimizationProjectHandler.h"
-#include "../ProjectEntries.h"
 
 namespace Deltares::Server
 {
     class OptimizationHandlers
     {
     public:
-        void InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers);
+        void InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers);
 
         OptimizationProjectHandler optimizationProjectHandler; 
         OptimizationSettingsHandler optimizationSettingsHandler;

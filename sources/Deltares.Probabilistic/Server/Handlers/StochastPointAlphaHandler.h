@@ -26,7 +26,6 @@
 #include "FragilityCurveHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Model/StochastPointAlpha.h"
-#include "../../Reliability/FragilityCurve.h"
 
 namespace Deltares::Server
 {
@@ -37,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::Alpha;
+            return "alpha";
         }
 
         double GetValue(const std::shared_ptr<Models::StochastPointAlpha>& alpha, const std::string& property_) override

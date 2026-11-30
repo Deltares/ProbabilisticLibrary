@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Statistics/SelfCorrelationMatrix.h"
 #include "StochastHandler.h"
 
@@ -35,9 +34,9 @@ namespace Deltares::Server
     class SelfCorrelationMatrixHandler : public StoredObjectHandler<Statistics::SelfCorrelationMatrix>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SelfCorrelationMatrix;
+            return "self_correlation_matrix";
         }
 
         double GetIntArgValue(const std::shared_ptr<Statistics::SelfCorrelationMatrix>& selfCorrelationMatrix, int argument, const std::string& property_) override

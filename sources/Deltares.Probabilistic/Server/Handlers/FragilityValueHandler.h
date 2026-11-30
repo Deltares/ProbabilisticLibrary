@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Statistics/FragilityValue.h"
 #include "../../Reliability/DesignPoint.h"
 
@@ -35,9 +34,9 @@ namespace Deltares::Server
     class FragilityValueHandler : public StoredObjectHandler<Statistics::FragilityValue>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::FragilityValue;
+            return "fragility_value";
         }
 
         double GetValue(const std::shared_ptr<Statistics::FragilityValue>& fragilityValue, const std::string& property_) override

@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Sensitivity/SensitivityValue.h"
 
 namespace Deltares::Server
@@ -34,9 +33,9 @@ namespace Deltares::Server
     class SensitivityValueHandler : public StoredObjectHandler<Sensitivity::SensitivityValue>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SensitivityValue;
+            return "sensitivity_value";
         }
 
         double GetValue(const std::shared_ptr<Sensitivity::SensitivityValue>& sensitivityValue, const std::string& property_) override

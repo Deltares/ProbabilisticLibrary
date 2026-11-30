@@ -23,7 +23,6 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/FragilityCurveIntegrationSettings.h"
 
 namespace Deltares::Server
@@ -34,9 +33,9 @@ namespace Deltares::Server
     class FragilityCurveSettingsHandler : public StoredObjectHandler<Reliability::FragilityCurveIntegrationSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::FragilityCurveSettings;
+            return "fragility_curve_settings";
         }
 
         double GetValue(const std::shared_ptr<Reliability::FragilityCurveIntegrationSettings>& settings, const std::string& property_) override

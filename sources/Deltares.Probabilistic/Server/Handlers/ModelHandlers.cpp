@@ -27,15 +27,15 @@
 
 namespace Deltares::Server
 {
-    void ModelHandlers::InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers)
+    void ModelHandlers::InitializeHandlers(std::vector<ObjectHandler*>& handlers)
     {
         validationReportHandler.messageHandler = &messageHandler;
 
-        handlers[ObjectType::Message] = &messageHandler;
-        handlers[ObjectType::Evaluation] = &evaluationHandler;
-        handlers[ObjectType::ConvergenceResult] = &convergenceResultHandler;
-        handlers[ObjectType::ValidationReport] = &validationReportHandler;
-        handlers[ObjectType::ModelParameter] = &modelParameterHandler;
+        handlers.push_back(&messageHandler);
+        handlers.push_back(&evaluationHandler);
+        handlers.push_back(&convergenceResultHandler);
+        handlers.push_back(&validationReportHandler);
+        handlers.push_back(&modelParameterHandler);
     }
 }
 

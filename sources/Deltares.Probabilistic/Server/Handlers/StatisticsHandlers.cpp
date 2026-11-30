@@ -23,7 +23,7 @@
 
 namespace Deltares::Server
 {
-    void StatisticsHandlers::InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers)
+    void StatisticsHandlers::InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers)
     {
         stochastHandler.validationReportHandler = &modelHandlers->validationReportHandler;
         stochastHandler.discreteValueHandler = &discreteValueHandler;
@@ -65,23 +65,23 @@ namespace Deltares::Server
         runProjectHandler.evaluationHandler = &modelHandlers->evaluationHandler;
         runProjectHandler.SetBaseHandler(&modelProjectHandler);
 
-        handlers[ObjectType::HistogramValue] = &histogramValueHandler;
-        handlers[ObjectType::DiscreteValue] = &discreteValueHandler;
-        handlers[ObjectType::FragilityValue] = &fragilityValueHandler;
-        handlers[ObjectType::ProbabilityValue] = &probabilityValueHandler;
-        handlers[ObjectType::StandardNormal] = &standardNormalHandler;
-        handlers[ObjectType::Stochast] = &stochastHandler;
-        handlers[ObjectType::Scenario] = &scenarioHandler;
-        handlers[ObjectType::ContributingStochast] = &contributingStochastHandler;
-        handlers[ObjectType::CorrelationMatrix] = &correlationMatrixHandler;
-        handlers[ObjectType::CopulaCorrelation] = &copulaCorrelationHandler;
-        handlers[ObjectType::SelfCorrelationMatrix] = &selfCorrelationMatrixHandler;
-        handlers[ObjectType::StochastSettings] = &stochastSettingsHandler;
-        handlers[ObjectType::Alpha] = &alphaHandler;
-        handlers[ObjectType::StochastPoint] = &stochastPointHandler;
-        handlers[ObjectType::ConditionalValue] = &conditionalValueHandler;
-        handlers[ObjectType::RunProjectSettings] = &runProjectSettingsHandler;
-        handlers[ObjectType::RunProject] = &runProjectHandler;
+        handlers.push_back(&histogramValueHandler);
+        handlers.push_back(&discreteValueHandler);
+        handlers.push_back(&fragilityValueHandler);
+        handlers.push_back(&probabilityValueHandler);
+        handlers.push_back(&standardNormalHandler);
+        handlers.push_back(&stochastHandler);
+        handlers.push_back(&scenarioHandler);
+        handlers.push_back(&contributingStochastHandler);
+        handlers.push_back(&correlationMatrixHandler);
+        handlers.push_back(&copulaCorrelationHandler);
+        handlers.push_back(&selfCorrelationMatrixHandler);
+        handlers.push_back(&stochastSettingsHandler);
+        handlers.push_back(&alphaHandler);
+        handlers.push_back(&stochastPointHandler);
+        handlers.push_back(&conditionalValueHandler);
+        handlers.push_back(&runProjectSettingsHandler);
+        handlers.push_back(&runProjectHandler);
     }
 }
 

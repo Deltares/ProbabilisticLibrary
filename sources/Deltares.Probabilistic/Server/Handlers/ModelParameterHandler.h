@@ -34,9 +34,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ModelParameter;
+            return "model_parameter";
         }
 
         double GetValue(const std::shared_ptr<Models::ModelInputParameter>& modelParameter, const std::string& property_) override

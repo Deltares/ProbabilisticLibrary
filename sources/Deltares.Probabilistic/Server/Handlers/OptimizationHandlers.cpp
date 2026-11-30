@@ -25,7 +25,7 @@
 
 namespace Deltares::Server
 {
-    void OptimizationHandlers::InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers)
+    void OptimizationHandlers::InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers)
     {
         searchParameterSettingsHandler.modelParameterHandler = &modelHandlers->modelParameterHandler;
 
@@ -38,12 +38,10 @@ namespace Deltares::Server
         optimizationResultHandler.messageHandler = &modelHandlers->messageHandler;
         optimizationResultHandler.convergenceResultHandler = &modelHandlers->convergenceResultHandler;
 
-        using enum ObjectType;
-
-        handlers[OptimizationProject] = &optimizationProjectHandler;
-        handlers[OptimizationResult] = &optimizationResultHandler;
-        handlers[OptimizationSettings] = &optimizationSettingsHandler;
-        handlers[SearchParameterSettings] = &searchParameterSettingsHandler;
+        handlers.push_back(&optimizationProjectHandler);
+        handlers.push_back(&optimizationResultHandler);
+        handlers.push_back(&optimizationSettingsHandler);
+        handlers.push_back(&searchParameterSettingsHandler);
     }
 }
 

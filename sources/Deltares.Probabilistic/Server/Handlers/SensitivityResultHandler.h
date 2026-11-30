@@ -36,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SensitivityResult;
+            return "sensitivity_result";
         }
 
         int GetIntValue(const std::shared_ptr<Sensitivity::SensitivityResult>& result, const std::string& property_) override

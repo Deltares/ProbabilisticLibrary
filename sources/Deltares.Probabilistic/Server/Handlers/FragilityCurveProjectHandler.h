@@ -36,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::FragilityCurveProject;
+            return "fragility_curve_project";
         }
 
         int GetIdValue(const std::shared_ptr<Reliability::FragilityCurveProject>& project, const std::string& property_) override
