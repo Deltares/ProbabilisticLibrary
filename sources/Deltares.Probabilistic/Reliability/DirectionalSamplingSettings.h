@@ -26,6 +26,7 @@
 #include "DesignPointBuilder.h"
 #include "DirectionReliabilitySettings.h"
 #include "StochastSettingsSet.h"
+#include "../Model/RandomSampleSettings.h"
 
 namespace Deltares::Reliability
 {
@@ -68,7 +69,7 @@ namespace Deltares::Reliability
         /**
          * \brief Settings for generating random values
          */
-        std::shared_ptr<Models::RandomSettings> randomSettings = std::make_shared<Models::RandomSettings>();
+        std::shared_ptr<Models::RandomSampleSettings> randomSettings = std::make_shared<Models::RandomSampleSettings>();
 
         /**
          * \brief Settings for individual stochastic variables
@@ -89,4 +90,3 @@ namespace Deltares::Reliability
         }
     };
 }
-
