@@ -1,10 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <Import Project="$(ProjectDir)..\utils\Source.targets" />
-    <!-- Probabilistic layer: Statistics, Reliability, Sensitivity, Uncertainty and the stochast-dependent model classes. -->
     <PropertyGroup>
-        <PackageId>Deltares.ProbabilisticLibrary.Probabilistic</PackageId>
+        <PackageId>Deltares.Probabilistic.Net</PackageId>
         <Description>.Net interface for the Probabilistic Library: statistics, reliability, sensitivity and uncertainty</Description>
-        <RootNamespace>Deltares.Reliability.Net</RootNamespace>
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="..\Deltares.ModelWrapper.Net\Deltares.ModelWrapper.Net.csproj" />

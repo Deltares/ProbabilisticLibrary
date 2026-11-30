@@ -1,7 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
-    <PropertyGroup>
-      <RootNamespace>Deltares.Reliability.Net.Test</RootNamespace>
-    </PropertyGroup>
+﻿<Project Sdk="Microsoft.NET.Sdk">
     <Import Project="$(ProjectDir)..\utils\Test.targets"/>
     <ItemGroup>
       <ProjectReference Include="..\Deltares.Probabilistic.Net\Deltares.Probabilistic.Net.csproj" />
