@@ -26,8 +26,6 @@
 #include <cmath>
 #include <format>
 
-#include "../Reliability/ReliabilityResult.h"
-
 namespace Deltares::Models
 {
     void BaseModelRunner::initializeForRun()
@@ -145,7 +143,7 @@ namespace Deltares::Models
     {
         if (Settings->SaveConvergence)
         {
-            auto result = std::make_shared<Reliability::ReliabilityResult>();
+            auto result = std::make_shared<ConvergenceResult>();
             result->Difference = minimum;
             result->Samples = this->zModel->getModelRuns();
 
