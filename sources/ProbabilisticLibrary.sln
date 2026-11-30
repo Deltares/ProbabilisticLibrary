@@ -16,7 +16,7 @@ Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "Deltares.Probabilistic.Pyth
 EndProject
 Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "Deltares.Probabilistic.Python.Test", "Deltares.Probabilistic.Python.Test\Deltares.Probabilistic.Python.Test.pyproj", "{CAFB0EDA-EF78-46A8-8227-ADEE778907F8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.Reliability.Net", "Deltares.Reliability.Net\Deltares.Reliability.Net.csproj", "{BB51129A-4669-4BE9-B9CC-1F8E4ABA7685}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.Probabilistic.Net", "Deltares.Probabilistic.Net\Deltares.Probabilistic.Net.csproj", "{BB51129A-4669-4BE9-B9CC-1F8E4ABA7685}"
 	ProjectSection(ProjectDependencies) = postProject
 		{E82A904A-FE1C-4695-BE1F-0AFCE5861FB4} = {E82A904A-FE1C-4695-BE1F-0AFCE5861FB4}
 	EndProjectSection
@@ -41,7 +41,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.ModelWrapper.Net.T
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.Optimization.Net.Test", "Deltares.Optimization.Net.Test\Deltares.Optimization.Net.Test.csproj", "{2A0AE9F0-C040-41BC-B529-F4DCD6F055EF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.Reliability.Net.Test", "Deltares.Reliability.Net.Test\Deltares.Reliability.Net.Test.csproj", "{6A474F68-A259-47E1-BCA7-478F60DE7747}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.Probabilistic.Net.Test", "Deltares.Probabilistic.Net.Test\Deltares.Probabilistic.Net.Test.csproj", "{6A474F68-A259-47E1-BCA7-478F60DE7747}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

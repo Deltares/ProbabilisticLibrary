@@ -1,7 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+      <RootNamespace>Deltares.Reliability.Net.Test</RootNamespace>
+    </PropertyGroup>
     <Import Project="$(ProjectDir)..\utils\Test.targets"/>
     <ItemGroup>
-      <ProjectReference Include="..\Deltares.Reliability.Net\Deltares.Reliability.Net.csproj" />
+      <ProjectReference Include="..\Deltares.Probabilistic.Net\Deltares.Probabilistic.Net.csproj" />
     </ItemGroup>
     <ItemGroup>
       <Compile Include="..\Deltares.ModelWrapper.Net.Test\Helpers\*.cs" LinkBase="Helpers" />
