@@ -176,7 +176,7 @@ namespace Deltares::Probabilistic::Test
         std::string error_message;
         try
         {
-            int id2 = handler.Create("STOCHAST");
+            handler.Create("STOCHAST");
         }
         catch (const Reliability::ProbabilisticLibraryException& e)
         {
@@ -209,7 +209,57 @@ namespace Deltares::Probabilistic::Test
 
     std::vector<std::string> UnitTestProjectHandler::GetAllEntries()
     {
-        return { "message", "standard_normal", "probability_value", "stochast", "copula_correlation", "settings" };
+        return {
+            "message",
+            "evaluation",
+            "convergence_result",
+            "validation_report",
+            "model_parameter",
+            "histogram_value",
+            "discrete_value",
+            "fragility_value",
+            "probability_value",
+            "standard_normal",
+            "stochast",
+            "scenario",
+            "contributing_stochast",
+            "correlation_matrix",
+            "copula_correlation",
+            "self_correlation_matrix",
+            "stochast_settings",
+            "alpha",
+            "stochast_point",
+            "conditional_value",
+            "run_project_settings",
+            "run_project",
+            "fragility_curve",
+            "limit_state_function",
+            "probability_limit_state_function",
+            "combined_limit_state_function",
+            "reliability_result",
+            "convergence_report",
+            "design_point",
+            "settings",
+            "fragility_curve_settings",
+            "combine_settings",
+            "excluding_combine_settings",
+            "combine_project",
+            "excluding_combine_project",
+            "length_effect_project",
+            "fragility_curve_project",
+            "project",
+            "optimization_project",
+            "optimization_result",
+            "optimization_settings",
+            "search_parameter_settings",
+            "uncertainty_result",
+            "sensitivity_result",
+            "sensitivity_value",
+            "sensitivity_settings",
+            "uncertainty_settings",
+            "sensitivity_project",
+            "uncertainty_project"
+        };
     }
 }
 
