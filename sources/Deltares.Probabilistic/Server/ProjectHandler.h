@@ -21,8 +21,6 @@
 //
 #pragma once
 
-#include <thread>
-
 #include "BaseProjectHandler.h"
 #include "../Reliability/ReliabilityProject.h"
 #include "../Model/RunProject.h"
