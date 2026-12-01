@@ -35,7 +35,7 @@ namespace Deltares::Server
     public:
         void InitializeHandlers(BaseProjectHandler* handler);
 
-        MessageHandler messageHandler; 
+        MessageHandler messageHandler;
         EvaluationHandler evaluationHandler;
         ConvergenceResultHandler convergenceResultHandler;
         ValidationReportHandler validationReportHandler;

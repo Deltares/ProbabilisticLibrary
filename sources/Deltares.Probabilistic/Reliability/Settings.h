@@ -43,6 +43,7 @@
 #include "../Model/RandomSettings.h"
 #include "../Model/ModelProjectSettings.h"
 #include "../Model/GradientSettings.h"
+#include "../Model/RandomSampleSettings.h"
 
 namespace Deltares::Reliability
 {
@@ -242,7 +243,7 @@ namespace Deltares::Reliability
         /**
          * \brief Settings for generating random values
          */
-        std::shared_ptr<Deltares::Models::RandomSettings> RandomSettings = std::make_shared<Deltares::Models::RandomSettings>();
+        std::shared_ptr<Deltares::Models::RandomSampleSettings> RandomSettings = std::make_shared<Deltares::Models::RandomSampleSettings>();
 
         /**
          * \brief Settings for calculating the gradient at a stochast point
@@ -296,4 +297,3 @@ namespace Deltares::Reliability
         std::shared_ptr<FragilityCurveIntegration> GetFragilityCurveIntegrationMethod() const;
     };
 }
-

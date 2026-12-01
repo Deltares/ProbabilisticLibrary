@@ -31,6 +31,7 @@
 #include "../Model/RandomSettings.h"
 #include "../Model/GradientSettings.h"
 #include "../Model/ModelProjectSettings.h"
+#include "../Model/RandomSampleSettings.h"
 
 namespace Deltares::Uncertainty
 {
@@ -131,7 +132,7 @@ namespace Deltares::Uncertainty
         /**
          * \brief Settings for generating random values
          */
-        std::shared_ptr<Deltares::Models::RandomSettings> RandomSettings = std::make_shared<Deltares::Models::RandomSettings>();
+        std::shared_ptr<Deltares::Models::RandomSampleSettings> RandomSettings = std::make_shared<Deltares::Models::RandomSampleSettings>();
 
         /**
          * \brief Settings for calculating the gradient at a stochast point
@@ -153,7 +154,7 @@ namespace Deltares::Uncertainty
          * \param report Report in which the validity is reported
          */
         void validate(Logging::ValidationReport& report) const override;
-            
+
         static std::string getUncertaintyMethodTypeString(UncertaintyMethodType method);
         static UncertaintyMethodType getUncertaintyMethodType(std::string method);
     private:
@@ -165,4 +166,3 @@ namespace Deltares::Uncertainty
         std::shared_ptr<DirectionalSamplingS> GetDirectionalSamplingMethod() const;
     };
 }
-

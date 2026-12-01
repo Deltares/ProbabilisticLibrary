@@ -30,7 +30,6 @@
 #include "SearchParameterSettingsSetWithSharedPointers.h"
 #include "ThreeFractions.h"
 #include "../Model/ModelProjectSettings.h"
-#include "../Model/RandomSettings.h"
 
 namespace Deltares::Optimization
 {
@@ -94,7 +93,10 @@ namespace Deltares::Optimization
          */
         std::shared_ptr<SearchParameterSettingsSetWithSharedPointers> SearchArea = std::make_shared<SearchParameterSettingsSetWithSharedPointers>();
 
-        Models::RandomSettings random_settings = Models::RandomSettings();
+        /**
+         * \brief Seed for the random generator
+         */
+        int Seed = 0;
 
         /**
          * \brief Gets the optimization method and settings based on these settings

@@ -23,6 +23,7 @@
 
 #include "../Model/RunSettings.h"
 #include "../Model/RandomSettings.h"
+#include "../Model/RandomSampleSettings.h"
 #include <memory>
 
 namespace Deltares::Uncertainty
@@ -90,7 +91,7 @@ namespace Deltares::Uncertainty
         /**
          * \brief Settings for performing model runs
          */
-        std::shared_ptr<Models::RandomSettings> randomSettings = std::make_shared<Models::RandomSettings>();
+        std::shared_ptr<Models::RandomSampleSettings> randomSettings = std::make_shared<Models::RandomSampleSettings>();
 
         /**
          * \brief Settings for individual stochastic variables, such as the start value
@@ -118,4 +119,3 @@ namespace Deltares::Uncertainty
         double getMaxProbability() const;
     };
 }
-

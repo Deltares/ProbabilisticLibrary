@@ -24,6 +24,7 @@
 #include "basicSettings.h"
 #include "../Deltares.Probabilistic/Reliability/ReliabilityMethod.h"
 #include "../Deltares.Probabilistic/Model/RandomSettings.h"
+#include "../Deltares.Probabilistic/Model/RandomSampleSettings.h"
 #include "../Deltares.Probabilistic/Reliability/FORMSettings.h"
 #include "../Deltares.Probabilistic/Reliability/DirectionalSamplingSettings.h"
 #include "../Deltares.Probabilistic/Reliability/ImportanceSamplingSettings.h"
@@ -35,7 +36,7 @@ public:
         const size_t number_of_stochasts, std::vector<std::shared_ptr<Deltares::Statistics::Stochast>>& stochasts);
 
 private:
-    static std::shared_ptr<Deltares::Models::RandomSettings> getRnd(const Deltares::ProbLibCore::basicSettings& bs);
+    static std::shared_ptr<Deltares::Models::RandomSampleSettings> getRnd(const Deltares::ProbLibCore::basicSettings& bs);
     static std::vector<double> copyStartVector(const double startVector[], const size_t nStoch);
     static void fillFormSettings(Deltares::Reliability::FORMSettings& Settings, const Deltares::ProbLibCore::basicSettings& bs, const size_t nStoch);
     static void fillDsSettings(Deltares::Reliability::DirectionalSamplingSettings& Settings, const Deltares::ProbLibCore::basicSettings& bs);
@@ -45,4 +46,3 @@ private:
     static void fillStartVector(Deltares::Reliability::StartPointCalculatorSettings& startPoint,
         const Deltares::ProbLibCore::basicSettings& bs, const size_t nStoch);
 };
-

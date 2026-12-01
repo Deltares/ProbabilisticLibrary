@@ -21,7 +21,6 @@
 //
 #pragma once
 
-#include "../Reliability/StochastSettingsSet.h"
 #include <ctime>
 
 namespace Deltares::Models
@@ -36,11 +35,6 @@ namespace Deltares::Models
          * \brief Indicates whether each time the same random values are generated
          */
         bool IsRepeatableRandom = true;
-
-        /**
-         * \brief Indicates whether random sequences is always the same for same <see cref="IHasStochast"/> names
-         */
-        bool IsStochastRepeatableRandom = false;
 
         /**
          * \brief Seed for random generator
@@ -74,14 +68,6 @@ namespace Deltares::Models
             }
         }
 
-        /**
-         * \brief Indicates whether a dummy random value is generated for non varying variables (true) or not (false)
-         * \remark Skipping unvarying parameters is useful when changing a variable from varying to non varying. Then the same random values are generated for other (varying) variables.
-         */
-        bool SkipUnvaryingParameters = true;
-
-        std::shared_ptr<Reliability::StochastSettingsSet> StochastSet = std::make_shared<Reliability::StochastSettingsSet>();
-
     private:
         /**
          * \brief The last non-zero generated time stamp
@@ -99,4 +85,3 @@ namespace Deltares::Models
         void generateTimeStamp();
     };
 }
-
