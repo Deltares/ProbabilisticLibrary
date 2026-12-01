@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="$(ProjectDir)..\utils\Source.targets" />
+    <PropertyGroup>
+        <PackageId>Deltares.Probabilistic.Net</PackageId>
+        <Description>.Net interface for the Probabilistic Library: statistics, reliability, sensitivity and uncertainty</Description>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Deltares.ModelWrapper.Net\Deltares.ModelWrapper.Net.csproj" />
+    </ItemGroup>
+</Project>

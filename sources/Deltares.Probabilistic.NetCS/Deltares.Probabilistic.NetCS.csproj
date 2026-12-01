@@ -1,7 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <Import Project="$(ProjectDir)..\utils\Source.targets" />
+    <!-- Direct-use compatibility/metapackage project for the PTK submodule layout. -->
     <PropertyGroup>
-        <NuspecFile>Deltares.Probabilistic.NetCS.nuspec</NuspecFile>
-        <NuspecProperties>version=$(Version);copyright=$(Copyright)</NuspecProperties>
+        <AssemblyName>Deltares.Probabilistic.NetCS</AssemblyName>
+        <RootNamespace>Deltares.Probabilistic.NetCS</RootNamespace>
+        <Description>.Net interface for the Probabilistic Library</Description>
+        <IsPackable>false</IsPackable>
+        <IsPublishable>false</IsPublishable>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Deltares.Optimization.Net\Deltares.Optimization.Net.csproj" />
+        <ProjectReference Include="..\Deltares.Probabilistic.Net\Deltares.Probabilistic.Net.csproj" />
+        <ProjectReference Include="..\Deltares.ModelWrapper.Net\Deltares.ModelWrapper.Net.csproj" />
+    </ItemGroup>
 </Project>
+
