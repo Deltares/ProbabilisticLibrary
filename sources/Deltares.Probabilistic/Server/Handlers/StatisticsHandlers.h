@@ -39,13 +39,14 @@
 #include "RunProjectSettingsHandler.h"
 #include "StochastPointHandler.h"
 #include "StochastSettingsHandler.h"
+#include "ModelProjectHandler.h"
 
 namespace Deltares::Server
 {
     class StatisticsHandlers
     {
     public:
-        void InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers);
+        void InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers);
 
         HistogramValueHandler histogramValueHandler;
         DiscreteValueHandler discreteValueHandler;

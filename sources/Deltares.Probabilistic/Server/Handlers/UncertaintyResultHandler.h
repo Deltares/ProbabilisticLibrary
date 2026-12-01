@@ -24,6 +24,7 @@
 #include <string>
 #include "StoredObjectHandler.h"
 #include "../../Uncertainty/UncertaintyResult.h"
+#include "StochastHandler.h"
 
 namespace Deltares::Server
 {

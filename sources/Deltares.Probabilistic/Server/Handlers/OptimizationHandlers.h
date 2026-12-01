@@ -21,6 +21,7 @@
 //
 #pragma once
 
+#include "../BaseProjectHandler.h"
 #include "ModelHandlers.h"
 #include "OptimizationResultHandler.h"
 #include "OptimizationSettingsHandler.h"
@@ -31,7 +32,7 @@ namespace Deltares::Server
     class OptimizationHandlers
     {
     public:
-        void InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers);
+        void InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers);
 
         OptimizationProjectHandler optimizationProjectHandler; 
         OptimizationSettingsHandler optimizationSettingsHandler;

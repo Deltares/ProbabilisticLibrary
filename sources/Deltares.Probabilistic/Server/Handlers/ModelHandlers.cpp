@@ -21,21 +21,17 @@
 //
 #include "ModelHandlers.h"
 
-#include <unordered_map>
-
-#include "ObjectHandler.h"
-
 namespace Deltares::Server
 {
-    void ModelHandlers::InitializeHandlers(std::vector<ObjectHandler*>& handlers)
+    void ModelHandlers::InitializeHandlers(BaseProjectHandler* handler)
     {
         validationReportHandler.messageHandler = &messageHandler;
 
-        handlers.push_back(&messageHandler);
-        handlers.push_back(&evaluationHandler);
-        handlers.push_back(&convergenceResultHandler);
-        handlers.push_back(&validationReportHandler);
-        handlers.push_back(&modelParameterHandler);
+        handler->Register(&messageHandler);
+        handler->Register(&evaluationHandler);
+        handler->Register(&convergenceResultHandler);
+        handler->Register(&validationReportHandler);
+        handler->Register(&modelParameterHandler);
     }
 }
 

@@ -25,15 +25,15 @@
 #include "EvaluationHandler.h"
 #include "MessageHandler.h"
 #include "ModelParameterHandler.h"
-#include "ModelProjectHandler.h"
 #include "ValidationReportHandler.h"
+#include "../BaseProjectHandler.h"
 
 namespace Deltares::Server
 {
     class ModelHandlers
     {
     public:
-        void InitializeHandlers(std::vector<ObjectHandler*>& handlers);
+        void InitializeHandlers(BaseProjectHandler* handler);
 
         MessageHandler messageHandler; 
         EvaluationHandler evaluationHandler;

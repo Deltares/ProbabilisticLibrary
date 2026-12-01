@@ -30,12 +30,10 @@ namespace Deltares::Server
 
     void ProjectHandler::InitializeHandlers()
     {
-        std::vector<ObjectHandler*> newHandlers;
-
-        modelHandlers.InitializeHandlers(newHandlers);
-        statisticsHandlers.InitializeHandlers(newHandlers, &modelHandlers);
-        reliabilityHandlers.InitializeHandlers(newHandlers, &modelHandlers, &statisticsHandlers);
-        optimizationHandlers.InitializeHandlers(newHandlers, &modelHandlers);
+        modelHandlers.InitializeHandlers(this);
+        statisticsHandlers.InitializeHandlers(this, &modelHandlers);
+        reliabilityHandlers.InitializeHandlers(this, &modelHandlers, &statisticsHandlers);
+        optimizationHandlers.InitializeHandlers(this, &modelHandlers);
 
         reliabilityHandlers.fragilityCurveHandler.designPointIdCallback = [this](const std::shared_ptr<Reliability::DesignPoint>& designPoint) {return this->reliabilityHandlers.designPointHandler.GetObjectId(designPoint); };
 
@@ -79,18 +77,13 @@ namespace Deltares::Server
         optimizationHandlers.optimizationProjectHandler.SetBaseHandler(&statisticsHandlers.modelProjectHandler);
         optimizationHandlers.optimizationSettingsHandler.SetBaseHandler(&statisticsHandlers.modelProjectSettingsHandler);
 
-        newHandlers.push_back(&uncertaintyResultHandler);
-        newHandlers.push_back(&sensitivityResultHandler);
-        newHandlers.push_back(&sensitivityValueHandler);
-        newHandlers.push_back(&sensitivitySettingsHandler);
-        newHandlers.push_back(&uncertaintySettingsHandler);
-        newHandlers.push_back(&sensitivityProjectHandler);
-        newHandlers.push_back(&uncertaintyProjectHandler);
-
-        for (auto* handler : newHandlers)
-        {
-            Register(handler);
-        }
+        Register(&uncertaintyResultHandler);
+        Register(&sensitivityResultHandler);
+        Register(&sensitivityValueHandler);
+        Register(&sensitivitySettingsHandler);
+        Register(&uncertaintySettingsHandler);
+        Register(&sensitivityProjectHandler);
+        Register(&uncertaintyProjectHandler);
     }
 
     std::shared_ptr<Reliability::DesignPointIds> ProjectHandler::GetDesignPointIds(int id)

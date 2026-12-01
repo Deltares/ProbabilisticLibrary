@@ -22,7 +22,7 @@
 #pragma once
 
 #include <string>
-#include "StoredObjectHandler.h"
+#include "DerivedObjectHandler.h"
 #include "../../Reliability/ReliabilityResult.h"
 
 namespace Deltares::Server

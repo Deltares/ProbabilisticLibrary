@@ -21,11 +21,10 @@
 //
 #include "OptimizationHandlers.h"
 #include "ObjectHandler.h"
-#include <unordered_map>
 
 namespace Deltares::Server
 {
-    void OptimizationHandlers::InitializeHandlers(std::vector<ObjectHandler*>& handlers, ModelHandlers* modelHandlers)
+    void OptimizationHandlers::InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers)
     {
         searchParameterSettingsHandler.modelParameterHandler = &modelHandlers->modelParameterHandler;
 
@@ -38,10 +37,10 @@ namespace Deltares::Server
         optimizationResultHandler.messageHandler = &modelHandlers->messageHandler;
         optimizationResultHandler.convergenceResultHandler = &modelHandlers->convergenceResultHandler;
 
-        handlers.push_back(&optimizationProjectHandler);
-        handlers.push_back(&optimizationResultHandler);
-        handlers.push_back(&optimizationSettingsHandler);
-        handlers.push_back(&searchParameterSettingsHandler);
+        handler->Register(&optimizationProjectHandler);
+        handler->Register(&optimizationResultHandler);
+        handler->Register(&optimizationSettingsHandler);
+        handler->Register(&searchParameterSettingsHandler);
     }
 }
 

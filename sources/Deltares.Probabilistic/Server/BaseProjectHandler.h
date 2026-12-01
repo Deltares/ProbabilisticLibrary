@@ -25,21 +25,7 @@
 #include <mutex>
 
 #include "BaseHandler.h"
-#include "../Reliability/ReliabilityProject.h"
-#include "../Model/RunProject.h"
-
-#include "Handlers/ModelHandlers.h"
-#include "Handlers/OptimizationHandlers.h"
-#include "Handlers/ProbabilityValueHandler.h"
-#include "Handlers/SensitivityResultHandler.h"
-#include "Handlers/SensitivityValueHandler.h"
-#include "Handlers/UncertaintyResultHandler.h"
-#include "Handlers/ReliabilityHandlers.h"
-#include "Handlers/SensitivitySettingsHandler.h"
-#include "Handlers/UncertaintySettingsHandler.h"
-#include "Handlers/SensitivityProjectHandler.h"
-#include "Handlers/StatisticsHandlers.h"
-#include "Handlers/UncertaintyProjectHandler.h"
+#include "Handlers/ObjectHandler.h"
 
 namespace Deltares::Server
 {

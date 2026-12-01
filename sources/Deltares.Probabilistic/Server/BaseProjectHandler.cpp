@@ -20,6 +20,7 @@
 // All rights reserved.
 //
 #include "BaseProjectHandler.h"
+#include "../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Server
 {

@@ -24,6 +24,7 @@
 
 #include "StoredObjectHandler.h"
 #include "../../Sensitivity/SensitivityValue.h"
+#include "StochastHandler.h"
 
 namespace Deltares::Server
 {
