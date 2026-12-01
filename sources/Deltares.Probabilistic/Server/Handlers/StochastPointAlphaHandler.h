@@ -25,6 +25,7 @@
 
 #include "FragilityCurveHandler.h"
 #include "StoredObjectHandler.h"
+#include "StochastHandler.h"
 #include "../../Model/StochastPointAlpha.h"
 #include "../../Reliability/FragilityCurve.h"
 

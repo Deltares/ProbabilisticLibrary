@@ -23,6 +23,7 @@
 
 #include "../Model/RandomSettings.h"
 #include "../Model/RunSettings.h"
+#include "../Model/RandomSampleSettings.h"
 #include "DesignPointBuilder.h"
 #include "StartPointCalculatorSettings.h"
 #include "StochastSettingsSet.h"
@@ -78,7 +79,7 @@ namespace Deltares::Reliability
          */
         std::shared_ptr<StochastSettingsSet> StochastSet = std::make_shared<StochastSettingsSet>();
 
-        std::shared_ptr<Deltares::Models::RandomSettings> randomSettings = std::make_shared<Deltares::Models::RandomSettings>();
+        std::shared_ptr<Deltares::Models::RandomSampleSettings> randomSettings = std::make_shared<Deltares::Models::RandomSampleSettings>();
 
         bool Clustering = false;
         std::vector<Models::Sample> Clusters;
@@ -145,4 +146,3 @@ namespace Deltares::Reliability
         }
     };
 }
-

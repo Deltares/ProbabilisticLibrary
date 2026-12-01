@@ -31,6 +31,7 @@
 #include "FragilityValueHandler.h"
 #include "HistogramValueHandler.h"
 #include "ModelHandlers.h"
+#include "ModelProjectHandler.h"
 #include "ProbabilityValueHandler.h"
 #include "ScenarioHandler.h"
 #include "SelfCorrelationMatrixHandler.h"

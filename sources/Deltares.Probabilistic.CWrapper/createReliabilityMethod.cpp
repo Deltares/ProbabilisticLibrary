@@ -38,9 +38,9 @@ using namespace Deltares::Models;
 using namespace Deltares::Reliability;
 using namespace Deltares::Statistics;
 
-std::shared_ptr<RandomSettings> createReliabilityMethod::getRnd(const basicSettings& bs)
+std::shared_ptr<RandomSampleSettings> createReliabilityMethod::getRnd(const basicSettings& bs)
 {
-    auto rnd = std::make_shared<RandomSettings>();
+    auto rnd = std::make_shared<RandomSampleSettings>();
     rnd->Seed = bs.seed;
     rnd->IsRepeatableRandom = bs.isRepeatableRandom != 0;
     return rnd;
@@ -66,7 +66,7 @@ std::shared_ptr<ReliabilityMethod> createReliabilityMethod::selectMethod(const b
         return ni; }
     case ProbMethod::CM: {
         auto cm = std::make_shared<CrudeMonteCarlo>();
-        std::shared_ptr<RandomSettings> r(getRnd(bs));
+        std::shared_ptr<RandomSampleSettings> r(getRnd(bs));
         cm->Settings->randomSettings.swap(r);
         cm->Settings->VariationCoefficient = bs.tolB;
         cm->Settings->MinimumSamples = bs.minSamples;
@@ -224,7 +224,7 @@ std::vector<double> createReliabilityMethod::copyStartVector(const double startV
 
 void createReliabilityMethod::fillDsSettings(DirectionalSamplingSettings& DsSettings, const basicSettings& bs)
 {
-    std::shared_ptr<RandomSettings> r(getRnd(bs));
+    std::shared_ptr<RandomSampleSettings> r(getRnd(bs));
     DsSettings.randomSettings.swap(r);
     DsSettings.VariationCoefficient = bs.tolB;
     DsSettings.MinimumDirections = bs.minSamples;

@@ -74,7 +74,7 @@ namespace Deltares::Optimization
         options.CrossOver = CrossOver;
         options.Beta = Beta;
         options.Delta = Delta;
-        options.Seed = random_settings.Seed;
+        options.Seed = Seed;
 
         auto apso = std::make_shared<AdaptiveParticleSwarmOptimization>(options);
 
@@ -95,7 +95,7 @@ namespace Deltares::Optimization
         settings.MutationRandomFrequency = MutationRandomFrequency;
         settings.CrossOverRandomEffect = CrossOverRandomEffect;
         settings.MutationRandomEffect = MutationRandomEffect;
-        settings.Seed = random_settings.Seed;
+        settings.Seed = Seed;
 
         auto genetic_algorithm = std::make_shared<GeneticAlgorithm>(settings);
         return genetic_algorithm;

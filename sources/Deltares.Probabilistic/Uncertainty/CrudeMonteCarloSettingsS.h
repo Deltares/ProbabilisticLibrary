@@ -24,6 +24,7 @@
 #include "../Model/RandomSettings.h"
 #include "../Reliability/StochastSettingsSet.h"
 #include "../Model/RunSettings.h"
+#include "../Model/RandomSampleSettings.h"
 
 namespace Deltares::Uncertainty
 {
@@ -78,7 +79,7 @@ namespace Deltares::Uncertainty
         /**
          * \brief Settings for generating random values
          */
-        std::shared_ptr<Deltares::Models::RandomSettings> randomSettings = std::make_shared<Deltares::Models::RandomSettings>();
+        std::shared_ptr<Deltares::Models::RandomSampleSettings> randomSettings = std::make_shared<Deltares::Models::RandomSampleSettings>();
 
         /**
          * \brief Quantiles which should be calculated
@@ -111,4 +112,3 @@ namespace Deltares::Uncertainty
         }
     };
 }
-

@@ -26,7 +26,7 @@
 #include <algorithm>
 #include <cmath>
 #include <ranges>
-#include "../Model/ModelRunner.h"
+#include "../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Optimization
 {

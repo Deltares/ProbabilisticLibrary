@@ -26,6 +26,7 @@
 #include "../Model/RandomSettings.h"
 #include "../Model/RunSettings.h"
 #include "../Model/Validatable.h"
+#include "../Model/RandomSampleSettings.h"
 
 namespace Deltares::Reliability
 {
@@ -75,7 +76,7 @@ namespace Deltares::Reliability
         /**
          * \brief Settings for generating random values
          */
-        std::shared_ptr<Deltares::Models::RandomSettings> randomSettings = std::make_shared<Deltares::Models::RandomSettings>();
+        std::shared_ptr<Deltares::Models::RandomSampleSettings> randomSettings = std::make_shared<Deltares::Models::RandomSampleSettings>();
 
         /**
          * \brief Settings for performing model runs
@@ -103,4 +104,3 @@ namespace Deltares::Reliability
         static SampleMethodType getSampleMethod(std::string method);
     };
 }
-
