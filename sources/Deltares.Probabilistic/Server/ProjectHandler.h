@@ -27,7 +27,6 @@
 
 #include "Handlers/ModelHandlers.h"
 #include "Handlers/OptimizationHandlers.h"
-#include "Handlers/ProbabilityValueHandler.h"
 #include "Handlers/SensitivityResultHandler.h"
 #include "Handlers/SensitivityValueHandler.h"
 #include "Handlers/UncertaintyResultHandler.h"
@@ -67,7 +66,5 @@ namespace Deltares::Server
         UncertaintySettingsHandler uncertaintySettingsHandler;
         SensitivityProjectHandler sensitivityProjectHandler;
         UncertaintyProjectHandler uncertaintyProjectHandler;
-
-        std::unordered_map<std::string, ObjectHandler*> handlers;
     };
 }
