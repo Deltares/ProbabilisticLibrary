@@ -291,6 +291,7 @@
     <ClCompile Include="Optimization\GeneticAlgorithm.cpp" />
     <ClCompile Include="Optimization\GeneticAlgorithmSettings.cpp" />
     <ClCompile Include="Math\ShuffleItems.cpp" />
+    <ClCompile Include="Server\BaseProjectHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -674,6 +675,7 @@
     <ClInclude Include="Optimization\GeneticAlgorithm.h" />
     <ClInclude Include="Optimization\GeneticAlgorithmSettings.h" />
     <ClInclude Include="Math\ShuffleItems.h" />
+    <ClInclude Include="Server\BaseProjectHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

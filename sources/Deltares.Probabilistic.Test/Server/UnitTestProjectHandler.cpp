@@ -25,6 +25,7 @@
 #include "../../Deltares.Probabilistic/Math/RandomValueGenerator.h"
 #include "../../Deltares.Probabilistic/Statistics/StandardNormal.h"
 #include "../../Deltares.Probabilistic/Statistics/CorrelationValueAndType.h"
+#include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
 
 #include <numbers>
 #include <gtest/gtest.h>

@@ -161,6 +161,7 @@
   <ItemGroup>
     <ClInclude Include="Model\ConvergenceReport.h" />
     <ClInclude Include="Model\ConvergenceResult.h" />
+    <ClInclude Include="Server\BaseProjectHandler.h" />
     <ClInclude Include="Server\Handlers\ConvergenceResultHandler.h" />
     <ClInclude Include="Server\Handlers\OptimizationHandlers.h" />
     <ClInclude Include="Proxies\ProxyModelRunner.h" />
@@ -497,6 +498,7 @@
     <ClInclude Include="Server\Handlers\ConvergenceReportHandler.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Server\BaseProjectHandler.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationHandlers.cpp" />
     <ClCompile Include="Proxies\ProxyModelRunner.cpp" />
     <ClCompile Include="Model\BaseModelRunner.cpp" />
