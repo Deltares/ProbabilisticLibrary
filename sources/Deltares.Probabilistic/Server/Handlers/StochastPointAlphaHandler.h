@@ -26,7 +26,6 @@
 #include "FragilityCurveHandler.h"
 #include "StochastHandler.h"
 #include "StoredObjectHandler.h"
-#include "StochastHandler.h"
 #include "../../Model/StochastPointAlpha.h"
 
 namespace Deltares::Server
