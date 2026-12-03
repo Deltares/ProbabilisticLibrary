@@ -40,7 +40,7 @@ namespace Deltares::Server
     {
     public:
         /// <summary>
-        /// Converts a model object type to string
+        /// Converts a n optimization object type to string
         /// </summary>
         /// <param name="type"> type to be converted </param>
         /// <returns> type converted to string </returns>
