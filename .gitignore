@@ -76,6 +76,7 @@ ApplicationPayload.wxs
 *.maf
 *.mtc*
 doc/*.log
+docs/*.log
 docs/funcdesign.pdf
 docs/scientific_background.pdf
 docs/starting_up.pdf

@@ -60,26 +60,23 @@ It will be ignored in the optimization process.
 
 \subsection{Move grid if minimum is on edge} \label{sec:MoveGrid}
 
-If, in any dimension, the optimum is on the edge of a dimension,
-the edge will be extended one step in the direction of the edge.
-This extension can happen in several dimensions at the same time. 
+If the best point is on the edge of a movable dimension, the whole range of that dimension shifts by one grid interval toward that edge.
+Only the newly exposed edge is evaluated, in combination with all values in the other dimensions.
+At most one dimension is shifted per move, in dimension order.
 
-Only dimensions with at least three items can be moved and the items should be defined as minimum/maximum/steps.
-Per dimension this feature is optional.
-
-This process will be repeated until the optimum is not on the edge of the dimension area any more.
+Only dimensions with at least three items and no fixed lower or upper bound can be moved.
+The process repeats until the best point is no longer on an eligible edge or the configured maximum number of grid moves is reached.
 
 \subsection{Refinement of the grid}\label{sec:RefineGrid}
 
-When the minimum has been found, eventually moved (\autoref{sec:MoveGrid}),
-the optimization process will refine the grid automatically around the point with the optimum.
-Per dimension three items will be defined, around the point and with half of the step size.
-This leads to a $3^{N}-1$ new evaluations in an N-dimensional grid. 
+After the grid moves (\autoref{sec:MoveGrid}), the optimization process refines the grid around the best point when refinements are configured.
+For each dimension whose configured number of refinements has not yet been reached, three items are defined: the best point and one point on either side, at half the previous step size.
+Other dimensions are fixed at the best point.
+The full combination of these values is evaluated, including the center point: a step with $R$ refined dimensions performs $3^{R}$ evaluations.
 
-Only dimensions with at least two items can be refined and the items should be defined as minimum/maximum/steps.
-Per dimension this feature is optional.
-
-Several refinement steps can be taken. Refinement stops after a provided number of refinement steps.
+Refinement is controlled by the configured number of refinements per dimension, not by the number of items in the previous grid.
+For a dimension with one item, the previous step size is zero, so its three refinement values coincide.
+Refinement stops when all dimensions have reached their configured numbers of refinement steps.
 
 \begin{figure}[H]
 	\centering
@@ -159,27 +156,23 @@ From these perspectives, so far, two ways of initialization are defined:
 \begin{itemize}
 	\item Uniform:
 	\begin{align}
-	\frac{g_{n} - g_{min}}{g_{max} - g_{min}} = \eta_{n}  \quad \text{with} \quad 0 < \eta_{n} < 1
+	\frac{g_{n} - g_{min}}{g_{max} - g_{min}} = \eta_{n}  \quad \text{with} \quad 0 \leq \eta_{n} < 1
 	\end{align}
 	\item Parabolic:
 	\begin{align}
-	\nonumber &\dfrac{g_{n} - g_{min}}{g_{max} - g_{min}} = \\
-	&\left\{ \begin{array}{lll}
-	\left(\eta_{A} - \eta_{B}\right) \left(\dfrac{1}{\eta_{C}} \dfrac{n-1}{N-1} - 1 \right)^{2} + \eta_{B} & \text{if} & \dfrac{1}{2} < \eta_{C} < \infty \\
-	\left(\eta_{A} - \eta_{B}\right) \left(\dfrac{1}{1 - \eta_{C}} \dfrac{N - n}{N-1} - 1 \right)^{2} + \eta_{B} &  \text{if} & -\infty < \eta_{C} < \dfrac{1}{2} 	\end{array} \right. \\
-	\nonumber &\text{with} \quad \quad 0 < \eta_{A} < 1 \quad \text{and} \quad 0 < \eta_{B} < 1
+	\dfrac{g_{n} - g_{min}}{g_{max} - g_{min}}
+	&= (\eta_{A} - \eta_{B}) \dfrac{(x_n - \eta_{C})^2}{d^2} + \eta_{B}, \\
+	d &= \max(\eta_{C}, 1 - \eta_{C}), \qquad
+	x_n = \begin{cases} (n-1)/(N-1), & N > 1, \\ 0, & N = 1. \end{cases}
 	\end{align}
 \end{itemize}
 
-In the uniform case every gene has its own random number.
+In the uniform case every gene has its own random number in $[0,1)$.
 The corresponding value of the gene ranges between its minimum and maximum value.
 These bounds may even be different for every gene.
-The parabolic case is defined by three random numbers.
-They are chosen in such a way that the parabola for all genes ranges between 0 and 1.
-
-Note that $\eta_{c}$ is the relative position of the parabola's extreme.
-If this position is located outside the gene's position, the available space is not uniformly filled up, since the extreme enforces an extra offset.
-Therefore, it could be decided to fix the extreme always in the gene's range, $0 < \eta_{c} < 1$.
+For parabolic initialization, three random numbers $\eta_A$, $\eta_B$ and $\eta_C$ are drawn from $[0,1)$ for each individual.
+The extreme of the parabola has normalized position $\eta_C$ and value $\eta_B$; its value at the farther endpoint is $\eta_A$.
+This keeps the normalized values between zero and one.
 
 \subsection{Parental selection} 
 \label{sec:ParentalSelection}
@@ -228,18 +221,21 @@ The implementation provides the following methods:
 \label{sec:Mutation}
 
 Mutation makes random changes in a child and provides genetic diversity.
+For each child, one mutation method is selected and a mutation value is generated for each gene.
+Each gene independently receives its mutation value with the configured mutation rate; otherwise it retains its crossover value.
+The mutation anchor is the first individual in the population after the elite has been moved to the beginning; it is not necessarily the best individual.
 The implementation defines three mutation methods:
 
 \begin{itemize}
 	\item Jump: sets each selected gene to a uniformly random value within its bounds.
 	A jump helps finding the global minimum by jumping out of a local minimum. 
 	\item Creep: changes a gene relative to the mutation anchor, by at most the configured creep reduction times the gene range.
-	\item Inversion: reflects a gene across the lower and upper bounds.
+	\item Inversion: mirrors the anchor's gene value about the midpoint of the range, using $g_{min} + (g_{max} - g_{anchor})$.
 \end{itemize}
 
 Each mutation method may be assigned a fraction that determines how often it is selected.
 The crossover and mutation fractions can be randomized separately for every generation or every child.
-After crossover and mutation, the child is checked against fixed lower and upper bounds.
+Creep and inversion mutation values are clamped to any fixed lower and upper bounds.
 
 \subsection{Child selection} \label{sec:ChildSelection}
 
@@ -247,7 +243,7 @@ For each non-elite position, the routine creates two children and retains the ch
 This local tournament between paired children favors improvement while preserving diversity from the remaining population.
 
 The configured elite is passed directly into the next generation.
-It is kept at the beginning of the population and ordered according to objective value.
+It is kept at the beginning of the population, but its members are not necessarily ordered by objective value.
 The elite size and population size are configurable.
 
 The search terminates after the maximum number of generations or after a configured number of generations without improvement.
@@ -260,11 +256,11 @@ Adaptive Particle Swarm Optimization (APSO) is a population-based optimization m
 Each particle represents a candidate vector of optimization parameters.
 The parameter values are considered in normalized form, with values between zero and one, while model evaluations use the corresponding absolute parameter values.
 The implementation starts with a population generated by the parabolic initialization method and evaluates every particle.
+Unlike the genetic algorithm initialization in \autoref{sec:GeneticAlgorithmInitialization}, APSO folds the randomly drawn extreme position into $[0.5,1)$, so the extreme is always in the right half of the gene-position range.
 The particle with the lowest objective value is stored as the best particle found so far.
 
-At every generation, the particles are ranked by objective value and the best configured number of particles is retained as the elite.
+At the start of every generation, the current population is ranked by objective value and the best configured number of particles is selected as the elite.
 New positions are calculated from an APSO branch or a differential-evolution branch.
-The probability of selecting the APSO branch decreases from approximately $0.9$ to $0.1$ over the course of the search.
 
 The step from one population to the next is given by
 
@@ -295,8 +291,8 @@ where
 	$r_{\text{a}}$ & is a random number, generated per parameter, particle and generation [-1, 1]; 
 \end{longtable*}
 
-The algorithm keeps an elite, which consists of the best particles found so far.
-The elite has size $K$.
+The elite consists of the best $K$ particles in the current population at the start of the generation.
+The best particle found so far is tracked separately.
 To improve the population,
 the APSO algorithm is combined with a differential evolution algorithm, which is defined by
 
@@ -327,14 +323,13 @@ r_{\text{s}} > S & X_{\text{DE,} i}^{t+1}
 where
 
 \begin{longtable*}{p{18mm}p{\textwidth-24pt-18mm}}  
-	$S$ & is the APSO/DE separation factor, which linearly declines from 0.9 in the first generation
-	to 0.1 in the last generation; \\  
+	$S$ & is the APSO/DE separation factor, $\max(0.1, 0.9 - t/(0.9G))$, where $t$ is the zero-based generation index and $G$ is the configured maximum number of generations; \\
 	$r_{\text{s}}$ & is a random number, generated per particle and generation [0, 1]; \\  
 \end{longtable*}
 
-Using a random factor, in each iteration and per each particle it is decided
-whether the new particle comes from \autoref{eq:APSO} or from \autoref{eq:DE}.
-This is a random process which uses the APSO/DE separation factor $S$.
+The separation factor starts at $0.9$ and is floored at $0.1$ from the first generation index at or beyond $0.72G$.
+For each particle, a random draw normally determines whether its new position comes from \autoref{eq:APSO} or \autoref{eq:DE}.
+With an elite size of one, the DE branch is skipped for all particles; with an elite size of two, it is skipped for the first two population indices.
 Next, another random process uses the crossover fraction $C$ to decide for each parameter whether that value is updated.
 Parameters not selected by the crossover process remain unchanged.
 
@@ -391,3 +386,6 @@ The number of clusters can be fixed by the user or optimized automatically.
 In the automatic case, the algorithm evaluates solutions with an increasing number of clusters and uses the silhouette coefficient \cite{Rousseeuw1987} to measure cluster quality.
 The silhouette coefficient compares the mean distance within a cluster with the mean distance to the nearest other cluster.
 Values range from $-1$ to $1$, with values near $1$ indicating well-separated clusters.
+The search stops early if the score decreases by more than $10^{-8}$ twice in succession.
+A new solution replaces the best retained solution only if its score improves by more than $10^{-8}$.
+If the best retained score is below $0.5$, the algorithm instead returns a single cluster.
