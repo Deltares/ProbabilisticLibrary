@@ -24,6 +24,7 @@
 #include <string>
 #include "StoredObjectHandler.h"
 #include "../../Model/ConvergenceResult.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "convergence_result";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ConvergenceResult);
         }
 
         double GetValue(const std::shared_ptr<Models::ConvergenceResult>& result, const std::string& property_) override

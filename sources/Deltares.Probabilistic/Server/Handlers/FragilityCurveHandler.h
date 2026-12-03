@@ -25,6 +25,7 @@
 
 #include "DerivedObjectHandler.h"
 #include "../../Reliability/FragilityCurve.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -37,7 +38,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "fragility_curve";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::FragilityCurve);
         }
 
         double GetValue(const std::shared_ptr<Reliability::FragilityCurve>& fragilityCurve, const std::string& property_) override

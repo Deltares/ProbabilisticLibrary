@@ -26,6 +26,7 @@
 #include "../../Statistics/Stochast.h"
 #include "../../Statistics/BaseCorrelation.h"
 #include "StochastHandler.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -37,7 +38,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "correlation_matrix";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::CorrelationMatrix);
         }
 
         int GetIntValue(const std::shared_ptr<Statistics::BaseCorrelation>& correlationMatrix, const std::string& property_) override

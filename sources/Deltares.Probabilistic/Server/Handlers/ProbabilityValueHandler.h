@@ -25,6 +25,7 @@
 #include "ObjectHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Statistics/ProbabilityValue.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -37,7 +38,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "probability_value";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ProbabilityValue);
         }
 
         double GetValue(const std::shared_ptr<Statistics::ProbabilityValue>& probabilityValue, const std::string& property_) override

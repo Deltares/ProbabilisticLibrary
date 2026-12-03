@@ -29,6 +29,7 @@
 #include "SelfCorrelationMatrixHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Combine/CombineProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -41,7 +42,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "combine_project";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::CombineProject);
         }
 
         bool GetBoolValue(const std::shared_ptr<Reliability::CombineProject>& project, const std::string& property_) override

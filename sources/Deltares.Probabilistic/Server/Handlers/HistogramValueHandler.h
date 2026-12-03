@@ -24,6 +24,7 @@
 #include <string>
 #include "StoredObjectHandler.h"
 #include "../../Statistics/HistogramValue.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "histogram_value";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::HistogramValue);
         }
 
         double GetValue(const std::shared_ptr<Statistics::HistogramValue>& histogramValue, const std::string& property_) override

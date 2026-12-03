@@ -24,6 +24,7 @@
 
 #include "StoredObjectHandler.h"
 #include "../../Combine/ExcludingCombineSettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,7 +36,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "excluding_combine_settings";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ExcludingCombineSettings);
         }
 
         std::string GetStringValue(const std::shared_ptr<Reliability::ExcludingCombineSettings>& settings, const std::string& property_) override

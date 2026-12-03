@@ -27,6 +27,7 @@
 #include "StoredObjectHandler.h"
 #include "../../Reliability/Settings.h"
 #include "../../Reliability/DesignPoint.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -38,7 +39,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "settings";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::Settings);
         }
 
         double GetValue(const std::shared_ptr<Reliability::Settings>& settings, const std::string& property_) override

@@ -24,6 +24,7 @@
 
 #include "StoredObjectHandler.h"
 #include "../../Uncertainty/SettingsS.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,7 +36,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "uncertainty_settings";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::UncertaintySettings);
         }
 
         double GetValue(const std::shared_ptr<Uncertainty::SettingsS>& settings, const std::string& property_) override

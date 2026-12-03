@@ -25,6 +25,7 @@
 #include "StoredObjectHandler.h"
 #include "ValidationReportHandler.h"
 #include "../../Model/ModelProjectSettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "settings";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::Settings);
         }
 
         int GetIdValue(const std::shared_ptr<Models::ModelProjectSettings>& settings, const std::string& property_) override

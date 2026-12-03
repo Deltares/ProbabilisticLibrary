@@ -25,6 +25,7 @@
 #include "StoredObjectHandler.h"
 #include "../../Statistics/StandardNormal.h"
 #include "../../Statistics/ProbabilityValue.h"
+#include "ModelObjectType.h"
 
 namespace Deltares::Server
 {
@@ -38,7 +39,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "standard_normal";
+            return ModelObjectTypeConverter::ConvertToString(ModelObjectType::StandardNormal);
         }
 
         double GetValue(int id, const std::string& property_) override

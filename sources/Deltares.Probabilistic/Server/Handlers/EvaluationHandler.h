@@ -22,6 +22,8 @@
 #pragma once
 
 #include <string>
+
+#include "ModelObjectType.h"
 #include "StoredObjectHandler.h"
 #include "../../Model/Evaluation.h"
 
@@ -36,7 +38,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "evaluation";
+            return ModelObjectTypeConverter::ConvertToString(ModelObjectType::Evaluation);
         }
 
         double GetValue(const std::shared_ptr<Models::Evaluation>& evaluation, const std::string& property_) override

@@ -28,6 +28,7 @@
 #include "ScenarioHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Combine/ExcludingCombineProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -40,7 +41,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "excluding_combine_project";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ExcludingCombineProject);
         }
 
         bool GetBoolValue(const std::shared_ptr<Reliability::ExcludingCombineProject>& project, const std::string& property_) override

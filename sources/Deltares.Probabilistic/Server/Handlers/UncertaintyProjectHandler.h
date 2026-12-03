@@ -24,6 +24,7 @@
 
 #include "DerivedObjectHandler.h"
 #include "../../Uncertainty/UncertaintyProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,7 +36,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "uncertainty_project";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::UncertaintyProject);
         }
 
         int GetIdValue(const std::shared_ptr<Uncertainty::UncertaintyProject>& project, const std::string& property_) override

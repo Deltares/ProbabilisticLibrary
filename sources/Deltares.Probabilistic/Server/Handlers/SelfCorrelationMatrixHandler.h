@@ -25,6 +25,7 @@
 #include "StoredObjectHandler.h"
 #include "../../Statistics/SelfCorrelationMatrix.h"
 #include "StochastHandler.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "self_correlation_matrix";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::SelfCorrelationMatrix);
         }
 
         double GetIntArgValue(const std::shared_ptr<Statistics::SelfCorrelationMatrix>& selfCorrelationMatrix, int argument, const std::string& property_) override

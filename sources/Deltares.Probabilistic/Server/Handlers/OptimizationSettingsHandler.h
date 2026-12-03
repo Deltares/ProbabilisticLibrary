@@ -25,6 +25,7 @@
 #include "DerivedObjectHandler.h"
 #include "SearchParameterSettingsHandler.h"
 #include "../../Optimization/OptimizationSettings.h"
+#include "OptimizationObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "optimization_settings";
+            return OptimizationObjectTypeConverter::ConvertToString(OptimizationObjectType::OptimizationSettings);
         }
 
         double GetValue(const std::shared_ptr<Optimization::OptimizationSettings>& settings, const std::string& property_) override

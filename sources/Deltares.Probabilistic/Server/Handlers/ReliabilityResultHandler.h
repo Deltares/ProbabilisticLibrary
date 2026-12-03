@@ -24,6 +24,7 @@
 #include <string>
 #include "DerivedObjectHandler.h"
 #include "../../Reliability/ReliabilityResult.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "reliability_result";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ReliabilityResult);
         }
 
         double GetValue(const std::shared_ptr<Reliability::ReliabilityResult>& result, const std::string& property_) override

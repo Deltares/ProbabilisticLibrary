@@ -292,6 +292,9 @@
     <ClCompile Include="Optimization\GeneticAlgorithmSettings.cpp" />
     <ClCompile Include="Math\ShuffleItems.cpp" />
     <ClCompile Include="Server\BaseProjectHandler.cpp" />
+    <ClCompile Include="Server\Handlers\ModelObjectType.cpp" />
+    <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
+    <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -676,6 +679,9 @@
     <ClInclude Include="Optimization\GeneticAlgorithmSettings.h" />
     <ClInclude Include="Math\ShuffleItems.h" />
     <ClInclude Include="Server\BaseProjectHandler.h" />
+    <ClInclude Include="Server\Handlers\ModelObjectType.h" />
+    <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
+    <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

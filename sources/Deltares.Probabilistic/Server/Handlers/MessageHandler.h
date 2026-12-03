@@ -22,6 +22,8 @@
 #pragma once
 
 #include <string>
+
+#include "ModelObjectType.h"
 #include "StoredObjectHandler.h"
 #include "../../Logging/Message.h"
 
@@ -36,7 +38,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "message"; 
+            return ModelObjectTypeConverter::ConvertToString(ModelObjectType::Message);
         }
 
         std::string GetStringValue(const std::shared_ptr<Logging::Message>& message, const std::string& property_) override

@@ -24,6 +24,7 @@
 
 #include "DerivedObjectHandler.h"
 #include "../../Sensitivity/SensitivitySettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,7 +36,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "sensitivity_settings";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::SensitivitySettings);
         }
 
         double GetValue(const std::shared_ptr<Sensitivity::SensitivitySettings>& settings, const std::string& property_) override

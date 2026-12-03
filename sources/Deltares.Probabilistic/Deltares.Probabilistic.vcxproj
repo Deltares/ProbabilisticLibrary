@@ -159,10 +159,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
+    <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
     <ClInclude Include="Model\ConvergenceReport.h" />
     <ClInclude Include="Model\ConvergenceResult.h" />
     <ClInclude Include="Server\BaseProjectHandler.h" />
     <ClInclude Include="Server\Handlers\ConvergenceResultHandler.h" />
+    <ClInclude Include="Server\Handlers\ModelObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationHandlers.h" />
     <ClInclude Include="Proxies\ProxyModelRunner.h" />
     <ClInclude Include="Model\BaseModelRunner.h" />
@@ -498,6 +501,9 @@
     <ClInclude Include="Server\Handlers\ConvergenceReportHandler.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
+    <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
+    <ClCompile Include="Server\Handlers\ModelObjectType.cpp" />
     <ClCompile Include="Server\BaseProjectHandler.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationHandlers.cpp" />
     <ClCompile Include="Proxies\ProxyModelRunner.cpp" />

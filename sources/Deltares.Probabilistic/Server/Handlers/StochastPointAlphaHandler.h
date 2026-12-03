@@ -27,6 +27,7 @@
 #include "StochastHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Model/StochastPointAlpha.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -39,7 +40,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "alpha";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::Alpha);
         }
 
         double GetValue(const std::shared_ptr<Models::StochastPointAlpha>& alpha, const std::string& property_) override

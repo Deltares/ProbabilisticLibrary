@@ -24,6 +24,7 @@
 
 #include "DerivedObjectHandler.h"
 #include "../../Model/RunProjectSettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,7 +36,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "run_project_settings";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::RunProjectSettings);
         }
 
         std::string GetStringValue(const std::shared_ptr<Models::RunProjectSettings>& settings, const std::string& property_) override

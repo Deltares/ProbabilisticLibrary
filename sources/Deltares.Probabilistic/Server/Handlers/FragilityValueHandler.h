@@ -25,6 +25,7 @@
 #include "StoredObjectHandler.h"
 #include "../../Statistics/FragilityValue.h"
 #include "../../Reliability/DesignPoint.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "fragility_value";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::FragilityValue);
         }
 
         double GetValue(const std::shared_ptr<Statistics::FragilityValue>& fragilityValue, const std::string& property_) override

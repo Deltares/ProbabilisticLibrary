@@ -24,6 +24,7 @@
 
 #include "StoredObjectHandler.h"
 #include "../../Sensitivity/SensitivityProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,7 +36,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "sensitivity_project";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::SensitivityProject);
         }
 
         int GetIdValue(const std::shared_ptr<Sensitivity::SensitivityProject>& project, const std::string& property_) override

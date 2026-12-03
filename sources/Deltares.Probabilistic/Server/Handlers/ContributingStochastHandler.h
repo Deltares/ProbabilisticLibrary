@@ -23,6 +23,7 @@
 
 #include <string>
 
+#include "ProbabilityObjectType.h"
 #include "StoredObjectHandler.h"
 #include "../../Statistics/Stochast.h"
 #include "../../Statistics/ContributingStochast.h"
@@ -38,7 +39,7 @@ namespace Deltares::Server
 
         std::string GetIdentifier() override
         {
-            return "contributing_stochast";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ContributingStochast);
         }
 
         double GetValue(const std::shared_ptr<Statistics::ContributingStochast>& contributingStochast, const std::string& property_) override

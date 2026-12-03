@@ -25,6 +25,7 @@
 #include "DerivedObjectHandler.h"
 #include "../../Statistics/CopulaCorrelation.h"
 #include "StochastHandler.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,7 +37,7 @@ namespace Deltares::Server
     public:
         std::string GetIdentifier() override
         {
-            return "copula_correlation";
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::CopulaCorrelation);
         }
 
         double GetIndexedIndexedValue(const std::shared_ptr<Statistics::CopulaCorrelation>& correlationMatrix, const std::string& property_, int index1, int index2) override
