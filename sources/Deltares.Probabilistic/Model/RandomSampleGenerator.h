@@ -20,7 +20,7 @@
 // All rights reserved.
 //
 #pragma once
-#include "RandomSettings.h"
+#include "RandomSampleSettings.h"
 #include "Sample.h"
 #include "SampleProvider.h"
 #include "../Math/RandomValueGenerator.h"
@@ -32,14 +32,14 @@ namespace Deltares::Models
     public:
         RandomSampleGenerator() {}
 
-        RandomSampleGenerator(std::shared_ptr<RandomSettings> settings, std::shared_ptr<Reliability::StochastSettingsSet> stochastSet)
+        RandomSampleGenerator(std::shared_ptr<RandomSampleSettings> settings, std::shared_ptr<Reliability::StochastSettingsSet> stochastSet)
         {
             this->Settings = settings;
             this->Settings->StochastSet = stochastSet;
             this->initialize();
         }
 
-        std::shared_ptr<RandomSettings> Settings = std::make_shared<RandomSettings>();
+        std::shared_ptr<RandomSampleSettings> Settings = std::make_shared<RandomSampleSettings>();
         std::shared_ptr<SampleProvider> sampleProvider = nullptr;
         Numeric::RandomValueGenerator random;
 

@@ -37,6 +37,8 @@ set_target_properties(Deltares.Probabilistic.CWrapper
   PROPERTIES
     CXX_STANDARD 20
     POSITION_INDEPENDENT_CODE 1
+    VERSION ${ver_major}.${ver_minor}.${ver_patch}
+    SOVERSION ${ver_major}
 )
 
 target_link_libraries(Deltares.Probabilistic.CWrapper Deltares.Probabilistic)
@@ -44,5 +46,3 @@ target_link_libraries(Deltares.Probabilistic.CWrapper Deltares.Probabilistic)
 if(WIN32)
     target_link_options(Deltares.Probabilistic.CWrapper PRIVATE "$<$<CONFIG:Debug>:/Debug>")
 endif()
-
-

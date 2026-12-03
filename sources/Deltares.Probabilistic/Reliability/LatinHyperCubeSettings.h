@@ -22,6 +22,7 @@
 #pragma once
 
 #include "../Model/RandomSettings.h"
+#include "../Model/RandomSampleSettings.h"
 #include "../Model/Validatable.h"
 #include "DesignPointBuilder.h"
 
@@ -43,7 +44,7 @@ namespace Deltares::Reliability
         /**
          * \brief settings for the random number generator
          */
-        std::shared_ptr<Deltares::Models::RandomSettings> randomSettings = std::make_shared<Deltares::Models::RandomSettings>();
+        std::shared_ptr<Deltares::Models::RandomSampleSettings> randomSettings = std::make_shared<Deltares::Models::RandomSampleSettings>();
 
         /**
          * \brief Settings for individual stochastic variables, such as the start value
@@ -62,7 +63,7 @@ namespace Deltares::Reliability
         void validate(Logging::ValidationReport& report) const override
         {
             Logging::ValidationSupport::checkMinimumInt(report, 1, MinimumSamples, "minimum samples");
-            runSettings->validate(report);
+            RunSettings->validate(report, true);
         }
 
         /**

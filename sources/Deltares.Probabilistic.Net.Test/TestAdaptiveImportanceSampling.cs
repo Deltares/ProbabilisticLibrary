@@ -19,7 +19,7 @@
 // Stichting Deltares and remain full property of Stichting Deltares at all times.
 // All rights reserved.
 //
-﻿using Deltares.Probabilistic.Model;
+using Deltares.Probabilistic.Model;
 using Deltares.Probabilistic.Reliability;
 using Deltares.Probabilistic.Statistics;
 using NUnit.Framework.Legacy;
