@@ -45,7 +45,7 @@ namespace Deltares::Server
         case ProbabilityObjectType::Scenario: return "scenario";
         case ProbabilityObjectType::Settings: return "settings";
         case ProbabilityObjectType::StochastSettings: return "stochast_settings";
-        case ProbabilityObjectType::StochastPoint: return "";
+        case ProbabilityObjectType::StochastPoint: return "stochast_point";
         case ProbabilityObjectType::DesignPoint: return "design_point";
         case ProbabilityObjectType::Alpha: return "alpha";
         case ProbabilityObjectType::FragilityCurve: return "fragility_curve";
