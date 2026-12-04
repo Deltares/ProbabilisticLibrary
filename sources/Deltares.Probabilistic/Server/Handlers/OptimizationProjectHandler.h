@@ -23,9 +23,9 @@
 #include <string>
 
 #include "DerivedObjectHandler.h"
+#include "OptimizationObjectType.h"
 #include "OptimizationResultHandler.h"
 #include "OptimizationSettingsHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Optimization/OptimizationProject.h"
 
 namespace Deltares::Server
@@ -36,9 +36,9 @@ namespace Deltares::Server
     class OptimizationProjectHandler : public DerivedObjectHandler<Optimization::OptimizationProject, Models::ModelProject>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::OptimizationProject;
+            return OptimizationObjectTypeConverter::ConvertToString(OptimizationObjectType::OptimizationProject);
         }
 
         int GetIdValue(const std::shared_ptr<Optimization::OptimizationProject>& project, const std::string& property_) override

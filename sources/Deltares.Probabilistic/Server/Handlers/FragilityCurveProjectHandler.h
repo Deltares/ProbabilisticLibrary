@@ -26,6 +26,7 @@
 #include "FragilityCurveSettingsHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Reliability/FragilityCurveProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,9 +37,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::FragilityCurveProject;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::FragilityCurveProject);
         }
 
         int GetIdValue(const std::shared_ptr<Reliability::FragilityCurveProject>& project, const std::string& property_) override

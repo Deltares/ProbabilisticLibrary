@@ -25,6 +25,7 @@
 #include "../../Deltares.Probabilistic/Math/RandomValueGenerator.h"
 #include "../../Deltares.Probabilistic/Statistics/StandardNormal.h"
 #include "../../Deltares.Probabilistic/Statistics/CorrelationValueAndType.h"
+#include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
 
 #include <numbers>
 #include <gtest/gtest.h>
@@ -161,20 +162,21 @@ namespace Deltares::Probabilistic::Test
     void UnitTestProjectHandler::TestProjectEntries()
     {
         using namespace Server;
-        using enum ObjectType;
 
-        bool found_entry = ProjectEntries::CanHandle("message");
+        auto handler = ProjectHandler();
+
+        bool found_entry = handler.CanHandle("message");
         EXPECT_TRUE(found_entry);
-        bool missing_entry = ProjectEntries::CanHandle("MESSAGE");
+        bool missing_entry = handler.CanHandle("MESSAGE");
         EXPECT_FALSE(missing_entry);
 
-        ObjectType type = ProjectEntries::GetType("stochast");
-        EXPECT_EQ(type, Stochast);
+        int id = handler.Create("stochast");
+        EXPECT_GT(id, 0);
 
         std::string error_message;
         try
         {
-            ProjectEntries::GetType("STOCHAST");
+            handler.Create("STOCHAST");
         }
         catch (const Reliability::ProbabilisticLibraryException& e)
         {
@@ -189,19 +191,75 @@ namespace Deltares::Probabilistic::Test
 
         auto handler = ProjectHandler();
         auto ids = std::vector<int>();
-        for (const auto& [name, type] : ProjectEntries::all_entries)
+
+        std::vector<std::string>all_entries = GetAllEntries();
+
+        for (const auto& name : all_entries)
         {
-            if (type != ObjectType::ValidationReport)
-            {
-                ids.push_back(handler.Create(name));
-            }
+            ids.push_back(handler.Create(name));
         }
-        EXPECT_EQ(handler.GetStatus("count_entries"), ProjectEntries::all_entries.size() - 1);
+
+        EXPECT_EQ(handler.GetStatus("count_entries"), all_entries.size());
         for (const auto& id : ids)
         {
             handler.Destroy(id);
         }
         EXPECT_EQ(handler.GetStatus("count_entries"), 0);
+    }
+
+    std::vector<std::string> UnitTestProjectHandler::GetAllEntries()
+    {
+        return {
+            "message",
+            "evaluation",
+            "convergence_result",
+            "validation_report",
+            "model_parameter",
+            "histogram_value",
+            "discrete_value",
+            "fragility_value",
+            "probability_value",
+            "standard_normal",
+            "stochast",
+            "scenario",
+            "contributing_stochast",
+            "correlation_matrix",
+            "copula_correlation",
+            "self_correlation_matrix",
+            "stochast_settings",
+            "alpha",
+            "stochast_point",
+            "conditional_value",
+            "run_project_settings",
+            "run_project",
+            "fragility_curve",
+            "limit_state_function",
+            "probability_limit_state_function",
+            "combined_limit_state_function",
+            "reliability_result",
+            "convergence_report",
+            "design_point",
+            "settings",
+            "fragility_curve_settings",
+            "combine_settings",
+            "excluding_combine_settings",
+            "combine_project",
+            "excluding_combine_project",
+            "length_effect_project",
+            "fragility_curve_project",
+            "project",
+            "optimization_project",
+            "optimization_result",
+            "optimization_settings",
+            "search_parameter_settings",
+            "uncertainty_result",
+            "sensitivity_result",
+            "sensitivity_value",
+            "sensitivity_settings",
+            "uncertainty_settings",
+            "sensitivity_project",
+            "uncertainty_project"
+        };
     }
 }
 

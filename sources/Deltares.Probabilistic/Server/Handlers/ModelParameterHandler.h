@@ -24,6 +24,7 @@
 #include <string>
 #include "StoredObjectHandler.h"
 #include "../../Model/ModelInputParameter.h"
+#include "ModelObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +35,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ModelParameter;
+            return ModelObjectTypeConverter::ConvertToString(ModelObjectType::ModelParameter);
         }
 
         double GetValue(const std::shared_ptr<Models::ModelInputParameter>& modelParameter, const std::string& property_) override

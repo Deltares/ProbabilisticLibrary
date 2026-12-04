@@ -24,8 +24,8 @@
 
 #include "DerivedObjectHandler.h"
 #include "SearchParameterSettingsHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Optimization/OptimizationSettings.h"
+#include "OptimizationObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +35,9 @@ namespace Deltares::Server
     class OptimizationSettingsHandler : public DerivedObjectHandler<Optimization::OptimizationSettings, Models::ModelProjectSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::OptimizationSettings;
+            return OptimizationObjectTypeConverter::ConvertToString(OptimizationObjectType::OptimizationSettings);
         }
 
         double GetValue(const std::shared_ptr<Optimization::OptimizationSettings>& settings, const std::string& property_) override

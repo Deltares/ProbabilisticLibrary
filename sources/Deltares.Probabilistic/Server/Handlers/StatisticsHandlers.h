@@ -21,8 +21,6 @@
 //
 #pragma once
 
-#include "../ProjectEntries.h"
-
 #include "ContributingStochastHandler.h"
 #include "CopulaCorrelationHandler.h"
 #include "CorrelationMatrixHandler.h"
@@ -42,13 +40,14 @@
 #include "RunProjectSettingsHandler.h"
 #include "StochastPointHandler.h"
 #include "StochastSettingsHandler.h"
+#include "ModelProjectHandler.h"
 
 namespace Deltares::Server
 {
     class StatisticsHandlers
     {
     public:
-        void InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers);
+        void InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers);
 
         HistogramValueHandler histogramValueHandler;
         DiscreteValueHandler discreteValueHandler;

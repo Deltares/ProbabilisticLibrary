@@ -23,8 +23,8 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Combine/ExcludingCombineSettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +34,9 @@ namespace Deltares::Server
     class ExcludingCombineSettingsHandler : public StoredObjectHandler<Reliability::ExcludingCombineSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ExcludingCombineSettings;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ExcludingCombineSettings);
         }
 
         std::string GetStringValue(const std::shared_ptr<Reliability::ExcludingCombineSettings>& settings, const std::string& property_) override

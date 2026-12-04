@@ -25,9 +25,9 @@
 #include "ModelProjectSettingsHandler.h"
 #include "StochastSettingsHandler.h"
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/Settings.h"
 #include "../../Reliability/DesignPoint.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -37,9 +37,9 @@ namespace Deltares::Server
     class ReliabilitySettingsHandler : public DerivedObjectHandler<Reliability::Settings, Models::ModelProjectSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::Settings;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::Settings);
         }
 
         double GetValue(const std::shared_ptr<Reliability::Settings>& settings, const std::string& property_) override

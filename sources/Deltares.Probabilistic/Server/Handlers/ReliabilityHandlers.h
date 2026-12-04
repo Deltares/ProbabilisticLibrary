@@ -21,9 +21,7 @@
 //
 #pragma once
 
-#include <unordered_map>
-
-#include "ObjectHandler.h"
+#include "../BaseProjectHandler.h"
 #include "ConvergenceReportHandler.h"
 #include "FragilityCurveHandler.h"
 #include "LimitStateFunctionHandler.h"
@@ -38,14 +36,12 @@
 #include "ReliabilitySettingsHandler.h"
 #include "StatisticsHandlers.h"
 
-#include "../ProjectEntries.h"
-
 namespace Deltares::Server
 {
     class ReliabilityHandlers
     {
     public:
-        void InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers, StatisticsHandlers* statisticsHandlers);
+        void InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers, StatisticsHandlers* statisticsHandlers);
 
         FragilityCurveHandler fragilityCurveHandler;
         DesignPointHandler designPointHandler;

@@ -26,6 +26,7 @@
 #include "SelfCorrelationMatrixHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Combine/LengthEffectProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,9 +37,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::LengthEffectProject;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::LengthEffectProject);
         }
 
         double GetValue(const std::shared_ptr<Reliability::LengthEffectProject>& project, const std::string& property_) override

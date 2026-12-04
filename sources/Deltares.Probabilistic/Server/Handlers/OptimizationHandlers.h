@@ -21,18 +21,18 @@
 //
 #pragma once
 
+#include "../BaseProjectHandler.h"
 #include "ModelHandlers.h"
 #include "OptimizationResultHandler.h"
 #include "OptimizationSettingsHandler.h"
 #include "OptimizationProjectHandler.h"
-#include "../ProjectEntries.h"
 
 namespace Deltares::Server
 {
     class OptimizationHandlers
     {
     public:
-        void InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers);
+        void InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers);
 
         OptimizationProjectHandler optimizationProjectHandler; 
         OptimizationSettingsHandler optimizationSettingsHandler;

@@ -23,8 +23,9 @@
 
 #include <string>
 #include "StoredObjectHandler.h"
-#include "DesignPointHandler.h"
 #include "../../Uncertainty/UncertaintyResult.h"
+#include "StochastHandler.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +36,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::UncertaintyResult;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::UncertaintyResult);
         }
 
         int GetIntValue(const std::shared_ptr<Uncertainty::UncertaintyResult>& result, const std::string& property_) override

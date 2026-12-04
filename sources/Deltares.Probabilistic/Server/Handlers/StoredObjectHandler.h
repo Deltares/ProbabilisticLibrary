@@ -24,7 +24,6 @@
 #include <type_traits>
 #include <unordered_map>
 #include "ObjectHandler.h"
-#include "../ProjectEntries.h"
 #include "../../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Server
@@ -52,8 +51,6 @@ namespace Deltares::Server
         std::vector<GetObjectIdCallBack<T>> inheritedIdCallbacks;
 
     public:
-
-        virtual ObjectType GetObjectType() = 0;
 
         /**
          * Registers callbacks to inherited handlers
@@ -85,7 +82,7 @@ namespace Deltares::Server
         {
             if constexpr (std::is_abstract_v<T>)
             {
-                throw Reliability::ProbabilisticLibraryException("Cannot create abstract class " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+                throw Reliability::ProbabilisticLibraryException("Cannot create abstract class " + GetIdentifier());
             }
             else
             {
@@ -96,7 +93,7 @@ namespace Deltares::Server
                 objects[id] = value;
                 object_ids[value] = id;
 
-                admin->RegisterType(id, GetObjectType());
+                admin->RegisterType(id, this);
 
                 return id;
             }
@@ -210,7 +207,7 @@ namespace Deltares::Server
                 objects[id] = object;
                 object_ids[object] = id;
 
-                admin->RegisterType(id, GetObjectType());
+                admin->RegisterType(id, this);
             }
 
             return id;
@@ -226,7 +223,7 @@ namespace Deltares::Server
 
         virtual double GetValue(const std::shared_ptr<T>& object, const std::string& property_)
         {
-            throw Reliability::ProbabilisticLibraryException("GetValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetValue(int id, const std::string& property_, double value) override
@@ -237,7 +234,7 @@ namespace Deltares::Server
 
         virtual void SetValue(const std::shared_ptr<T>& object, const std::string& property_, double value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // indexed double
@@ -250,7 +247,7 @@ namespace Deltares::Server
 
         virtual double GetIndexedValue(const std::shared_ptr<T>& object, const std::string& property_, int index)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIndexedValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIndexedValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetIndexedValue(int id, const std::string& property_, int index, double value) override
@@ -261,7 +258,7 @@ namespace Deltares::Server
 
         virtual void SetIndexedValue(const std::shared_ptr<T>& object, const std::string& property_, int index, double value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetIndexedValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetIndexedValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // indexed int
@@ -274,7 +271,7 @@ namespace Deltares::Server
 
         virtual int GetIndexedIntValue(const std::shared_ptr<T>& object, const std::string& property_, int index)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIndexedIntValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIndexedIntValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // indexed indexed double
@@ -287,7 +284,7 @@ namespace Deltares::Server
 
         virtual double GetIndexedIndexedValue(const std::shared_ptr<T>& object, const std::string& property_, int index1, int index2)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIndexedIndexedValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIndexedIndexedValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetIndexedIndexedValue(int id, const std::string& property_, int index1, int index2, double value) override
@@ -298,7 +295,7 @@ namespace Deltares::Server
 
         virtual void SetIndexedIndexedValue(const std::shared_ptr<T>& object, const std::string& property_, int index1, int index2, double value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetIndexedIndexedValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetIndexedIndexedValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // indexed indexed int
@@ -311,7 +308,7 @@ namespace Deltares::Server
 
         virtual void SetIndexedIndexedIntValue(const std::shared_ptr<T>& object, const std::string& property_, int index1, int index2, int value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetIndexedIndexedIntValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetIndexedIndexedIntValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // arg
@@ -324,7 +321,7 @@ namespace Deltares::Server
 
         virtual double GetArgValue(const std::shared_ptr<T>& object, const std::string& property_, double argument)
         {
-            throw Reliability::ProbabilisticLibraryException("GetArgValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetArgValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetArgValue(int id, const std::string& property_, double argument, double value) override
@@ -335,7 +332,7 @@ namespace Deltares::Server
 
         virtual void SetArgValue(const std::shared_ptr<T>& object, const std::string& property_, double argument, double value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetArgValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetArgValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // int arg
@@ -348,7 +345,7 @@ namespace Deltares::Server
 
         virtual double GetIntArgValue(const std::shared_ptr<T>& object, int argument, const std::string& property_)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIntArgValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIntArgValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetIntArgValue(int id, int argument, const std::string& property_, double value) override
@@ -359,7 +356,7 @@ namespace Deltares::Server
 
         virtual void SetIntArgValue(const std::shared_ptr<T>& object, int argument, const std::string& property_, double value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetIntArgValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetIntArgValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // int
@@ -372,7 +369,7 @@ namespace Deltares::Server
 
         virtual int GetIntValue(const std::shared_ptr<T>& object, const std::string& property_)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIntValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIntValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetIntValue(int id, const std::string& property_, int value) override
@@ -383,7 +380,7 @@ namespace Deltares::Server
 
         virtual void SetIntValue(const std::shared_ptr<T>& object, const std::string& property_, int value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetIntValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetIntValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // id
@@ -396,7 +393,7 @@ namespace Deltares::Server
 
         virtual int GetIdValue(const std::shared_ptr<T>& object, const std::string& property_)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIdValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIdValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         int GetIndexedIdValue(int id, const std::string& property_, int index) override
@@ -407,7 +404,7 @@ namespace Deltares::Server
 
         virtual int GetIndexedIdValue(const std::shared_ptr<T>& object, const std::string& property_, int index)
         {
-            throw Reliability::ProbabilisticLibraryException("GetIndexedIdValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetIndexedIdValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetIdValues(std::vector<std::shared_ptr<T>>& list, int* ids, int size)
@@ -430,7 +427,7 @@ namespace Deltares::Server
 
         virtual void SetArrayValue(const std::shared_ptr<T>& object, const std::string& property_, double* values, int size)
         {
-            throw Reliability::ProbabilisticLibraryException("SetArrayValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetArrayValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetArrayIntValue(int id, const std::string& property_, int* values, int size) override
@@ -441,7 +438,7 @@ namespace Deltares::Server
 
         virtual void SetArrayIntValue(const std::shared_ptr<T>& object, const std::string& property_, int* values, int size)
         {
-            throw Reliability::ProbabilisticLibraryException("SetArrayIntValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetArrayIntValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // bool
@@ -454,7 +451,7 @@ namespace Deltares::Server
 
         virtual bool GetBoolValue(const std::shared_ptr<T>& object, const std::string& property_)
         {
-            throw Reliability::ProbabilisticLibraryException("GetBoolValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetBoolValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetBoolValue(int id, const std::string& property_, bool value) override
@@ -465,7 +462,7 @@ namespace Deltares::Server
 
         virtual void SetBoolValue(const std::shared_ptr<T>& object, const std::string& property_, bool value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetBoolValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetBoolValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // std::string
@@ -478,7 +475,7 @@ namespace Deltares::Server
 
         virtual std::string GetStringValue(const std::shared_ptr<T>& object, const std::string& property_)
         {
-            throw Reliability::ProbabilisticLibraryException("GetStringValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetStringValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetStringValue(int id, const std::string& property_, const std::string& value) override
@@ -489,7 +486,7 @@ namespace Deltares::Server
 
         virtual void SetStringValue(const std::shared_ptr<T>& object, const std::string& property_, const std::string& value)
         {
-            throw Reliability::ProbabilisticLibraryException("SetStringValue: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("SetStringValue: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         // method
@@ -502,7 +499,7 @@ namespace Deltares::Server
 
         virtual void Execute(const std::shared_ptr<T>& object, const std::string& method_)
         {
-            throw Reliability::ProbabilisticLibraryException("Execute: unknown method " + method_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("Execute: unknown method " + method_ + " in " + GetIdentifier());
         }
 
         // callbacks
@@ -515,7 +512,7 @@ namespace Deltares::Server
 
         virtual void SetCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ZValuesCallBack callBack)
         {
-            throw Reliability::ProbabilisticLibraryException("GetCallBack: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
@@ -537,7 +534,7 @@ namespace Deltares::Server
 
         virtual void SetMultipleCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ZValuesMultipleCallBack callBack)
         {
-            throw Reliability::ProbabilisticLibraryException("GetMultipleCallBack: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetMultipleCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callBack) override
@@ -548,7 +545,7 @@ namespace Deltares::Server
 
         virtual void SetEmptyCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::EmptyCallBack callBack)
         {
-            throw Reliability::ProbabilisticLibraryException("GetEmptyCallBack: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetEmptyCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetModelSampleCallBack(int id, const std::string& property_, Models::ModelSampleCallback callBack) override
@@ -559,7 +556,7 @@ namespace Deltares::Server
 
         virtual void SetModelSampleCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ModelSampleCallback callBack)
         {
-            throw Reliability::ProbabilisticLibraryException("GetModelSampleCallBack: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetModelSampleCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
         void SetMultipleModelSampleCallBack(int id, const std::string& property_, Models::MultipleModelSampleCallback callBack) override
@@ -570,7 +567,7 @@ namespace Deltares::Server
 
         virtual void SetMultipleModelSampleCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::MultipleModelSampleCallback callBack)
         {
-            throw Reliability::ProbabilisticLibraryException("GetMultipleModelSampleCallBack: unknown property " + property_ + " in " + ProjectEntries::GetObjectTypeString(GetObjectType()));
+            throw Reliability::ProbabilisticLibraryException("GetMultipleModelSampleCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
     };
 }

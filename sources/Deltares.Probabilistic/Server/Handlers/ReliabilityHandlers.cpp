@@ -21,12 +21,9 @@
 //
 #include "ReliabilityHandlers.h"
 
-#include <unordered_map>
-#include "ObjectHandler.h"
-
 namespace Deltares::Server
 {
-    void ReliabilityHandlers::InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers, StatisticsHandlers* statisticsHandlers)
+    void ReliabilityHandlers::InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers, StatisticsHandlers* statisticsHandlers)
     {
         fragilityCurveHandler.SetBaseHandler(&statisticsHandlers->stochastHandler);
 
@@ -70,22 +67,22 @@ namespace Deltares::Server
         reliabilityProjectHandler.limitStateFunctionHandler = &limitStateFunctionHandler;
         reliabilityProjectHandler.designPointHandler = &designPointHandler;
 
-        handlers[ObjectType::FragilityCurve] = &fragilityCurveHandler;
-        handlers[ObjectType::LimitStateFunction] = &limitStateFunctionHandler;
-        handlers[ObjectType::ProbabilityLimitStateFunction] = &probabilityLimitStateFunctionHandler;
-        handlers[ObjectType::CombinedLimitStateFunction] = &combinedLimitStateFunctionHandler;
-        handlers[ObjectType::ReliabilityResult] = &reliabilityResultHandler;
-        handlers[ObjectType::ConvergenceReport] = &convergenceReportHandler;
-        handlers[ObjectType::DesignPoint] = &designPointHandler;
-        handlers[ObjectType::Settings] = &reliabilitySettingsHandler;
-        handlers[ObjectType::FragilityCurveSettings] = &fragilityCurveSettingsHandler;
-        handlers[ObjectType::CombineSettings] = &combineSettingsHandler;
-        handlers[ObjectType::ExcludingCombineSettings] = &excludingCombineSettingsHandler;
-        handlers[ObjectType::CombineProject] = &combineProjectHandler;
-        handlers[ObjectType::ExcludingCombineProject] = &excludingCombineProjectHandler;
-        handlers[ObjectType::LengthEffectProject] = &lengthEffectProjectHandler;
-        handlers[ObjectType::FragilityCurveProject] = &fragilityCurveProjectHandler;
-        handlers[ObjectType::Project] = &reliabilityProjectHandler;
+        handler->Register(&fragilityCurveHandler);
+        handler->Register(&limitStateFunctionHandler);
+        handler->Register(&probabilityLimitStateFunctionHandler);
+        handler->Register(&combinedLimitStateFunctionHandler);
+        handler->Register(&reliabilityResultHandler);
+        handler->Register(&convergenceReportHandler);
+        handler->Register(&designPointHandler);
+        handler->Register(&reliabilitySettingsHandler);
+        handler->Register(&fragilityCurveSettingsHandler);
+        handler->Register(&combineSettingsHandler);
+        handler->Register(&excludingCombineSettingsHandler);
+        handler->Register(&combineProjectHandler);
+        handler->Register(&excludingCombineProjectHandler);
+        handler->Register(&lengthEffectProjectHandler);
+        handler->Register(&fragilityCurveProjectHandler);
+        handler->Register(&reliabilityProjectHandler);
     }
 }
 

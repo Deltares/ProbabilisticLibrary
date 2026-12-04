@@ -23,8 +23,8 @@
 #include <string>
 
 #include "DerivedObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Statistics/CorrelationMatrix.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +34,9 @@ namespace Deltares::Server
     class CorrelationMatrixHandler : public DerivedObjectHandler<Statistics::CorrelationMatrix, Statistics::BaseCorrelation>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::CorrelationMatrix;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::CorrelationMatrix);
         }
 
         bool GetBoolValue(const std::shared_ptr<Statistics::CorrelationMatrix>& correlationMatrix, const std::string& property_) override
