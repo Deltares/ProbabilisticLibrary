@@ -194,17 +194,30 @@ namespace Deltares::Probabilistic::Test
 
         std::vector<std::string>all_entries = GetAllEntries();
 
+        // check all types are registered
+        EXPECT_EQ(handler.GetStatus("count_types"), all_entries.size());
+
+        // check no entries are created yet
+        EXPECT_EQ(handler.GetStatus("count_entries"), 0);
+
         for (const auto& name : all_entries)
         {
             ids.push_back(handler.Create(name));
         }
 
+        // check all entries are created
         EXPECT_EQ(handler.GetStatus("count_entries"), all_entries.size());
+
         for (const auto& id : ids)
         {
             handler.Destroy(id);
         }
+
+        // check all entries are destroyed
         EXPECT_EQ(handler.GetStatus("count_entries"), 0);
+
+        // all types are still registered, so the count_types should still be the same
+        EXPECT_EQ(handler.GetStatus("count_types"), all_entries.size());
     }
 
     std::vector<std::string> UnitTestProjectHandler::GetAllEntries()

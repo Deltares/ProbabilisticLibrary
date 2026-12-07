@@ -257,6 +257,11 @@ namespace Deltares::Server
         {
             return admin.GetSize();
         }
+        else if (command == "count_types")
+        {
+            return static_cast<int>(handlers.size());
+        }
+
         return -1;
     }
 
