@@ -175,7 +175,7 @@ namespace Deltares::Server
             }
         }
 
-        void SetProgressCallBacks(const std::shared_ptr<Models::ModelProject>& project, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
+        void SetProgressCallBacks(const std::shared_ptr<Models::ModelProject>& project, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual) override
         {
             project->progressIndicator = std::make_shared<Models::ProgressIndicator>(progress, detailed, textual);
         }

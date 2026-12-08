@@ -70,7 +70,7 @@ namespace Deltares::Server
         void SetCallBack(int id, const std::string& property_, Models::ZValuesCallBack callBack) override;
         void SetMultipleCallBack(int id, const std::string& property_, Models::ZValuesMultipleCallBack callBack) override;
         void SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callBack) override;
-        void SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override;
+        void SetProgressCallBacks(int id, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual) override;
         void SetModelSampleCallBack(int id, const std::string& property_, Models::ModelSampleCallback callBack) override;
         void SetMultipleModelSampleCallBack(int id, const std::string& property_, Models::MultipleModelSampleCallback callBack) override;
         void Execute(int id, const std::string& method_) override;

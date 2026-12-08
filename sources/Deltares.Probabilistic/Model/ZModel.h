@@ -39,9 +39,16 @@ namespace Deltares::Models
     using ZValuesMultipleCallBack = void(*)(int arraySize, double** data, int inputSize, double** outputValues);
     using EmptyCallBack = void(*)();
 
-    using ProgressCallBack = void(*)(double progress);
-    using DetailedProgressCallBack = void(*)(int step, int loop, double reliability, double convergence);
-    using TextualProgressCallBack = void(*)(int progressIndicator, const char* text);
+    // C-compatible callback type, retained for the exported API.
+    using ProgressCallbackPtr = void (*)(double);
+    using DetailedProgressCallbackPtr = void(*)(int step, int loop, double reliability, double convergence);
+    using TextualProgressCallbackPtr = void(*)(int progressIndicator, const char* text);
+
+    // Internal C++ callback type.
+    using ProgressCallback = std::function<void(double)>;
+    using DetailedProgressCallback = std::function<void(int step, int loop, double reliability, double convergence)>;
+    using TextualProgressCallback = std::function<void(int progressIndicator, const char* text)>;
+
 
     class ZModel
     {

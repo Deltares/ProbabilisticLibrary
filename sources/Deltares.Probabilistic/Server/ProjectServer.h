@@ -92,7 +92,7 @@ namespace Deltares::Server
         void SetEmptyCallBack(int id, std::string property_, Models::EmptyCallBack callBack);
         void SetModelSampleCallBack(int id, std::string property_, Models::ModelSampleCallback callBack);
         void SetMultipleModelSampleCallBack(int id, std::string property_, Models::MultipleModelSampleCallback callBack);
-        void SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual);
+        void SetProgressCallBacks(int id, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual);
         void Execute(int id, std::string method_);
         void SetHandler(std::shared_ptr<BaseHandler> handler);
         void Exit();

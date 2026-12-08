@@ -515,13 +515,13 @@ namespace Deltares::Server
             throw Reliability::ProbabilisticLibraryException("GetCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
-        void SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
+        void SetProgressCallBacks(int id, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual) override
         {
             std::shared_ptr<T> object = GetObject(id);
             return SetProgressCallBacks(object, progress, detailed, textual);
         }
 
-        virtual void SetProgressCallBacks(const std::shared_ptr<T>& object, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual)
+        virtual void SetProgressCallBacks(const std::shared_ptr<T>& object, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual)
         {
             throw Reliability::ProbabilisticLibraryException("SetProgressCallBacks");
         }

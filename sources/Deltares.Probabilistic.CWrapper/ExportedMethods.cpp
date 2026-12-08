@@ -607,7 +607,8 @@ extern "C" DLL_PUBLIC void SetMultipleModelSampleCallback(int id, const char* pr
     }
 }
 
-extern "C" DLL_PUBLIC void SetProgressCallBacks(int id, Deltares::Models::ProgressCallBack progress, Deltares::Models::DetailedProgressCallBack detailed, Deltares::Models::TextualProgressCallBack textual)
+extern "C" DLL_PUBLIC void SetProgressCallBacks(int id, Deltares::Models::ProgressCallbackPtr progress,
+    Deltares::Models::DetailedProgressCallbackPtr detailed, Deltares::Models::TextualProgressCallbackPtr textual)
 {
     try
     {

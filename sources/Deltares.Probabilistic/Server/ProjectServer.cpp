@@ -224,7 +224,7 @@ namespace Deltares::Server
         handler->SetMultipleModelSampleCallBack(id, property_, callBack);
     }
 
-    void ProjectServer::SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual)
+    void ProjectServer::SetProgressCallBacks(int id, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual)
     {
         handler->SetProgressCallBacks(id, progress, detailed, textual);
     }
