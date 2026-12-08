@@ -22,9 +22,9 @@
 #pragma once
 
 #include <string>
-#include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
+#include "DerivedObjectHandler.h"
 #include "../../Reliability/ReliabilityResult.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +35,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ReliabilityResult;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ReliabilityResult);
         }
 
         double GetValue(const std::shared_ptr<Reliability::ReliabilityResult>& result, const std::string& property_) override

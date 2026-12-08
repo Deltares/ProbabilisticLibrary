@@ -24,8 +24,8 @@
 
 #include "FragilityCurveHandler.h"
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/ProbabilityLimitStateFunction.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +35,9 @@ namespace Deltares::Server
     class ProbabilityLimitStateFunctionHandler : public DerivedObjectHandler<Reliability::ProbabilityLimitStateFunction, Reliability::LimitStateFunction>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ProbabilityLimitStateFunction;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ProbabilityLimitStateFunction);
         }
 
         int GetIdValue(const std::shared_ptr<Reliability::ProbabilityLimitStateFunction>& probabilityLimitStateFunction, const std::string& property_) override

@@ -23,7 +23,7 @@
 
 namespace Deltares::Server
 {
-    void StatisticsHandlers::InitializeHandlers(std::unordered_map<ObjectType, ObjectHandler*>& handlers, ModelHandlers* modelHandlers)
+    void StatisticsHandlers::InitializeHandlers(BaseProjectHandler* handler, ModelHandlers* modelHandlers)
     {
         stochastHandler.validationReportHandler = &modelHandlers->validationReportHandler;
         stochastHandler.discreteValueHandler = &discreteValueHandler;
@@ -65,23 +65,23 @@ namespace Deltares::Server
         runProjectHandler.evaluationHandler = &modelHandlers->evaluationHandler;
         runProjectHandler.SetBaseHandler(&modelProjectHandler);
 
-        handlers[ObjectType::HistogramValue] = &histogramValueHandler;
-        handlers[ObjectType::DiscreteValue] = &discreteValueHandler;
-        handlers[ObjectType::FragilityValue] = &fragilityValueHandler;
-        handlers[ObjectType::ProbabilityValue] = &probabilityValueHandler;
-        handlers[ObjectType::StandardNormal] = &standardNormalHandler;
-        handlers[ObjectType::Stochast] = &stochastHandler;
-        handlers[ObjectType::Scenario] = &scenarioHandler;
-        handlers[ObjectType::ContributingStochast] = &contributingStochastHandler;
-        handlers[ObjectType::CorrelationMatrix] = &correlationMatrixHandler;
-        handlers[ObjectType::CopulaCorrelation] = &copulaCorrelationHandler;
-        handlers[ObjectType::SelfCorrelationMatrix] = &selfCorrelationMatrixHandler;
-        handlers[ObjectType::StochastSettings] = &stochastSettingsHandler;
-        handlers[ObjectType::Alpha] = &alphaHandler;
-        handlers[ObjectType::StochastPoint] = &stochastPointHandler;
-        handlers[ObjectType::ConditionalValue] = &conditionalValueHandler;
-        handlers[ObjectType::RunProjectSettings] = &runProjectSettingsHandler;
-        handlers[ObjectType::RunProject] = &runProjectHandler;
+        handler->Register(&histogramValueHandler);
+        handler->Register(&discreteValueHandler);
+        handler->Register(&fragilityValueHandler);
+        handler->Register(&probabilityValueHandler);
+        handler->Register(&standardNormalHandler);
+        handler->Register(&stochastHandler);
+        handler->Register(&scenarioHandler);
+        handler->Register(&contributingStochastHandler);
+        handler->Register(&correlationMatrixHandler);
+        handler->Register(&copulaCorrelationHandler);
+        handler->Register(&selfCorrelationMatrixHandler);
+        handler->Register(&stochastSettingsHandler);
+        handler->Register(&alphaHandler);
+        handler->Register(&stochastPointHandler);
+        handler->Register(&conditionalValueHandler);
+        handler->Register(&runProjectSettingsHandler);
+        handler->Register(&runProjectHandler);
     }
 }
 

@@ -23,9 +23,9 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Statistics/SelfCorrelationMatrix.h"
 #include "StochastHandler.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +35,9 @@ namespace Deltares::Server
     class SelfCorrelationMatrixHandler : public StoredObjectHandler<Statistics::SelfCorrelationMatrix>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SelfCorrelationMatrix;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::SelfCorrelationMatrix);
         }
 
         double GetIntArgValue(const std::shared_ptr<Statistics::SelfCorrelationMatrix>& selfCorrelationMatrix, int argument, const std::string& property_) override

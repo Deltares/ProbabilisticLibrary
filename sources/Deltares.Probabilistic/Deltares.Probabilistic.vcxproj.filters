@@ -270,7 +270,6 @@
     <ClCompile Include="Reliability\CombinedLimitStateFunction.cpp" />
     <ClCompile Include="Reliability\ProbabilityLimitStateFunction.cpp" />
     <ClCompile Include="Uncertainty\Direction.cpp" />
-    <ClCompile Include="Server\ProjectEntries.cpp" />
     <ClCompile Include="Statistics\StochastProperties.cpp" />
     <ClCompile Include="Reliability\NumericalIntegrationShared.cpp" />
     <ClCompile Include="Reliability\ZGetter.cpp" />
@@ -287,6 +286,15 @@
     <ClCompile Include="Optimization\AdaptiveParticleSwarmOptimizationSettings.cpp" />
     <ClCompile Include="Model\BaseModelRunner.cpp" />
     <ClCompile Include="Proxies\ProxyModelRunner.cpp" />
+    <ClCompile Include="Optimization\ThreeFractions.cpp" />
+    <ClCompile Include="Optimization\GenerationCounters.cpp" />
+    <ClCompile Include="Optimization\GeneticAlgorithm.cpp" />
+    <ClCompile Include="Optimization\GeneticAlgorithmSettings.cpp" />
+    <ClCompile Include="Math\ShuffleItems.cpp" />
+    <ClCompile Include="Server\BaseProjectHandler.cpp" />
+    <ClCompile Include="Server\Handlers\ModelObjectType.cpp" />
+    <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
+    <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -586,7 +594,6 @@
     <ClInclude Include="Reliability\CombinedLimitStateFunction.h" />
     <ClInclude Include="Reliability\ProbabilityLimitStateFunction.h" />
     <ClInclude Include="Uncertainty\Direction.h" />
-    <ClInclude Include="Server\ProjectEntries.h" />
     <ClInclude Include="Reliability\NumericalIntegrationShared.h" />
     <ClInclude Include="Reliability\ZGetter.h" />
     <ClInclude Include="Combine\IndexPair.h" />
@@ -666,6 +673,15 @@
     <ClInclude Include="Model\ConvergenceReport.h" />
     <ClInclude Include="Model\ConvergenceResult.h" />
     <ClInclude Include="Server\Handlers\ConvergenceResultHandler.h" />
+    <ClInclude Include="Optimization\ThreeFractions.h" />
+    <ClInclude Include="Optimization\GenerationCounters.h" />
+    <ClInclude Include="Optimization\GeneticAlgorithm.h" />
+    <ClInclude Include="Optimization\GeneticAlgorithmSettings.h" />
+    <ClInclude Include="Math\ShuffleItems.h" />
+    <ClInclude Include="Server\BaseProjectHandler.h" />
+    <ClInclude Include="Server\Handlers\ModelObjectType.h" />
+    <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
+    <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

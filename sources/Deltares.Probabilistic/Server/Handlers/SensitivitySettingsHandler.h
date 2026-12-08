@@ -23,8 +23,8 @@
 #include <string>
 
 #include "DerivedObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Sensitivity/SensitivitySettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +34,9 @@ namespace Deltares::Server
     class SensitivitySettingsHandler : public DerivedObjectHandler<Sensitivity::SensitivitySettings, Models::ModelProjectSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SensitivitySettings;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::SensitivitySettings);
         }
 
         double GetValue(const std::shared_ptr<Sensitivity::SensitivitySettings>& settings, const std::string& property_) override

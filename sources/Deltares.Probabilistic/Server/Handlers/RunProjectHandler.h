@@ -26,8 +26,8 @@
 #include "EvaluationHandler.h"
 #include "RunProjectSettingsHandler.h"
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Model/RunProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -37,9 +37,9 @@ namespace Deltares::Server
     class RunProjectHandler : public DerivedObjectHandler<Models::RunProject, Models::ModelProject>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::RunProject;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::RunProject);
         }
 
         int GetIdValue(const std::shared_ptr<Models::RunProject>& project, const std::string& property_) override

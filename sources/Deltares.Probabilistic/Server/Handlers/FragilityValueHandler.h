@@ -23,9 +23,9 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Statistics/FragilityValue.h"
 #include "../../Reliability/DesignPoint.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +35,9 @@ namespace Deltares::Server
     class FragilityValueHandler : public StoredObjectHandler<Statistics::FragilityValue>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::FragilityValue;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::FragilityValue);
         }
 
         double GetValue(const std::shared_ptr<Statistics::FragilityValue>& fragilityValue, const std::string& property_) override

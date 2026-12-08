@@ -22,9 +22,11 @@
 #pragma once
 
 #include <string>
+
+#include "ProbabilityObjectType.h"
 #include "StoredObjectHandler.h"
-#include "../../Model/ModelInputParameter.h"
 #include "../../Statistics/VariableStochastValue.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -35,9 +37,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::ConditionalValue;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ConditionalValue);
         }
 
         double GetValue(const std::shared_ptr<Statistics::VariableStochastValue>& conditionalValue, const std::string& property_) override

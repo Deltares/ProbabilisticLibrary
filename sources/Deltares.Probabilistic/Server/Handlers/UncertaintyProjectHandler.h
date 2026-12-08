@@ -23,8 +23,8 @@
 #include <string>
 
 #include "DerivedObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Uncertainty/UncertaintyProject.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +34,9 @@ namespace Deltares::Server
     class UncertaintyProjectHandler : public DerivedObjectHandler<Uncertainty::UncertaintyProject, Models::ModelProject>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::UncertaintyProject;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::UncertaintyProject);
         }
 
         int GetIdValue(const std::shared_ptr<Uncertainty::UncertaintyProject>& project, const std::string& property_) override

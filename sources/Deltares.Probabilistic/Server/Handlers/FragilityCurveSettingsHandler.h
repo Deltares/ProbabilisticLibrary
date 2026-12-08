@@ -23,8 +23,8 @@
 #include <string>
 
 #include "StoredObjectHandler.h"
-#include "../../Server/ProjectEntries.h"
 #include "../../Reliability/FragilityCurveIntegrationSettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +34,9 @@ namespace Deltares::Server
     class FragilityCurveSettingsHandler : public StoredObjectHandler<Reliability::FragilityCurveIntegrationSettings>
     {
     public:
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::FragilityCurveSettings;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::FragilityCurveSettings);
         }
 
         double GetValue(const std::shared_ptr<Reliability::FragilityCurveIntegrationSettings>& settings, const std::string& property_) override

@@ -25,6 +25,7 @@
 
 #include "EvaluationHandler.h"
 #include "MessageHandler.h"
+#include "OptimizationObjectType.h"
 #include "StoredObjectHandler.h"
 #include "../../Optimization/OptimizationResult.h"
 
@@ -37,9 +38,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::OptimizationResult;
+            return OptimizationObjectTypeConverter::ConvertToString(OptimizationObjectType::OptimizationResult);
         }
 
         double GetValue(const std::shared_ptr<Optimization::OptimizationResult>& result, const std::string& property_) override

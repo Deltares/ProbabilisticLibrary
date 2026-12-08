@@ -26,6 +26,7 @@
 #include "ModelParameterHandler.h"
 #include "StoredObjectHandler.h"
 #include "../../Optimization/SearchParameterSettings.h"
+#include "OptimizationObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,9 +37,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SearchParameterSettings;
+            return OptimizationObjectTypeConverter::ConvertToString(OptimizationObjectType::SearchParameterSettings);
         }
 
         double GetValue(const std::shared_ptr<Optimization::SearchParameterSettings>& settings, const std::string& property_) override

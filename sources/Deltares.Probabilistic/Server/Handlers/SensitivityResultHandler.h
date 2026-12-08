@@ -26,6 +26,7 @@
 #include "DesignPointHandler.h"
 #include "SensitivityValueHandler.h"
 #include "../../Sensitivity/SensitivityResult.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -36,9 +37,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::SensitivityResult;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::SensitivityResult);
         }
 
         int GetIntValue(const std::shared_ptr<Sensitivity::SensitivityResult>& result, const std::string& property_) override

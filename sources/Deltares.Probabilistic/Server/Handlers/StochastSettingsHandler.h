@@ -24,6 +24,7 @@
 #include <string>
 #include "StoredObjectHandler.h"
 #include "../../Reliability/StochastSettings.h"
+#include "ProbabilityObjectType.h"
 
 namespace Deltares::Server
 {
@@ -34,9 +35,9 @@ namespace Deltares::Server
     {
     public:
 
-        ObjectType GetObjectType() override
+        std::string GetIdentifier() override
         {
-            return ObjectType::StochastSettings;
+            return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::StochastSettings);
         }
 
         double GetValue(const std::shared_ptr<Reliability::StochastSettings>& stochastSettings, const std::string& property_) override

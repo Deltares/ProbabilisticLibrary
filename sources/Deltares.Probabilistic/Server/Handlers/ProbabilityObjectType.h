@@ -22,18 +22,13 @@
 
 #pragma once
 
-#include <map>
 #include <string>
 
 namespace Deltares::Server
 {
-    enum class ObjectType {
-        StandardNormal,
-        Message,
-        ValidationReport,
+    enum class ProbabilityObjectType {
         ProbabilityValue,
         Project,
-        ModelParameter,
         LimitStateFunction,
         CombinedLimitStateFunction,
         ProbabilityLimitStateFunction,
@@ -53,7 +48,6 @@ namespace Deltares::Server
         FragilityCurve,
         FragilityCurveProject,
         FragilityCurveSettings,
-        Evaluation,
         CombineProject,
         CombineSettings,
         ExcludingCombineProject,
@@ -66,50 +60,26 @@ namespace Deltares::Server
         SensitivitySettings,
         SensitivityResult,
         SensitivityValue,
-        OptimizationProject,
-        OptimizationSettings,
-        OptimizationResult,
-        SearchParameterSettings,
         LengthEffectProject,
         RunProject,
         RunProjectSettings,
         ReliabilityResult,
         ConvergenceResult,
         CopulaCorrelation,
-        ConvergenceReport,
+        ConvergenceReport
     };
 
     /// <summary>
     /// Helper class for ProjectHandler
     /// </summary>
-    class ProjectEntries
+    class ProbabilityObjectTypeConverter
     {
     public:
         /// <summary>
-        /// Checks whether the object_type is available
+        /// Converts a probability object type to string
         /// </summary>
-        /// <param name="object_type_string"> string in lower case with object name </param>
-        /// <returns> true if available </returns>
-        static bool CanHandle(const std::string& object_type_string);
-
-        /// <summary>
-        /// convert string to enum ObjectType
-        /// </summary>
-        /// <param name="object_type_string"> string in lower case with object name </param>
-        /// <returns> enum corresponding with name </returns>
-        /// <exception cref="probLibException"> object name not available </exception>
-        static ObjectType GetType(const std::string& object_type_string);
-
-        /// <summary>
-        /// Converts an object type to a string
-        /// <param name="object_type"> Object type </param>
-        /// <returns> corresponding name </returns>
-        /// </summary>
-        static std::string GetObjectTypeString(ObjectType object_type);
-
-        /// <summary>
-        /// map with all entries ; is public for testing purpose
-        /// </summary>
-        static const std::map<std::string, ObjectType, std::less<>> all_entries;
+        /// <param name="type"> type to be converted </param>
+        /// <returns> type converted to string </returns>
+        static std::string ConvertToString(const ProbabilityObjectType type);
     };
 }
