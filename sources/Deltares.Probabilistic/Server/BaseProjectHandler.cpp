@@ -221,7 +221,7 @@ namespace Deltares::Server
         admin.GetObjectHandler(id)->Execute(id, method_);
     }
 
-    void BaseProjectHandler::SetProgressCallBacks(int id, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual)
+    void BaseProjectHandler::SetProgressCallBacks(int id, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual)
     {
         admin.GetObjectHandler(id)->SetProgressCallBacks(id, progress, detailed, textual);
     }

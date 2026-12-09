@@ -180,6 +180,7 @@
     <ClCompile Include="Statistics\TestXfromU.cpp" />
     <ClCompile Include="Server\UnitTestProjectHandler.cpp" />
     <ClCompile Include="Server\IntegrationTestProjectHandler.cpp" />
+    <ClCompile Include="Server\TestProgressCallbacks.cpp" />
     <ClCompile Include="Math\TestCholeskiDecomposition.cpp" />
     <ClCompile Include="Math\TestNumericSupport.cpp" />
     <ClCompile Include="Optimization\TestAdaptiveParticleSwarmOptimization.cpp" />

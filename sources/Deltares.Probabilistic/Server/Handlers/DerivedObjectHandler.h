@@ -219,7 +219,7 @@ namespace Deltares::Server
             baseHandler->SetCallBack(object, property_, callBack);
         }
 
-        void SetProgressCallBacks(const std::shared_ptr<T>& object, Models::ProgressCallback progress, Models::DetailedProgressCallback detailed, Models::TextualProgressCallback textual) override
+        void SetProgressCallBacks(const std::shared_ptr<T>& object, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) override
         {
             baseHandler->SetProgressCallBacks(object, progress, detailed, textual);
         }
