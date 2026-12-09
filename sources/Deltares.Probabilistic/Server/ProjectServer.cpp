@@ -199,17 +199,17 @@ namespace Deltares::Server
         return objectId;
     }
 
-    void ProjectServer::SetCallBack(int id, std::string property_, Models::ZValuesCallBack callBack)
+    void ProjectServer::SetCallBack(int id, std::string property_, const Models::ZValuesCallBack& callBack)
     {
         handler->SetCallBack(id, property_, callBack);
     }
 
-    void ProjectServer::SetMultipleCallBack(int id, std::string property_, Models::ZValuesMultipleCallBack callBack)
+    void ProjectServer::SetMultipleCallBack(int id, std::string property_, const Models::ZValuesMultipleCallBack& callBack)
     {
         handler->SetMultipleCallBack(id, property_, callBack);
     }
 
-    void ProjectServer::SetEmptyCallBack(int id, std::string property_, Models::EmptyCallBack callBack)
+    void ProjectServer::SetEmptyCallBack(int id, std::string property_, const Models::EmptyCallBack& callBack)
     {
         handler->SetEmptyCallBack(id, property_, callBack);
     }

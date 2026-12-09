@@ -67,9 +67,9 @@ namespace Deltares::Server
         void SetIndexedIndexedIntValue(int id, const std::string& property_, int index1, int index2, int value) override;
         int GetIndexedIntValue(int id, const std::string& property_, int index) override;
         int GetIndexedIdValue(int id, const std::string& property_, int index) override;
-        void SetCallBack(int id, const std::string& property_, Models::ZValuesCallBack callBack) override;
-        void SetMultipleCallBack(int id, const std::string& property_, Models::ZValuesMultipleCallBack callBack) override;
-        void SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callBack) override;
+        void SetCallBack(int id, const std::string& property_, const Models::ZValuesCallBack& callBack) override;
+        void SetMultipleCallBack(int id, const std::string& property_, const Models::ZValuesMultipleCallBack& callBack) override;
+        void SetEmptyCallBack(int id, const std::string& property_, const Models::EmptyCallBack& callBack) override;
         void SetProgressCallBacks(int id, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) override;
         void SetModelSampleCallBack(int id, const std::string& property_, Models::ModelSampleCallback callBack) override;
         void SetMultipleModelSampleCallBack(int id, const std::string& property_, Models::MultipleModelSampleCallback callBack) override;

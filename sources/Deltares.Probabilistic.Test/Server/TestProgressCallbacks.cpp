@@ -23,6 +23,7 @@
 
 #include "../../Deltares.Probabilistic/Server/Handlers/CombineProjectHandler.h"
 #include "../../Deltares.Probabilistic/Server/Handlers/ModelProjectHandler.h"
+#include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Probabilistic::Test
 {
@@ -73,5 +74,85 @@ namespace Deltares::Probabilistic::Test
         verifyCallbacks(modelHandler, std::make_shared<Models::ModelProject>());
         Server::CombineProjectHandler combineHandler;
         verifyCallbacks(combineHandler, std::make_shared<Reliability::CombineProject>());
+    }
+
+    TEST(ModelCallbacksTest, CapturingCallbacksAreOwnedAndCanBeCleared)
+    {
+        Server::ModelProjectHandler handler;
+        auto project = std::make_shared<Models::ModelProject>();
+        int singleCalls = 0;
+        int multipleCalls = 0;
+        int nextCalls = 0;
+        std::weak_ptr<int> runLifetime;
+        {
+            Models::ZValuesCallBack single = [&](const double* input, int size, double* output)
+            {
+                EXPECT_EQ(size, 1);
+                ++singleCalls;
+                output[0] = input[0] + 2.0;
+            };
+            Models::ZValuesMultipleCallBack multiple = [&](int count, double** input, int size, double** output)
+            {
+                EXPECT_EQ(count, 2);
+                EXPECT_EQ(size, 1);
+                ++multipleCalls;
+                for (int i = 0; i < count; ++i)
+                {
+                    output[i][0] = input[i][0] + 4.0;
+                }
+            };
+            auto runState = std::make_shared<int>(42);
+            runLifetime = runState;
+            Models::EmptyCallBack run = [runState]() {};
+            Models::EmptyCallBack next = [&]() { ++nextCalls; };
+            handler.SetCallBack(project, "model", single);
+            handler.SetMultipleCallBack(project, "model", multiple);
+            handler.SetEmptyCallBack(project, "run_samples", run);
+            handler.SetEmptyCallBack(project, "next", next);
+        }
+
+        ASSERT_NE(project->model, nullptr);
+        EXPECT_FALSE(runLifetime.expired());
+        project->model->inputParameters.push_back(std::make_shared<Models::ModelInputParameter>());
+        project->model->outputParameters.push_back(std::make_shared<Models::ModelInputParameter>());
+        project->model->setAllowRepository(false);
+        project->model->setUseZFromSample(true);
+        project->model->initializeForRun();
+        Models::ModelSample first(std::vector<double>{3.0});
+        Models::ModelSample second(std::vector<double>{5.0});
+        project->model->invoke(first);
+        ASSERT_EQ(first.OutputValues.size(), 1u);
+        EXPECT_DOUBLE_EQ(first.OutputValues[0], 5.0);
+        EXPECT_EQ(singleCalls, 1);
+
+        std::vector<Models::ModelSample*> samples{&first, &second};
+        project->model->invoke(samples);
+        ASSERT_EQ(second.OutputValues.size(), 1u);
+        EXPECT_DOUBLE_EQ(first.OutputValues[0], 7.0);
+        EXPECT_DOUBLE_EQ(second.OutputValues[0], 9.0);
+        EXPECT_EQ(multipleCalls, 1);
+        project->model->next();
+        EXPECT_EQ(nextCalls, 1);
+
+        handler.SetEmptyCallBack(project, "run_samples", nullptr);
+        handler.SetEmptyCallBack(project, "next", nullptr);
+        EXPECT_TRUE(runLifetime.expired());
+        project->model->next();
+        EXPECT_EQ(nextCalls, 1);
+        handler.SetMultipleCallBack(project, "model", nullptr);
+        project->model->setMaxProcesses(1);
+        project->model->invoke(samples);
+        EXPECT_EQ(multipleCalls, 1);
+        EXPECT_EQ(singleCalls, 3);
+        EXPECT_DOUBLE_EQ(first.OutputValues[0], 5.0);
+        EXPECT_DOUBLE_EQ(second.OutputValues[0], 7.0);
+    }
+
+    TEST(ModelCallbacksTest, EmptySingleCallbackReportsMissingCallback)
+    {
+        Models::ZModel model(Models::ZValuesCallBack{});
+        EXPECT_FALSE(model.callbackAssigned);
+        Models::ModelSample sample(std::vector<double>{1.0});
+        EXPECT_THROW(model.invoke(sample), Reliability::ProbabilisticLibraryException);
     }
 }

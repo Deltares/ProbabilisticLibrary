@@ -87,9 +87,9 @@ namespace Deltares::Server
         int GetIndexedIntValue(int id, std::string property_, int index);
         int GetIdValue(int id, std::string property_);
         int GetIndexedIdValue(int id, std::string property_, int index);
-        void SetCallBack(int id, std::string property_, Models::ZValuesCallBack callBack);
-        void SetMultipleCallBack(int id, std::string property_, Models::ZValuesMultipleCallBack callBack);
-        void SetEmptyCallBack(int id, std::string property_, Models::EmptyCallBack callBack);
+        void SetCallBack(int id, std::string property_, const Models::ZValuesCallBack& callBack);
+        void SetMultipleCallBack(int id, std::string property_, const Models::ZValuesMultipleCallBack& callBack);
+        void SetEmptyCallBack(int id, std::string property_, const Models::EmptyCallBack& callBack);
         void SetModelSampleCallBack(int id, std::string property_, Models::ModelSampleCallback callBack);
         void SetMultipleModelSampleCallBack(int id, std::string property_, Models::MultipleModelSampleCallback callBack);
         void SetProgressCallBacks(int id, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual);
