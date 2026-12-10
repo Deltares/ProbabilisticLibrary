@@ -35,20 +35,20 @@ namespace Deltares::Models
     using ZMultipleLambda = std::function<void(std::vector<ModelSample*>)>;
     using ZBetaLambda = std::function<double(ModelSample&)>;
 
+    // C-compatible callback type, retained for the exported API.
     using ZValuesCallBackPtr = void(*)(const double* data, int size, double* outputValues);
     using ZValuesMultipleCallBackPtr = void(*)(int arraySize, double** data, int inputSize, double** outputValues);
     using EmptyCallBackPtr = void(*)();
 
-    using ZValuesCallBack = std::function<void(const double* data, int size, double* outputValues)>;
-    using ZValuesMultipleCallBack = std::function<void(int arraySize, double** data, int inputSize, double** outputValues)>;
-    using EmptyCallBack = std::function<void()>;
-
-    // C-compatible callback type, retained for the exported API.
     using ProgressCallbackPtr = void (*)(double);
     using DetailedProgressCallbackPtr = void(*)(int step, int loop, double reliability, double convergence);
     using TextualProgressCallbackPtr = void(*)(int progressIndicator, const char* text);
 
     // Internal C++ callback type.
+    using ZValuesCallBack = std::function<void(const double* data, int size, double* outputValues)>;
+    using ZValuesMultipleCallBack = std::function<void(int arraySize, double** data, int inputSize, double** outputValues)>;
+    using EmptyCallBack = std::function<void()>;
+
     using ProgressCallback = std::function<void(double)>;
     using DetailedProgressCallback = std::function<void(int step, int loop, double reliability, double convergence)>;
     using TextualProgressCallback = std::function<void(int progressIndicator, const char* text)>;
