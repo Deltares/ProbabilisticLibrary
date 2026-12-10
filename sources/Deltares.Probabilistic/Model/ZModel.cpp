@@ -42,14 +42,19 @@ namespace Deltares::Models
         }
     }
 
-    ZLambda ZModel::getLambdaFromZValuesCallBack(ZValuesCallBack zValuesLambda) const
+    ZLambda ZModel::getLambdaFromZValuesCallBack(const ZValuesCallBack& zValuesLambda) const
     {
+        if (!zValuesLambda)
+        {
+            return nullptr;
+        }
+
         ZLambda calcValuesLambda = [zValuesLambda, this](ModelSample& sample)
         {
             double* inputValues = sample.Values.data();
             auto outputValues = std::vector<double>(outputParametersCount);
 
-            (*zValuesLambda)(inputValues, this->inputParametersCount, outputValues.data());
+            zValuesLambda(inputValues, this->inputParametersCount, outputValues.data());
 
             sample.OutputValues.clear();
             for (int i = 0; i < this->outputParametersCount; i++)
@@ -61,8 +66,13 @@ namespace Deltares::Models
         return calcValuesLambda;
     }
 
-    ZMultipleLambda ZModel::getLambdaFromZValuesMultipleCallBack(ZValuesMultipleCallBack zValuesMultipleLambda) const
+    ZMultipleLambda ZModel::getLambdaFromZValuesMultipleCallBack(const ZValuesMultipleCallBack& zValuesMultipleLambda) const
     {
+        if (!zValuesMultipleLambda)
+        {
+            return nullptr;
+        }
+
         ZMultipleLambda calcValuesLambda = [zValuesMultipleLambda, this](std::vector<ModelSample*> samples)
         {
             double** inputValues = new double* [samples.size()];
@@ -79,7 +89,7 @@ namespace Deltares::Models
 
             try
             {
-                (*zValuesMultipleLambda)(static_cast<int>(samples.size()), inputValues, this->inputParametersCount, outputValues);
+                zValuesMultipleLambda(static_cast<int>(samples.size()), inputValues, this->inputParametersCount, outputValues);
             }
             catch (const std::exception&)
             {

@@ -87,7 +87,7 @@ namespace Deltares::Server
             else StoredObjectHandler::Execute(project, method_);
         }
 
-        void SetProgressCallBacks(const std::shared_ptr<Reliability::CombineProject>& project, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
+        void SetProgressCallBacks(const std::shared_ptr<Reliability::CombineProject>& project, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) override
         {
             project->progressIndicator = std::make_shared<Models::ProgressIndicator>(progress, detailed, textual);
         }

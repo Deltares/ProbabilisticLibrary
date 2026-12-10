@@ -537,7 +537,7 @@ extern "C" DLL_PUBLIC void GetIndexedStringValue(int id, const char* property, i
     }
 }
 
-extern "C" DLL_PUBLIC void SetCallBack(int id, const char* property, Deltares::Models::ZValuesCallBack callBack)
+extern "C" DLL_PUBLIC void SetCallBack(int id, const char* property, Deltares::Models::ZValuesCallBackPtr callBack)
 {
     try
     {
@@ -551,7 +551,7 @@ extern "C" DLL_PUBLIC void SetCallBack(int id, const char* property, Deltares::M
     }
 }
 
-extern "C" DLL_PUBLIC void SetMultipleCallBack(int id, const char* property, Deltares::Models::ZValuesMultipleCallBack callBack)
+extern "C" DLL_PUBLIC void SetMultipleCallBack(int id, const char* property, Deltares::Models::ZValuesMultipleCallBackPtr callBack)
 {
     try
     {
@@ -565,7 +565,7 @@ extern "C" DLL_PUBLIC void SetMultipleCallBack(int id, const char* property, Del
     }
 }
 
-extern "C" DLL_PUBLIC void SetEmptyCallBack(int id, const char* property, Deltares::Models::EmptyCallBack callBack)
+extern "C" DLL_PUBLIC void SetEmptyCallBack(int id, const char* property, Deltares::Models::EmptyCallBackPtr callBack)
 {
     try
     {
@@ -607,7 +607,8 @@ extern "C" DLL_PUBLIC void SetMultipleModelSampleCallback(int id, const char* pr
     }
 }
 
-extern "C" DLL_PUBLIC void SetProgressCallBacks(int id, Deltares::Models::ProgressCallBack progress, Deltares::Models::DetailedProgressCallBack detailed, Deltares::Models::TextualProgressCallBack textual)
+extern "C" DLL_PUBLIC void SetProgressCallBacks(int id, Deltares::Models::ProgressCallbackPtr progress,
+    Deltares::Models::DetailedProgressCallbackPtr detailed, Deltares::Models::TextualProgressCallbackPtr textual)
 {
     try
     {

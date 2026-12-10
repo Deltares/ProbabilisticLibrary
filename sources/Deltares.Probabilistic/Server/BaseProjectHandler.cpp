@@ -221,22 +221,22 @@ namespace Deltares::Server
         admin.GetObjectHandler(id)->Execute(id, method_);
     }
 
-    void BaseProjectHandler::SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual)
+    void BaseProjectHandler::SetProgressCallBacks(int id, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual)
     {
         admin.GetObjectHandler(id)->SetProgressCallBacks(id, progress, detailed, textual);
     }
 
-    void BaseProjectHandler::SetCallBack(int id, const std::string& property_, Models::ZValuesCallBack callback)
+    void BaseProjectHandler::SetCallBack(int id, const std::string& property_, const Models::ZValuesCallBack& callback)
     {
         admin.GetObjectHandler(id)->SetCallBack(id, property_, callback);
     }
 
-    void BaseProjectHandler::SetMultipleCallBack(int id, const std::string& property_, Models::ZValuesMultipleCallBack callback)
+    void BaseProjectHandler::SetMultipleCallBack(int id, const std::string& property_, const Models::ZValuesMultipleCallBack& callback)
     {
         admin.GetObjectHandler(id)->SetMultipleCallBack(id, property_, callback);
     }
 
-    void BaseProjectHandler::SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callback)
+    void BaseProjectHandler::SetEmptyCallBack(int id, const std::string& property_, const Models::EmptyCallBack& callback)
     {
         admin.GetObjectHandler(id)->SetEmptyCallBack(id, property_, callback);
     }

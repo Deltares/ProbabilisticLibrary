@@ -214,22 +214,22 @@ namespace Deltares::Server
 
         // callbacks
 
-        void SetCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ZValuesCallBack callBack) override
+        void SetCallBack(const std::shared_ptr<T>& object, const std::string& property_, const Models::ZValuesCallBack& callBack) override
         {
             baseHandler->SetCallBack(object, property_, callBack);
         }
 
-        void SetProgressCallBacks(const std::shared_ptr<T>& object, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
+        void SetProgressCallBacks(const std::shared_ptr<T>& object, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) override
         {
             baseHandler->SetProgressCallBacks(object, progress, detailed, textual);
         }
 
-        void SetMultipleCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ZValuesMultipleCallBack callBack) override
+        void SetMultipleCallBack(const std::shared_ptr<T>& object, const std::string& property_, const Models::ZValuesMultipleCallBack& callBack) override
         {
             baseHandler->SetMultipleCallBack(object, property_, callBack);
         }
 
-        void SetEmptyCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::EmptyCallBack callBack) override
+        void SetEmptyCallBack(const std::shared_ptr<T>& object, const std::string& property_, const Models::EmptyCallBack& callBack) override
         {
             baseHandler->SetEmptyCallBack(object, property_, callBack);
         }

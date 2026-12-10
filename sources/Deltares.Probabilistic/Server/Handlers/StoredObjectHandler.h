@@ -504,46 +504,46 @@ namespace Deltares::Server
 
         // callbacks
 
-        void SetCallBack(int id, const std::string& property_, Models::ZValuesCallBack callBack) override
+        void SetCallBack(int id, const std::string& property_, const Models::ZValuesCallBack& callBack) override
         {
             std::shared_ptr<T> object = GetObject(id);
             return SetCallBack(object, property_, callBack);
         }
 
-        virtual void SetCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ZValuesCallBack callBack)
+        virtual void SetCallBack(const std::shared_ptr<T>& object, const std::string& property_, const Models::ZValuesCallBack& callBack)
         {
             throw Reliability::ProbabilisticLibraryException("GetCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
-        void SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
+        void SetProgressCallBacks(int id, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) override
         {
             std::shared_ptr<T> object = GetObject(id);
             return SetProgressCallBacks(object, progress, detailed, textual);
         }
 
-        virtual void SetProgressCallBacks(const std::shared_ptr<T>& object, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual)
+        virtual void SetProgressCallBacks(const std::shared_ptr<T>& object, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual)
         {
             throw Reliability::ProbabilisticLibraryException("SetProgressCallBacks");
         }
 
-        void SetMultipleCallBack(int id, const std::string& property_, Models::ZValuesMultipleCallBack callBack) override
+        void SetMultipleCallBack(int id, const std::string& property_, const Models::ZValuesMultipleCallBack& callBack) override
         {
             std::shared_ptr<T> object = GetObject(id);
             return SetMultipleCallBack(object, property_, callBack);
         }
 
-        virtual void SetMultipleCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::ZValuesMultipleCallBack callBack)
+        virtual void SetMultipleCallBack(const std::shared_ptr<T>& object, const std::string& property_, const Models::ZValuesMultipleCallBack& callBack)
         {
             throw Reliability::ProbabilisticLibraryException("GetMultipleCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }
 
-        void SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callBack) override
+        void SetEmptyCallBack(int id, const std::string& property_, const Models::EmptyCallBack& callBack) override
         {
             std::shared_ptr<T> object = GetObject(id);
             return SetEmptyCallBack(object, property_, callBack);
         }
 
-        virtual void SetEmptyCallBack(const std::shared_ptr<T>& object, const std::string& property_, Models::EmptyCallBack callBack)
+        virtual void SetEmptyCallBack(const std::shared_ptr<T>& object, const std::string& property_, const Models::EmptyCallBack& callBack)
         {
             throw Reliability::ProbabilisticLibraryException("GetEmptyCallBack: unknown property " + property_ + " in " + GetIdentifier());
         }

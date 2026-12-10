@@ -67,10 +67,10 @@ namespace Deltares::Server
         virtual int GetIndexedIntValue(int id, const std::string& property_, int index) { return 0; }
         virtual int GetIdValue(int id, const std::string& property_) { return GetIntValue(id, property_); }
         virtual int GetIndexedIdValue(int id, const std::string& property_, int index) { return GetIndexedIntValue(id, property_, index); }
-        virtual void SetCallBack(int id, const std::string& property_, Models::ZValuesCallBack callBack) {}
-        virtual void SetMultipleCallBack(int id, const std::string& property_, Models::ZValuesMultipleCallBack callBack) {}
-        virtual void SetEmptyCallBack(int id, const std::string& property_, Models::EmptyCallBack callBack) {}
-        virtual void SetProgressCallBacks(int id, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) {}
+        virtual void SetCallBack(int id, const std::string& property_, const Models::ZValuesCallBack& callBack) {}
+        virtual void SetMultipleCallBack(int id, const std::string& property_, const Models::ZValuesMultipleCallBack& callBack) {}
+        virtual void SetEmptyCallBack(int id, const std::string& property_, const Models::EmptyCallBack& callBack) {}
+        virtual void SetProgressCallBacks(int id, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) {}
         virtual void SetModelSampleCallBack(int id, const std::string& property_, Models::ModelSampleCallback callBack) {}
         virtual void SetMultipleModelSampleCallBack(int id, const std::string& property_, Models::MultipleModelSampleCallback callBack) {}
         virtual void Execute(int id, const std::string& method_) {}
