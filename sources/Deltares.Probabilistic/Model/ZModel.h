@@ -80,7 +80,8 @@ namespace Deltares::Models
 
         void setModelSampleCallback(Models::ModelSampleCallback modelSampleCallBack)
         {
-            this->zLambda = this->getLambdaFromModelSampleCallBack(modelSampleCallBack);
+            this->zLambda = modelSampleCallBack ? this->getLambdaFromModelSampleCallBack(modelSampleCallBack) : nullptr;
+            this->callbackAssigned = this->zLambda != nullptr;
         }
 
         void setMultipleModelSampleCallback(Models::MultipleModelSampleCallback modelSampleCallBack)

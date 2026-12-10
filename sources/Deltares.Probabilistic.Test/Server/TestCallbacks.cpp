@@ -21,6 +21,8 @@
 //
 #include <gtest/gtest.h>
 
+#include "../ProjectBuilder.h"
+#include "../../Deltares.Probabilistic/Model/ModelSampleStruct.h"
 #include "../../Deltares.Probabilistic/Server/Handlers/CombineProjectHandler.h"
 #include "../../Deltares.Probabilistic/Server/Handlers/ModelProjectHandler.h"
 #include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
@@ -154,5 +156,36 @@ namespace Deltares::Probabilistic::Test
         EXPECT_FALSE(model.callbackAssigned);
         Models::ModelSample sample(std::vector<double>{1.0});
         EXPECT_THROW(model.invoke(sample), Reliability::ProbabilisticLibraryException);
+    }
+
+    TEST(ModelCallbacksTest, SampleCallbackCanBeReassignedAfterClearing)
+    {
+        Server::ModelProjectHandler handler;
+        auto project = ProjectBuilder::getRunProject(ProjectBuilder::getTriangularLinearProject());
+        project->settings->RunSettings->UseZFromSample = true;
+        handler.SetCallBack(project, "model", nullptr);
+        ASSERT_FALSE(project->model->callbackAssigned);
+        project->run();
+        EXPECT_EQ(project->evaluation, nullptr);
+
+        auto callback = +[](Models::ModelSampleStruct* sample) { sample->Z = 42.0; };
+        handler.SetModelSampleCallBack(project, "model", callback);
+        ASSERT_TRUE(project->model->callbackAssigned);
+        project->run();
+        ASSERT_NE(project->evaluation, nullptr);
+        EXPECT_DOUBLE_EQ(project->evaluation->Z, 42.0);
+
+        handler.SetModelSampleCallBack(project, "model", nullptr);
+        EXPECT_FALSE(project->model->callbackAssigned);
+        Models::ModelSample sample(std::vector<double>{1.0});
+        EXPECT_THROW(project->model->invoke(sample), Reliability::ProbabilisticLibraryException);
+        project->run();
+        EXPECT_EQ(project->evaluation, nullptr);
+
+        handler.SetModelSampleCallBack(project, "model", callback);
+        ASSERT_TRUE(project->model->callbackAssigned);
+        project->run();
+        ASSERT_NE(project->evaluation, nullptr);
+        EXPECT_DOUBLE_EQ(project->evaluation->Z, 42.0);
     }
 }
