@@ -1,10 +1,16 @@
 <Project>
-  <Import Project="Product.targets"/>
   <PropertyGroup>
       <TargetFramework>net8.0</TargetFramework>
       <PlatformTarget>x64</PlatformTarget>
       <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
       <Platforms>x64</Platforms>
+      <Company>Deltares</Company>
+      <Authors>Deltares</Authors>
+      <PackageLicenseExpression>LGPL-3.0-or-later</PackageLicenseExpression>
+      <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+      <PackageProjectUrl>https://deltares.github.io/ProbabilisticLibrary/</PackageProjectUrl>
+      <ApplicationName>Probabilistic Library</ApplicationName>
+      <Copyright>Copyright © Deltares $([System.DateTime]::Today.ToString(yyyy))</Copyright>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <DebugType>None</DebugType>
@@ -12,4 +18,9 @@
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugType>Embedded</DebugType>
   </PropertyGroup>
+  <Target Name="PinProjectReferenceVersions" AfterTargets="_GetProjectReferenceVersions">
+    <ItemGroup>
+      <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)" ProjectVersion="[%(ProjectVersion)]" />
+    </ItemGroup>
+  </Target>
 </Project>
