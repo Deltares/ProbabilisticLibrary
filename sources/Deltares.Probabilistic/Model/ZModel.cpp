@@ -34,11 +34,21 @@ namespace Deltares::Models
 {
     void ZModel::setMaxProcesses(int maxProcesses)
     {
-        this->maxProcesses = maxProcesses;
-
         if (maxProcesses > 0)
         {
+            if (maxProcessesBeforeSetting < 0)
+            {
+                maxProcessesBeforeSetting = omp_get_num_threads();
+            }
             omp_set_num_threads(maxProcesses);
+        }
+    }
+
+    ZModel::~ZModel()
+    {
+        if (maxProcessesBeforeSetting > 0)
+        {
+            omp_set_num_threads(maxProcessesBeforeSetting);
         }
     }
 

@@ -60,7 +60,7 @@ namespace Deltares::Statistics
         { return getLogLikelihood(sample, values, stochast, properties); };
 
         Models::BaseModelRunner modelRunner = Models::BaseModelRunner(
-            std::make_shared<Models::ZModel>(Models::ZModel(function)));
+            std::make_shared<Models::ZModel>(function));
 
         Optimization::OptimizationResult result = gridSearch.getOptimizedSample(modelRunner);
 

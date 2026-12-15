@@ -49,6 +49,7 @@ namespace Deltares::Models
     {
     public:
         ZModel() = default;
+        ~ZModel();
 
         explicit ZModel(const ZLambda& zLambda, const ZMultipleLambda& zMultipleLambda = nullptr) :
             zLambda(zLambda), zMultipleLambda(zMultipleLambda)
@@ -238,7 +239,7 @@ namespace Deltares::Models
         ZBetaLambda zConstraint = nullptr;
         EmptyCallback runMethod = nullptr;
         EmptyCallback nextMethod = nullptr;
-        int maxProcesses = 1;
+        int maxProcessesBeforeSetting = -1;
         int inputParametersCount = 0;
         int outputParametersCount = 0;
         ZLambda getLambdaFromZValuesCallBack(const ZValuesCallback& zValuesLambda) const;

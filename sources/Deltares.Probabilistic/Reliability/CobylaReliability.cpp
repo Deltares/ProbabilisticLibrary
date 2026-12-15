@@ -58,7 +58,7 @@ namespace Deltares::Reliability
         auto counter = std::make_unique_for_overwrite<int>();
         *counter = 0;
 
-        std::shared_ptr<ZModel> zModel = std::make_shared<ZModel>(getZModelForModelRunner(*modelRunner.get(), uMean, Settings->MaximumIterations, z0Fac, *counter));
+        std::shared_ptr<ZModel> zModel = getZModelForModelRunner(*modelRunner, uMean, Settings->MaximumIterations, z0Fac, *counter);
         BaseModelRunner runner = BaseModelRunner(zModel);
 
         auto result = optimizer.getOptimizedSample(runner);
@@ -72,7 +72,7 @@ namespace Deltares::Reliability
         return designPoint;
     };
 
-   ZModel CobylaReliability::getZModelForModelRunner(ModelRunner& modelRunner, DesignPointBuilder& uMean, int maxIterations, double z0Fac, int& counter) const
+    std::shared_ptr<ZModel> CobylaReliability::getZModelForModelRunner(ModelRunner& modelRunner, DesignPointBuilder& uMean, int maxIterations, double z0Fac, int& counter) const
     {
         const ZLambda zLambda = [](ModelSample& modelSample)
         {
@@ -80,7 +80,7 @@ namespace Deltares::Reliability
             modelSample.Z = sample.getBeta();
         };
 
-        ZModel model = ZModel(zLambda);
+        auto model = std::make_shared<ZModel>(zLambda);
 
         const ZBetaLambda zConstraint = [&modelRunner, &uMean, maxIterations, z0Fac, &counter](ModelSample& modelSample)
         {
@@ -99,7 +99,7 @@ namespace Deltares::Reliability
             return z * z0Fac;
         };
 
-        model.setConstraint(zConstraint);
+        model->setConstraint(zConstraint);
 
         return model;
     }
