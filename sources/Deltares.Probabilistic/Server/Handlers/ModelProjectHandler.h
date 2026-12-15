@@ -78,7 +78,14 @@ namespace Deltares::Server
 
         void SetBoolValue(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, bool value) override
         {
-            if (property_ == "callback_assigned") { if (project->model != nullptr) project->model->callbackAssigned = value; }
+            if (property_ == "callback_assigned")
+            {
+                if ( ! value)
+                {
+                    project->model->setModelSampleCallback(nullptr);
+                    project->model->setMultipleModelSampleCallback(nullptr);
+                }
+            }
             else StoredObjectHandler::SetBoolValue(project, property_, value);
         }
 

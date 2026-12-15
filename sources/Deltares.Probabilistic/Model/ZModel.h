@@ -54,15 +54,12 @@ namespace Deltares::Models
         explicit ZModel(const ZLambda& zLambda, const ZMultipleLambda& zMultipleLambda = nullptr) :
             zLambda(zLambda), zMultipleLambda(zMultipleLambda)
         {
-            callbackAssigned = zLambda != nullptr;
         }
 
         ZModel(const ZValuesCallback& zValuesLambda, const ZValuesMultipleCallback& zValuesMultipleLambda = nullptr)
         {
             this->zLambda = this->getLambdaFromZValuesCallBack(zValuesLambda);
             this->zMultipleLambda = this->getLambdaFromZValuesMultipleCallBack(zValuesMultipleLambda);
-
-            callbackAssigned = this->zLambda != nullptr;
         }
 
         void setMultipleCallback(const ZValuesMultipleCallback& multipleCallBack)
@@ -73,7 +70,6 @@ namespace Deltares::Models
         void setModelSampleCallback(Models::ModelSampleCallback modelSampleCallBack)
         {
             this->zLambda = modelSampleCallBack ? this->getLambdaFromModelSampleCallBack(modelSampleCallBack) : nullptr;
-            this->callbackAssigned = this->zLambda != nullptr;
         }
 
         void setMultipleModelSampleCallback(Models::MultipleModelSampleCallback modelSampleCallBack)
@@ -217,7 +213,7 @@ namespace Deltares::Models
         /**
          * \brief Indicates whether the model has been assigned with a valid callback
          */
-        bool callbackAssigned = true;
+        bool callbackAssigned() const {return zLambda != nullptr && zMultipleLambda != nullptr;}
 
         /**
          * \brief Informs that the next calculation will be performed
