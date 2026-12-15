@@ -169,9 +169,9 @@ void probcalcf2c(const basicSettings* method, fdistribs distributions[], corrStr
         }
         auto uConverter = std::make_shared<UConverter>(stochasts, corr);
         auto pw = progressWrapper(pc, relMethod.get());
-        auto progressDelegate = ProgressLambda();
-        auto detailedProgressDelegate = DetailedProgressLambda();
-        auto textualProgress = TextualProgressLambda([&pw](ProgressType p, std::string s) {pw.FPgDelegate(p, s); });
+        auto progressDelegate = ProgressCallback();
+        auto detailedProgressDelegate = DetailedProgressCallback();
+        auto textualProgress = TextualProgressCallback([&pw](int p, const char* text) {pw.FPgDelegate(static_cast<ProgressType>(p), text); });
         auto progress = std::make_shared<ProgressIndicator>(progressDelegate, detailedProgressDelegate, textualProgress);
         auto modelRunner = std::make_shared<ModelRunner>(zModel, uConverter, progress);
         modelRunner->Settings->MaxParallelProcesses = method->numThreads;

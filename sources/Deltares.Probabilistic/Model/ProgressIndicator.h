@@ -27,29 +27,30 @@ namespace Deltares::Models
 {
     enum ProgressType { Global = 0, Detailed = 1 };
 
-#ifdef _WIN32
-    typedef void(__stdcall* ProgressDelegate) (double);
-    typedef void(__stdcall* DetailedProgressDelegate) (int, int, double, double);
-    typedef void(__stdcall* TextualProgressDelegate) (ProgressType, std::string);
-#endif
-    typedef std::function<void(double)> ProgressLambda;
-    typedef std::function<void(int, int, double, double)> DetailedProgressLambda;
-    typedef std::function<void(ProgressType, const char* message)> TextualProgressLambda;
+    // C-compatible callback type, retained for the exported API.
+    using ProgressCallbackPtr = void (*)(double);
+    using DetailedProgressCallbackPtr = void(*)(int step, int loop, double reliability, double convergence);
+    using TextualProgressCallbackPtr = void(*)(int progressIndicator, const char* text);
+
+    // Internal C++ callback type.
+    using ProgressCallback = std::function<void(double)>;
+    using DetailedProgressCallback = std::function<void(int step, int loop, double reliability, double convergence)>;
+    using TextualProgressCallback = std::function<void(int progressIndicator, const char* text)>;
 
     class ProgressIndicator
     {
-        const ProgressLambda progressLambda;
-        const DetailedProgressLambda detailedProgressLambda;
-        const TextualProgressLambda textualProgressLambda;
+        const ProgressCallback progressLambda;
+        const DetailedProgressCallback detailedProgressLambda;
+        const TextualProgressCallback textualProgressLambda;
 
         double progressOffset = 0.0;
         double progressFactor = 1.0;
         std::string task;
 
     public:
-        explicit ProgressIndicator(const ProgressLambda& progress_lambda,
-            const DetailedProgressLambda& detailed_progress_lambda = nullptr,
-            const TextualProgressLambda& textual_progress_lambda = nullptr,
+        explicit ProgressIndicator(const ProgressCallback& progress_lambda,
+            const DetailedProgressCallback& detailed_progress_lambda = nullptr,
+            const TextualProgressCallback& textual_progress_lambda = nullptr,
             std::string _task = "") :
         progressLambda(progress_lambda), detailedProgressLambda(detailed_progress_lambda),
         textualProgressLambda(textual_progress_lambda), task(std::move(_task))

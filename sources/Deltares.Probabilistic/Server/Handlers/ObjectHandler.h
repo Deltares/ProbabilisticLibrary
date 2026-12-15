@@ -26,6 +26,7 @@
 #include "ObjectHandlerAdmin.h"
 #include "../../Model/ZModel.h"
 #include "../../Model/ModelSampleStruct.h"
+#include "../../Model/ProgressIndicator.h"
 
 namespace Deltares::Server
 {

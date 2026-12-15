@@ -722,9 +722,9 @@ namespace Deltares::Probabilistic::Test
         }
         else
         {
-            Models::ProgressLambda progress_lambda = [progress](double value) {progress->doProgress(value); };
-            Models::DetailedProgressLambda detailed_lambda = [progress](int step, int max_steps, double reliability, double convergence) {progress->doDetailedProgress(step, max_steps, reliability, convergence); };
-            Models::TextualProgressLambda textual_lambda = [progress](Models::ProgressType type, const char* text) {progress->doTextualProgress(type, text); };
+            Models::ProgressCallback progress_lambda = [progress](double value) {progress->doProgress(value); };
+            Models::DetailedProgressCallback detailed_lambda = [progress](int step, int max_steps, double reliability, double convergence) {progress->doDetailedProgress(step, max_steps, reliability, convergence); };
+            Models::TextualProgressCallback textual_lambda = [progress](int type, const char* text) {progress->doTextualProgress(static_cast<Models::ProgressType>(type), text); };
 
             auto progress_indicator = std::make_shared<Models::ProgressIndicator>(progress_lambda, detailed_lambda, textual_lambda);
 
