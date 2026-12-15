@@ -87,13 +87,13 @@ namespace Deltares::Probabilistic::Test
         int nextCalls = 0;
         std::weak_ptr<int> runLifetime;
         {
-            Models::ZValuesCallBack single = [&](const double* input, int size, double* output)
+            Models::ZValuesCallback single = [&](const double* input, int size, double* output)
             {
                 EXPECT_EQ(size, 1);
                 ++singleCalls;
                 output[0] = input[0] + 2.0;
             };
-            Models::ZValuesMultipleCallBack multiple = [&](int count, double** input, int size, double** output)
+            Models::ZValuesMultipleCallback multiple = [&](int count, double** input, int size, double** output)
             {
                 EXPECT_EQ(count, 2);
                 EXPECT_EQ(size, 1);
@@ -105,8 +105,8 @@ namespace Deltares::Probabilistic::Test
             };
             auto runState = std::make_shared<int>(42);
             runLifetime = runState;
-            Models::EmptyCallBack run = [runState]() {};
-            Models::EmptyCallBack next = [&]() { ++nextCalls; };
+            Models::EmptyCallback run = [runState]() {};
+            Models::EmptyCallback next = [&]() { ++nextCalls; };
             handler.SetCallBack(project, "model", single);
             handler.SetMultipleCallBack(project, "model", multiple);
             handler.SetEmptyCallBack(project, "run_samples", run);
@@ -152,7 +152,7 @@ namespace Deltares::Probabilistic::Test
 
     TEST(ModelCallbacksTest, EmptySingleCallbackReportsMissingCallback)
     {
-        Models::ZModel model(Models::ZValuesCallBack{});
+        Models::ZModel model(Models::ZValuesCallback{});
         EXPECT_FALSE(model.callbackAssigned);
         Models::ModelSample sample(std::vector<double>{1.0});
         EXPECT_THROW(model.invoke(sample), Reliability::ProbabilisticLibraryException);

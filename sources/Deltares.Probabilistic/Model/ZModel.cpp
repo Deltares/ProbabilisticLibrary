@@ -42,7 +42,7 @@ namespace Deltares::Models
         }
     }
 
-    ZLambda ZModel::getLambdaFromZValuesCallBack(const ZValuesCallBack& zValuesLambda) const
+    ZLambda ZModel::getLambdaFromZValuesCallBack(const ZValuesCallback& zValuesLambda) const
     {
         if (!zValuesLambda)
         {
@@ -66,7 +66,7 @@ namespace Deltares::Models
         return calcValuesLambda;
     }
 
-    ZMultipleLambda ZModel::getLambdaFromZValuesMultipleCallBack(const ZValuesMultipleCallBack& zValuesMultipleLambda) const
+    ZMultipleLambda ZModel::getLambdaFromZValuesMultipleCallBack(const ZValuesMultipleCallback& zValuesMultipleLambda) const
     {
         if (!zValuesMultipleLambda)
         {
