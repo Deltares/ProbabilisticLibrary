@@ -153,7 +153,7 @@ namespace Deltares::Probabilistic::Test
     TEST(ModelCallbacksTest, EmptySingleCallbackReportsMissingCallback)
     {
         Models::ZModel model(Models::ZValuesCallback{});
-        EXPECT_FALSE(model.callbackAssigned());
+        EXPECT_FALSE(model.callbackAssigned);
         Models::ModelSample sample(std::vector<double>{1.0});
         EXPECT_THROW(model.invoke(sample), Reliability::ProbabilisticLibraryException);
     }
@@ -164,26 +164,26 @@ namespace Deltares::Probabilistic::Test
         auto project = ProjectBuilder::getRunProject(ProjectBuilder::getTriangularLinearProject());
         project->settings->RunSettings->UseZFromSample = true;
         handler.SetCallBack(project, "model", nullptr);
-        ASSERT_FALSE(project->model->callbackAssigned());
+        ASSERT_FALSE(project->model->callbackAssigned);
         project->run();
         EXPECT_EQ(project->evaluation, nullptr);
 
         auto callback = +[](Models::ModelSampleStruct* sample) { sample->Z = 42.0; };
         handler.SetModelSampleCallBack(project, "model", callback);
-        ASSERT_TRUE(project->model->callbackAssigned());
+        ASSERT_TRUE(project->model->callbackAssigned);
         project->run();
         ASSERT_NE(project->evaluation, nullptr);
         EXPECT_DOUBLE_EQ(project->evaluation->Z, 42.0);
 
         handler.SetModelSampleCallBack(project, "model", nullptr);
-        EXPECT_FALSE(project->model->callbackAssigned());
+        EXPECT_FALSE(project->model->callbackAssigned);
         Models::ModelSample sample(std::vector<double>{1.0});
         EXPECT_THROW(project->model->invoke(sample), Reliability::ProbabilisticLibraryException);
         project->run();
         EXPECT_EQ(project->evaluation, nullptr);
 
         handler.SetModelSampleCallBack(project, "model", callback);
-        ASSERT_TRUE(project->model->callbackAssigned());
+        ASSERT_TRUE(project->model->callbackAssigned);
         project->run();
         ASSERT_NE(project->evaluation, nullptr);
         EXPECT_DOUBLE_EQ(project->evaluation->Z, 42.0);

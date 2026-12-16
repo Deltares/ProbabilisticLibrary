@@ -29,7 +29,7 @@ namespace Deltares::Models
     {
         this->evaluation = nullptr;
 
-        if (this->model != nullptr && this->model->callbackAssigned())
+        if (this->model != nullptr && this->model->callbackAssigned)
         {
             std::shared_ptr<UConverter> uConverter = std::make_shared<UConverter>(this->stochasts, this->correlation);
             ModelRunner modelRunner = ModelRunner(this->model, uConverter, nullptr);
