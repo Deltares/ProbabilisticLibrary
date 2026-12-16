@@ -28,7 +28,7 @@
 
 namespace Deltares::Proxies
 {
-    double LinearProxyMethod::invokeValue(std::vector<double> inputValues, ProxyCoefficient proxyCoefficient)
+    double LinearProxyMethod::invokeValue(const std::vector<double>& inputValues, const ProxyCoefficient& proxyCoefficient)
     {
         double z = proxyCoefficient.coefficients(0);
         for (size_t j = 0; j < inputValues.size(); j++)
@@ -39,7 +39,7 @@ namespace Deltares::Proxies
         return z;
     }
 
-    ProxyCoefficient LinearProxyMethod::trainValue(std::vector<Models::ModelSample*>& trainingSamples, std::vector<double> proxyValues)
+    ProxyCoefficient LinearProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues)
     {
         Numeric::Vector1D results(trainingSamples.size());
         Numeric::Vector1D weights(trainingSamples.size());

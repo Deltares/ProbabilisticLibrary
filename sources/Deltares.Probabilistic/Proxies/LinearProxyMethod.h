@@ -40,15 +40,15 @@ namespace Deltares::Proxies
          * \param trainingSamples Samples which are used for training
          * \param proxyValues Values to be proxied
          */
-        ProxyCoefficient trainValue(std::vector<Models::ModelSample*>& trainingSamples,
-                                    std::vector<double> proxyValues) override;
+        ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
+                                    const std::vector<double>& proxyValues) override;
 
         /**
          * \brief Gets the output value for one particular output value calculated by the proxy
-         * \param inputValues Inout values of the sample
+         * \param inputValues Input values of the sample
          * \param proxyCoefficient Coefficients for the output value
          */
-        double invokeValue(std::vector<double> inputValues, ProxyCoefficient proxyCoefficient) override;
+        double invokeValue(const std::vector<double>& inputValues, const ProxyCoefficient& proxyCoefficient) override;
 
     };
 }
