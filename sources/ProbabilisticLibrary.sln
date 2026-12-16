@@ -31,10 +31,9 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "utils", "utils", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 	ProjectSection(SolutionItems) = preProject
 		utils\Base.targets = utils\Base.targets
-		utils\Package.targets = utils\Package.targets
-		utils\Product.targets = utils\Product.targets
 		utils\Source.targets = utils\Source.targets
 		utils\Test.targets = utils\Test.targets
+		Directory.Build.props = Directory.Build.props
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deltares.ModelWrapper.Net.Test", "Deltares.ModelWrapper.Net.Test\Deltares.ModelWrapper.Net.Test.csproj", "{DC10102D-C9B6-4A0A-8868-5C2A876758F4}"

@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <VersionPrefix>26.3.1</VersionPrefix>
+    <BuildCounter Condition="'$(BuildCounter)'==''">0</BuildCounter>
+
+    <IsRelease Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(BuildBranch)', '^(refs/tags/)?v?\d+\.\d+\.\d+$'))">true</IsRelease>
+    <TagVersion Condition="'$(IsRelease)'=='true'">$([System.Text.RegularExpressions.Regex]::Replace('$(BuildBranch)', '^(refs/tags/)?v?', ''))</TagVersion>
+
+    <IsMain Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(BuildBranch)', '^(refs/heads/)?(master|main)$'))">true</IsMain>
+
+    <VersionSuffix Condition="'$(IsRelease)'!='true' And '$(IsMain)'=='true'">dev.$(BuildCounter)</VersionSuffix>
+
+    <BranchLabel>$([System.Text.RegularExpressions.Regex]::Replace('$(BuildBranch.Replace('refs/heads/',''))', '[^0-9A-Za-z-]', '-'))</BranchLabel>
+    <BranchLabel Condition="'$(BranchLabel)'==''">local</BranchLabel>
+    <VersionSuffix Condition="'$(IsRelease)'!='true' And '$(IsMain)'!='true'">branch.$(BranchLabel).$(BuildCounter)</VersionSuffix>
+
+    <PackageVersion>$(VersionPrefix)</PackageVersion>
+    <PackageVersion Condition="'$(VersionSuffix)'!=''">$(VersionPrefix)-$(VersionSuffix)</PackageVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
+    <FileVersion>$(VersionPrefix).$(BuildCounter)</FileVersion>
+  </PropertyGroup>
+  <Target Name="ValidateReleaseTagVersion" BeforeTargets="Build;Pack">
+    <Error Condition="'$(IsRelease)'=='true' And '$(TagVersion)'!='$(VersionPrefix)'"
+           Text="Release tag version '$(TagVersion)' (from '$(BuildBranch)') does not match VersionPrefix '$(VersionPrefix)' in Directory.Build.props." />
+  </Target>
+</Project>
