@@ -20,7 +20,7 @@
     <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
     <FileVersion>$(VersionPrefix).$(BuildCounter)</FileVersion>
   </PropertyGroup>
-  <Target Name="ValidateReleaseTagVersion">
+  <Target Name="ValidateReleaseTagVersion" BeforeTargets="Build;Pack">
     <Error Condition="'$(IsRelease)'=='true' And '$(TagVersion)'!='$(VersionPrefix)'"
            Text="Release tag version '$(TagVersion)' (from '$(BuildBranch)') does not match VersionPrefix '$(VersionPrefix)' in Directory.Build.props." />
   </Target>
