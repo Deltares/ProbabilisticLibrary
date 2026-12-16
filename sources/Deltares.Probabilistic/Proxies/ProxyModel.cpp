@@ -27,7 +27,6 @@
 #include "ProxyTrainer.h"
 #include "SingleProxyTrainer.h"
 #include "../Model/ModelSample.h"
-#include "../Model/ModelSampleStorage.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Proxies
@@ -40,6 +39,7 @@ namespace Deltares::Proxies
         {
             std::unique_ptr<ProxyTrainer> proxyTrainer = getProxyTrainer();
             proxyTrainer->uConverter = this->uConverter;
+            proxyTrainer->settings = *this->settings;
 
             std::vector<Models::ModelSample> initialSamples = proxyTrainer->getTrainingSet();
 
@@ -49,8 +49,6 @@ namespace Deltares::Proxies
             }
         }
 
-        Models::ModelSampleStorage storage = Models::ModelSampleStorage(trainingSamples.size());
-
         std::vector<Models::ModelSample*> samplesToCalculate;
         std::vector<Models::ModelSample*> proxyTrainingSamples;
 
@@ -59,13 +57,18 @@ namespace Deltares::Proxies
             if (trainingSample.OutputValues.empty())
             {
                 trainingSample.AllowProxy = false;
-                samplesToCalculate.push_back(storage.keep(trainingSample));
-                proxyTrainingSamples.push_back(samplesToCalculate.back());
+                for (const auto& parameter : model->outputParameters)
+                {
+                    trainingSample.OutputValues.resize(trainingSample.OutputValues.size() + (parameter->isArray ? parameter->arraySize : 1));
+                }
+                samplesToCalculate.push_back(&trainingSample);
             }
-            else
-            {
-                proxyTrainingSamples.push_back(storage.keep(trainingSample));
-            }
+            proxyTrainingSamples.push_back(&trainingSample);
+        }
+
+        if (proxyTrainingSamples.empty())
+        {
+            throw Reliability::ProbabilisticLibraryException("Proxy training set is empty.");
         }
 
         invoke(samplesToCalculate);

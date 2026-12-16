@@ -35,6 +35,7 @@ namespace Deltares::Proxies
     class ProxyMethod
     {
     public:
+        virtual ~ProxyMethod() = default;
 
         /**
          * \brief Calculates the result of a sample using the proxy method

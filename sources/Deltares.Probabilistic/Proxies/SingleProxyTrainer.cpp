@@ -29,6 +29,10 @@ namespace Deltares::Proxies
     std::vector<Models::ModelSample> SingleProxyTrainer::getTrainingSet()
     {
         int nStochasts = uConverter->getStochastCount();
+        if (!center.empty() && center.size() != static_cast<size_t>(nStochasts))
+        {
+            throw Reliability::ProbabilisticLibraryException("Training center has an invalid dimension.");
+        }
 
         std::vector<Models::ModelSample> samples;
 
@@ -38,14 +42,9 @@ namespace Deltares::Proxies
 
             for (int j = 0; j < nStochasts; ++j)
             {
-                if (i == j)
-                {
-                    u[j] = settings.GetQualitativeValue(settings.Direction);
-                }
-                else
-                {
-                    u[j] = settings.GetQualitativeValue(QualitativeValue::Medium);
-                }
+                const double medium = settings.GetQualitativeValue(QualitativeValue::Medium);
+                const double value = i == j ? settings.GetQualitativeValue(settings.Direction) : medium;
+                u[j] = center.empty() ? value : center[j] + value - medium;
             }
 
             Models::Sample uSample = Models::Sample(u);
@@ -61,7 +60,8 @@ namespace Deltares::Proxies
 
             for (int j = 0; j < nStochasts; ++j)
             {
-                u[j] = settings.GetQualitativeValue(settings.Direction);
+                const double value = settings.GetQualitativeValue(settings.Direction);
+                u[j] = center.empty() ? value : center[j] + value - settings.GetQualitativeValue(QualitativeValue::Medium);
             }
 
             Models::Sample uSample = Models::Sample(u);

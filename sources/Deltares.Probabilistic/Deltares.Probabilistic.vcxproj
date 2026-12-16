@@ -159,6 +159,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
     <ClInclude Include="Model\ConvergenceReport.h" />
@@ -501,6 +502,7 @@
     <ClInclude Include="Server\Handlers\ConvergenceReportHandler.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
     <ClCompile Include="Server\Handlers\ModelObjectType.cpp" />
