@@ -129,12 +129,12 @@ namespace Deltares::Server
             else StoredObjectHandler::Execute(project, method_);
         }
 
-        void SetCallBack(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, Models::ZValuesCallBack callBack) override
+        void SetCallBack(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, const Models::ZValuesCallback& callBack) override
         {
             if (property_ == "model") project->model = std::make_shared<Models::ZModel>(callBack);
         }
 
-        void SetMultipleCallBack(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, Models::ZValuesMultipleCallBack callBack) override
+        void SetMultipleCallBack(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, const Models::ZValuesMultipleCallback& callBack) override
         {
             if (property_ == "model")
             {
@@ -143,7 +143,7 @@ namespace Deltares::Server
             }
         }
 
-        void SetEmptyCallBack(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, Models::EmptyCallBack callBack) override
+        void SetEmptyCallBack(const std::shared_ptr<Models::ModelProject>& project, const std::string& property_, const Models::EmptyCallback& callBack) override
         {
             if (property_ == "run_samples")
             {
@@ -175,7 +175,7 @@ namespace Deltares::Server
             }
         }
 
-        void SetProgressCallBacks(const std::shared_ptr<Models::ModelProject>& project, Models::ProgressCallBack progress, Models::DetailedProgressCallBack detailed, Models::TextualProgressCallBack textual) override
+        void SetProgressCallBacks(const std::shared_ptr<Models::ModelProject>& project, const Models::ProgressCallback& progress, const Models::DetailedProgressCallback& detailed, const Models::TextualProgressCallback& textual) override
         {
             project->progressIndicator = std::make_shared<Models::ProgressIndicator>(progress, detailed, textual);
         }

@@ -35,18 +35,21 @@ namespace Deltares::Models
     using ZMultipleLambda = std::function<void(std::vector<ModelSample*>)>;
     using ZBetaLambda = std::function<double(ModelSample&)>;
 
-    using ZValuesCallBack = void(*)(const double* data, int size, double* outputValues);
-    using ZValuesMultipleCallBack = void(*)(int arraySize, double** data, int inputSize, double** outputValues);
-    using EmptyCallBack = void(*)();
+    // C-compatible callback type, retained for the exported API.
+    using ZValuesCallbackPtr = void(*)(const double* data, int size, double* outputValues);
+    using ZValuesMultipleCallbackPtr = void(*)(int arraySize, double** data, int inputSize, double** outputValues);
+    using EmptyCallbackPtr = void(*)();
 
-    using ProgressCallBack = void(*)(double progress);
-    using DetailedProgressCallBack = void(*)(int step, int loop, double reliability, double convergence);
-    using TextualProgressCallBack = void(*)(int progressIndicator, const char* text);
+    // Internal C++ callback type.
+    using ZValuesCallback = std::function<void(const double* data, int size, double* outputValues)>;
+    using ZValuesMultipleCallback = std::function<void(int arraySize, double** data, int inputSize, double** outputValues)>;
+    using EmptyCallback = std::function<void()>;
 
     class ZModel
     {
     public:
         ZModel() = default;
+        ~ZModel();
 
         explicit ZModel(const ZLambda& zLambda, const ZMultipleLambda& zMultipleLambda = nullptr) :
             zLambda(zLambda), zMultipleLambda(zMultipleLambda)
@@ -54,25 +57,23 @@ namespace Deltares::Models
             callbackAssigned = zLambda != nullptr;
         }
 
-        ZModel(ZValuesCallBack zValuesLambda, ZValuesMultipleCallBack zValuesMultipleLambda = nullptr)
+        ZModel(const ZValuesCallback& zValuesLambda, const ZValuesMultipleCallback& zValuesMultipleLambda = nullptr)
         {
             this->zLambda = this->getLambdaFromZValuesCallBack(zValuesLambda);
-            if (zValuesMultipleLambda != nullptr)
-            {
-                this->zMultipleLambda = this->getLambdaFromZValuesMultipleCallBack(zValuesMultipleLambda);
-            }
+            this->zMultipleLambda = this->getLambdaFromZValuesMultipleCallBack(zValuesMultipleLambda);
 
             callbackAssigned = this->zLambda != nullptr;
         }
 
-        void setMultipleCallback(ZValuesMultipleCallBack multipleCallBack)
+        void setMultipleCallback(const ZValuesMultipleCallback& multipleCallBack)
         {
             this->zMultipleLambda = this->getLambdaFromZValuesMultipleCallBack(multipleCallBack);
         }
 
         void setModelSampleCallback(Models::ModelSampleCallback modelSampleCallBack)
         {
-            this->zLambda = this->getLambdaFromModelSampleCallBack(modelSampleCallBack);
+            this->zLambda = modelSampleCallBack ? this->getLambdaFromModelSampleCallBack(modelSampleCallBack) : nullptr;
+            this->callbackAssigned = this->zLambda != nullptr;
         }
 
         void setMultipleModelSampleCallback(Models::MultipleModelSampleCallback modelSampleCallBack)
@@ -100,12 +101,12 @@ namespace Deltares::Models
          */
         virtual void initializeForRun();
 
-        void setRunMethod(EmptyCallBack runMethod)
+        void setRunMethod(const EmptyCallback& runMethod)
         {
             this->runMethod = runMethod;
         }
 
-        void setNextCalculation(EmptyCallBack nextCalculation)
+        void setNextCalculation(const EmptyCallback& nextCalculation)
         {
             this->nextMethod = nextCalculation;
         }
@@ -236,13 +237,13 @@ namespace Deltares::Models
         ZMultipleLambda zMultipleLambda = nullptr;
         ZBetaLambda zBetaLambda = nullptr;
         ZBetaLambda zConstraint = nullptr;
-        EmptyCallBack runMethod = nullptr;
-        EmptyCallBack nextMethod = nullptr;
-        int maxProcesses = 1;
+        EmptyCallback runMethod = nullptr;
+        EmptyCallback nextMethod = nullptr;
+        int maxProcessesBeforeSetting = -1;
         int inputParametersCount = 0;
         int outputParametersCount = 0;
-        ZLambda getLambdaFromZValuesCallBack(ZValuesCallBack zValuesLambda) const;
-        ZMultipleLambda getLambdaFromZValuesMultipleCallBack(ZValuesMultipleCallBack zValuesMultipleLambda) const;
+        ZLambda getLambdaFromZValuesCallBack(const ZValuesCallback& zValuesLambda) const;
+        ZMultipleLambda getLambdaFromZValuesMultipleCallBack(const ZValuesMultipleCallback& zValuesMultipleLambda) const;
         HandleInvalidType handleInvalidType = HandleInvalidType::Ignore;
 
         ZLambda getLambdaFromModelSampleCallBack(ModelSampleCallback modelSampleLambda) const;

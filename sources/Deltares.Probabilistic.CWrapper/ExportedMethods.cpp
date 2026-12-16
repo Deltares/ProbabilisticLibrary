@@ -537,13 +537,13 @@ extern "C" DLL_PUBLIC void GetIndexedStringValue(int id, const char* property, i
     }
 }
 
-extern "C" DLL_PUBLIC void SetCallBack(int id, const char* property, Deltares::Models::ZValuesCallBack callBack)
+extern "C" DLL_PUBLIC void SetCallBack(int id, const char* property, Deltares::Models::ZValuesCallbackPtr callback)
 {
     try
     {
         ProjectServer::Instance().last_exception = "";
         std::string propertyStr(property);
-        ProjectServer::Instance().SetCallBack(id, propertyStr, callBack);
+        ProjectServer::Instance().SetCallBack(id, propertyStr, callback);
     }
     catch (const std::exception& e)
     {
@@ -551,13 +551,13 @@ extern "C" DLL_PUBLIC void SetCallBack(int id, const char* property, Deltares::M
     }
 }
 
-extern "C" DLL_PUBLIC void SetMultipleCallBack(int id, const char* property, Deltares::Models::ZValuesMultipleCallBack callBack)
+extern "C" DLL_PUBLIC void SetMultipleCallBack(int id, const char* property, Deltares::Models::ZValuesMultipleCallbackPtr callback)
 {
     try
     {
         ProjectServer::Instance().last_exception = "";
         std::string propertyStr(property);
-        ProjectServer::Instance().SetMultipleCallBack(id, propertyStr, callBack);
+        ProjectServer::Instance().SetMultipleCallBack(id, propertyStr, callback);
     }
     catch (const std::exception& e)
     {
@@ -565,13 +565,13 @@ extern "C" DLL_PUBLIC void SetMultipleCallBack(int id, const char* property, Del
     }
 }
 
-extern "C" DLL_PUBLIC void SetEmptyCallBack(int id, const char* property, Deltares::Models::EmptyCallBack callBack)
+extern "C" DLL_PUBLIC void SetEmptyCallBack(int id, const char* property, Deltares::Models::EmptyCallbackPtr callback)
 {
     try
     {
         ProjectServer::Instance().last_exception = "";
         std::string propertyStr(property);
-        ProjectServer::Instance().SetEmptyCallBack(id, propertyStr, callBack);
+        ProjectServer::Instance().SetEmptyCallBack(id, propertyStr, callback);
     }
     catch (const std::exception& e)
     {
@@ -579,13 +579,13 @@ extern "C" DLL_PUBLIC void SetEmptyCallBack(int id, const char* property, Deltar
     }
 }
 
-extern "C" DLL_PUBLIC void SetModelSampleCallback(int id, const char* property, Deltares::Models::ModelSampleCallback callBack)
+extern "C" DLL_PUBLIC void SetModelSampleCallback(int id, const char* property, Deltares::Models::ModelSampleCallback callback)
 {
     try
     {
         ProjectServer::Instance().last_exception = "";
         std::string propertyStr(property);
-        ProjectServer::Instance().SetModelSampleCallBack(id, propertyStr, callBack);
+        ProjectServer::Instance().SetModelSampleCallBack(id, propertyStr, callback);
     }
     catch (const std::exception& e)
     {
@@ -593,13 +593,13 @@ extern "C" DLL_PUBLIC void SetModelSampleCallback(int id, const char* property, 
     }
 }
 
-extern "C" DLL_PUBLIC void SetMultipleModelSampleCallback(int id, const char* property, Deltares::Models::MultipleModelSampleCallback callBack)
+extern "C" DLL_PUBLIC void SetMultipleModelSampleCallback(int id, const char* property, Deltares::Models::MultipleModelSampleCallback callback)
 {
     try
     {
         ProjectServer::Instance().last_exception = "";
         std::string propertyStr(property);
-        ProjectServer::Instance().SetMultipleModelSampleCallBack(id, propertyStr, callBack);
+        ProjectServer::Instance().SetMultipleModelSampleCallBack(id, propertyStr, callback);
     }
     catch (const std::exception& e)
     {
@@ -607,7 +607,8 @@ extern "C" DLL_PUBLIC void SetMultipleModelSampleCallback(int id, const char* pr
     }
 }
 
-extern "C" DLL_PUBLIC void SetProgressCallBacks(int id, Deltares::Models::ProgressCallBack progress, Deltares::Models::DetailedProgressCallBack detailed, Deltares::Models::TextualProgressCallBack textual)
+extern "C" DLL_PUBLIC void SetProgressCallBacks(int id, Deltares::Models::ProgressCallbackPtr progress,
+    Deltares::Models::DetailedProgressCallbackPtr detailed, Deltares::Models::TextualProgressCallbackPtr textual)
 {
     try
     {
