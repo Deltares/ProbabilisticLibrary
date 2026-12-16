@@ -375,16 +375,11 @@ namespace Deltares::Models
         }
     }
 
+
     void ZModel::validate(Logging::ValidationReport& report, const std::string& subject) const
     {
         Logging::ValidationSupport::checkNotNull(report, !callbackAssigned(), "model", subject);
     }
-
-    bool ZModel::callbackAssigned() const
-    {
-        return zLambda != nullptr || zMultipleLambda != nullptr;
-    }
-
 }
 
 

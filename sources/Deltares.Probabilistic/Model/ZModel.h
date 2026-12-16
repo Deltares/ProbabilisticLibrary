@@ -213,7 +213,7 @@ namespace Deltares::Models
         /**
          * \brief Indicates whether the model has been assigned with a valid callback
          */
-        bool callbackAssigned() const;
+        bool callbackAssigned() const {return zLambda != nullptr && zMultipleLambda != nullptr;}
 
         /**
          * \brief Informs that the next calculation will be performed
