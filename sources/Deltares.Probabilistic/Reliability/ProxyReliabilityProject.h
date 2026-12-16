@@ -29,8 +29,9 @@ namespace Deltares::Reliability
 	/**
 	 * \brief Iteratively trains a proxy and runs a reliability project on it.
 	 * \remark Supports z-value design-point results, varying inputs, and single-variation
-	 * first-order training. Convergence means the true model's absolute z-value is at
-	 * most zTolerance; converged remains false when the iteration limit is reached.
+	 * first-order training. Each evaluated design point extends the initial training set.
+	 * Convergence means the true model's absolute z-value is at most zTolerance;
+	 * converged remains false when the iteration limit is reached.
 	 */
 	class ProxyReliabilityProject
 	{

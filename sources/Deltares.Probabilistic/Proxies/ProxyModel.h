@@ -74,6 +74,23 @@ namespace Deltares::Proxies
         void initializeForRun() override;
 
         /**
+         * \brief Generates initial samples if needed and evaluates uncalculated samples
+         * \return Pointers valid until trainingSamples is modified
+         */
+        std::vector<Models::ModelSample*> prepareTrainingSamples();
+
+        /**
+         * \brief Creates the proxy method selected by the settings
+         */
+        std::unique_ptr<ProxyMethod> createProxyMethod() const;
+
+        /**
+         * \brief Uses an explicitly trained method and its coefficients for subsequent runs
+         * \remark Automatic training during initialization is disabled for this model.
+         */
+        void setTrainedProxy(std::unique_ptr<ProxyMethod> method, ProxyCoefficients coefficients);
+
+        /**
          * \brief Gets the underlying model
          */
         std::shared_ptr<ZModel> getZModel() { return model; }
@@ -107,8 +124,8 @@ namespace Deltares::Proxies
         std::shared_ptr<Models::ZModel> model = nullptr;
 
         std::unique_ptr<ProxyMethod> proxyMethod = nullptr;
+        bool externallyTrained = false;
 
-        std::unique_ptr<ProxyMethod> getProxyMethod();
         std::unique_ptr<ProxyTrainer> getProxyTrainer() const;
     };
 }

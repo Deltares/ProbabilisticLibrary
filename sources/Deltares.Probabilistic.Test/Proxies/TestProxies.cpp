@@ -24,6 +24,7 @@
 #include "../ProjectBuilder.h"
 
 #include "../../Deltares.Probabilistic/Proxies/ProxyModel.h"
+#include "../../Deltares.Probabilistic/Proxies/LinearProxyMethod.h"
 #include "../../Deltares.Probabilistic/Reliability/ProxyReliabilityProject.h"
 #include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
 
@@ -82,7 +83,46 @@ namespace Deltares::Probabilistic::Test
         }
     }
 
-    TEST(ProxyReliabilityProjectTest, RetrainsAroundDesignPointUntilTrueModelConverges)
+    class CountingProxyMethod : public Proxies::LinearProxyMethod
+    {
+    public:
+        explicit CountingProxyMethod(int& count) : count(count) {}
+
+        Proxies::ProxyCoefficients train(std::vector<Models::ModelSample*>& samples) override
+        {
+            ++count;
+            return LinearProxyMethod::train(samples);
+        }
+
+    private:
+        int& count;
+    };
+
+    TEST(ProxyModelTest, UsesExplicitlyTrainedMethodWithoutRetrainingOnInitialization)
+    {
+        auto model = std::make_shared<Models::ZModel>();
+        Proxies::ProxyModel proxy(model);
+        proxy.trainingSamples.emplace_back(std::vector<double>{0.0});
+        proxy.trainingSamples.back().Z = 2.0;
+        proxy.trainingSamples.emplace_back(std::vector<double>{1.0});
+        proxy.trainingSamples.back().Z = 1.0;
+        auto samples = proxy.prepareTrainingSamples();
+        int trainingCount = 0;
+        auto method = std::make_unique<CountingProxyMethod>(trainingCount);
+        auto coefficients = method->train(samples);
+        proxy.setTrainedProxy(std::move(method), std::move(coefficients));
+
+        proxy.initializeForRun();
+        proxy.initializeForRun();
+        Models::ModelSample sample(std::vector<double>{0.5});
+        proxy.invoke(sample);
+        EXPECT_EQ(trainingCount, 1);
+        EXPECT_TRUE(sample.UsedProxy);
+        EXPECT_NEAR(sample.Z, 1.5, 1e-10);
+        EXPECT_THROW(proxy.setTrainedProxy(nullptr, Proxies::ProxyCoefficients()), Reliability::ProbabilisticLibraryException);
+    }
+
+    void testCumulativeProxyTraining(bool useOutput)
     {
         Reliability::ProxyReliabilityProject wrapper;
         auto project = wrapper.reliabilityProject;
@@ -90,26 +130,76 @@ namespace Deltares::Probabilistic::Test
         project->correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
         project->correlation->Init(project->stochasts);
         std::vector<double> calls;
-        project->model = std::make_shared<Models::ZModel>([&calls](Models::ModelSample& sample)
+        project->model = std::make_shared<Models::ZModel>([&calls, useOutput](Models::ModelSample& sample)
         {
             calls.push_back(sample.Values[0]);
-            sample.Z = 3.0 - sample.Values[0] - 0.1 * sample.Values[0] * sample.Values[0];
+            double z = 3.0 - sample.Values[0] - 0.1 * sample.Values[0] * sample.Values[0];
+            if (useOutput)
+            {
+                sample.OutputValues[0] = z;
+            }
+            else
+            {
+                sample.Z = z;
+            }
         });
+        if (useOutput)
+        {
+            project->model->outputParameters.push_back(std::make_shared<Models::ModelInputParameter>("result"));
+        }
         auto originalModel = project->model;
         auto originalConverter = originalModel->zValueConverter;
-        wrapper.zTolerance = 1e-5;
+        wrapper.proxySettings->NumberOfRuns = 3;
+        wrapper.zTolerance = 0;
         wrapper.run();
 
-        ASSERT_TRUE(wrapper.converged);
-        ASSERT_GT(wrapper.designPoints.size(), 1u);
-        ASSERT_EQ(wrapper.designPoints.size() * 3, calls.size());
-        EXPECT_EQ(wrapper.modelRuns, static_cast<int>(calls.size()));
+        ASSERT_FALSE(wrapper.converged);
+        ASSERT_EQ(wrapper.designPoints.size(), 3u);
+        ASSERT_EQ(calls.size(), 5u);
+        EXPECT_EQ(wrapper.modelRuns, 5);
         EXPECT_EQ(project->model, originalModel);
         EXPECT_EQ(originalModel->zValueConverter, originalConverter);
         EXPECT_EQ(project->designPoint, wrapper.designPoint);
-        EXPECT_NEAR(wrapper.designPoints[0]->Alphas[0]->U, calls[4], 1e-7);
-        EXPECT_NEAR(3.0 - calls.back() - 0.1 * calls.back() * calls.back(), 0.0, wrapper.zTolerance);
-        EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), wrapper.designPoints.size() - 1);
+        EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 2u);
+        EXPECT_NEAR(calls[0], 0.1, 1e-7);
+        EXPECT_NEAR(calls[1], 0.5, 1e-7);
+
+        for (size_t iteration = 0; iteration < wrapper.designPoints.size(); ++iteration)
+        {
+            EXPECT_NEAR(calls[iteration + 2], wrapper.designPoints[iteration]->Alphas[0]->X, 1e-7);
+            double meanX = 0;
+            double meanZ = 0;
+            const size_t count = iteration + 2;
+            for (size_t i = 0; i < count; ++i)
+            {
+                meanX += calls[i];
+                meanZ += 3.0 - calls[i] - 0.1 * calls[i] * calls[i];
+            }
+            meanX /= count;
+            meanZ /= count;
+            double covariance = 0;
+            double variance = 0;
+            for (size_t i = 0; i < count; ++i)
+            {
+                const double dx = calls[i] - meanX;
+                const double z = 3.0 - calls[i] - 0.1 * calls[i] * calls[i];
+                covariance += dx * (z - meanZ);
+                variance += dx * dx;
+            }
+            const double slope = covariance / variance;
+            const double expectedDesignPoint = meanX - meanZ / slope;
+            EXPECT_NEAR(wrapper.designPoints[iteration]->Alphas[0]->X, expectedDesignPoint, 1e-4);
+        }
+    }
+
+    TEST(ProxyReliabilityProjectTest, AccumulatesZOnlyDesignPoints)
+    {
+        testCumulativeProxyTraining(false);
+    }
+
+    TEST(ProxyReliabilityProjectTest, AccumulatesOutputDesignPoints)
+    {
+        testCumulativeProxyTraining(true);
     }
 
     TEST(ProxyReliabilityProjectTest, SupportsOutputModelsAndFreshRepeatedRuns)

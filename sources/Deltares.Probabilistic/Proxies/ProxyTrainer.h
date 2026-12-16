@@ -37,7 +37,7 @@ namespace Deltares::Proxies
         virtual ~ProxyTrainer() = default;
 
         /**
-         * \brief Trains the proxy method
+         * \brief Generates the initial training samples
          * \returns Collection with training samples
          */
         virtual std::vector<Models::ModelSample> getTrainingSet()
@@ -49,11 +49,6 @@ namespace Deltares::Proxies
          * \brief Converter from u-values to x-values 
          */
         std::shared_ptr<Models::UConverter> uConverter = nullptr;
-
-        /**
-         * \brief Optional center of a subsequent training set in u-space
-         */
-        std::vector<double> center;
 
         /**
          * \brief Settings for training

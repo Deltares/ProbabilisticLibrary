@@ -33,8 +33,31 @@ namespace Deltares::Proxies
 {
     void ProxyModel::initializeForRun()
     {
-        this->proxyMethod = getProxyMethod();
+        if (!externallyTrained)
+        {
+            this->proxyMethod = createProxyMethod();
+            auto samples = prepareTrainingSamples();
+            proxyCoefficients = proxyMethod->train(samples);
+        }
+    }
 
+    void ProxyModel::setTrainedProxy(std::unique_ptr<ProxyMethod> method, ProxyCoefficients coefficients)
+    {
+        if (!method)
+        {
+            throw Reliability::ProbabilisticLibraryException("Trained proxy method is not set.");
+        }
+        proxyMethod = std::move(method);
+        proxyCoefficients = std::move(coefficients);
+        externallyTrained = true;
+    }
+
+    std::vector<Models::ModelSample*> ProxyModel::prepareTrainingSamples()
+    {
+        if (!model || !settings || (trainingSamples.empty() && !uConverter))
+        {
+            throw Reliability::ProbabilisticLibraryException("Proxy training is not fully configured.");
+        }
         if (this->trainingSamples.empty())
         {
             std::unique_ptr<ProxyTrainer> proxyTrainer = getProxyTrainer();
@@ -54,7 +77,7 @@ namespace Deltares::Proxies
 
         for (Models::ModelSample& trainingSample : trainingSamples)
         {
-            if (trainingSample.OutputValues.empty())
+            if (trainingSample.OutputValues.empty() && (std::isnan(trainingSample.Z) || !model->outputParameters.empty()))
             {
                 trainingSample.AllowProxy = false;
                 for (const auto& parameter : model->outputParameters)
@@ -73,11 +96,15 @@ namespace Deltares::Proxies
 
         invoke(samplesToCalculate);
 
-        proxyCoefficients = proxyMethod->train(proxyTrainingSamples);
+        return proxyTrainingSamples;
     }
 
-    std::unique_ptr<ProxyMethod> ProxyModel::getProxyMethod()
+    std::unique_ptr<ProxyMethod> ProxyModel::createProxyMethod() const
     {
+        if (!settings)
+        {
+            throw Reliability::ProbabilisticLibraryException("Proxy settings are not set.");
+        }
         switch (settings->MethodType)
         {
         case ProxyMethodType::FirstOrder: return std::make_unique<LinearProxyMethod>();

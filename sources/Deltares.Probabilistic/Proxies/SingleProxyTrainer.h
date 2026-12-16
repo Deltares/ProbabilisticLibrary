@@ -36,7 +36,7 @@ namespace Deltares::Proxies
     public:
 
         /**
-         * \brief Trains the proxy method
+         * \brief Generates the initial training samples
          * \returns Collection with training samples
          */
         std::vector<Models::ModelSample> getTrainingSet() override;

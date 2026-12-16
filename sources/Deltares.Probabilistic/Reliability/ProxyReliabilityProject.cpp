@@ -24,7 +24,6 @@
 #include <cmath>
 
 #include "../Proxies/ProxyModel.h"
-#include "../Proxies/SingleProxyTrainer.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Reliability
@@ -102,13 +101,14 @@ namespace Deltares::Reliability
 
         ReliabilityProject project = *reliabilityProject;
         project.model = proxy;
-        Proxies::SingleProxyTrainer trainer;
-        trainer.uConverter = converter;
-        trainer.settings = *proxySettings;
 
         for (int iteration = 0; iteration < proxySettings->NumberOfRuns; ++iteration)
         {
-            proxy->trainingSamples = trainer.getTrainingSet();
+            auto trainingSamples = proxy->prepareTrainingSamples();
+            auto proxyMethod = proxy->createProxyMethod();
+            auto coefficients = proxyMethod->train(trainingSamples);
+            proxy->setTrainedProxy(std::move(proxyMethod), std::move(coefficients));
+
             project.run();
             if (!project.designPoint || !std::isfinite(project.designPoint->Beta) ||
                 project.designPoint->Alphas.size() != static_cast<size_t>(converter->getStochastCount()))
@@ -152,7 +152,7 @@ namespace Deltares::Reliability
                 converged = true;
                 break;
             }
-            trainer.center = uSample.Values;
+            proxy->trainingSamples.push_back(std::move(sample));
         }
 
         std::vector<std::shared_ptr<ReliabilityResult>> results;
