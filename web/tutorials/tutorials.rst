@@ -174,6 +174,9 @@ Statistics
 Reliability
 -----------
 
+`Proxy reliability examples <../_examples/proxy_reliability.ipynb>`__ covers native
+first-order and Gaussian proxies, Python-managed training, uncertainty bands and resume.
+
 +-------------------------------+-------------------------------+-------------------------------+
 | |8_img|                       | |9_img|                       | |11_img|                      |
 | |8_nb|                        | |9_nb|                        | |11_nb|                       |
@@ -230,6 +233,7 @@ Model
    ../_examples/reliability_methods_overtopping.ipynb
    ../_examples/reliability_with_piping_model.ipynb
    ../_examples/visualize_results.ipynb
+   ../_examples/proxy_reliability.ipynb
    ../_examples/uncertainty_analysis.ipynb
    ../_examples/safety_levels.ipynb
    ../_examples/sensitivity_analysis.ipynb

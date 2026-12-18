@@ -73,3 +73,7 @@ concurrently because model callback state is shared.
 ## Tutorials
 
 See the [Tutorials](https://deltares.github.io/ProbabilisticLibrary/tutorials/tutorials.html) for several demonstrations and instructions on how to use the Probabilistic Library.
+
+The [proxy reliability notebook](../../web/notebooks/proxy_reliability.ipynb) demonstrates
+native first-order and Gaussian proxies, Python-managed training, uncertainty bands,
+and resuming a calculation.
