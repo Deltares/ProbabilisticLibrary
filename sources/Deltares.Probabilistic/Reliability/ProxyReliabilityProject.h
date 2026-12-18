@@ -30,8 +30,9 @@ namespace Deltares::Reliability
 {
 	/**
 	 * \brief Iteratively trains a proxy and runs a reliability project on it.
-	 * \remark run() supports z-value design points, varying inputs, and single-variation
-	 * first-order or Gaussian process training. Each evaluated design point extends the training set.
+	 * \remark run() supports z-value design points and varying inputs with the implemented
+	 * proxy initialization types and first-order, second-order, linear-grid, or Gaussian process methods.
+	 * Each evaluated design point extends the training set.
 	 * Native convergence means the true model's absolute z-value is at most zTolerance.
 	 * runWithExternalProxy() retains caller-owned training through callbacks instead.
 	 */

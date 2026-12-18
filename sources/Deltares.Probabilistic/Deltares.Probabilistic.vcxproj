@@ -166,6 +166,7 @@
     <ClInclude Include="Proxies\GaussianProcess.h" />
     <ClInclude Include="Proxies\GaussianProxyModel.h" />
     <ClInclude Include="Proxies\RandomProxyTrainer.h" />
+    <ClInclude Include="Proxies\SecondOrderProxyModel.h" />
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
@@ -518,6 +519,7 @@
     <ClCompile Include="Proxies\GaussianProcess.cpp" />
     <ClCompile Include="Proxies\GaussianProxyModel.cpp" />
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
+    <ClCompile Include="Proxies\SecondOrderProxyModel.cpp" />
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />

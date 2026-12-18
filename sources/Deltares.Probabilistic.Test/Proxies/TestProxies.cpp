@@ -28,6 +28,7 @@
 #include "../../Deltares.Probabilistic/Proxies/GaussianProxyModel.h"
 #include "../../Deltares.Probabilistic/Proxies/ProxyModel.h"
 #include "../../Deltares.Probabilistic/Proxies/LinearProxyMethod.h"
+#include "../../Deltares.Probabilistic/Proxies/SecondOrderProxyModel.h"
 #include "../../Deltares.Probabilistic/Reliability/ProxyReliabilityProject.h"
 #include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
 
@@ -160,6 +161,116 @@ namespace Deltares::Probabilistic::Test
             Proxies::GaussianClassificationSample({1.0}, 1)});
 
         EXPECT_EQ(classification.predict({1.0}).Prediction, 1);
+    }
+
+    TEST(ProxyMethodTest, SecondOrderRegressionIncludesQuadraticAndCrossTerms)
+    {
+        auto model = std::make_shared<Models::ZModel>([](Models::ModelSample& sample)
+        {
+            sample.Z = 1.0 + 2.0 * sample.Values[0] + 3.0 * sample.Values[1]
+                + 4.0 * sample.Values[0] * sample.Values[0]
+                + 5.0 * sample.Values[1] * sample.Values[1]
+                + 6.0 * sample.Values[0] * sample.Values[1];
+        });
+        Proxies::ProxyModel proxy(model);
+
+        const std::vector<std::vector<double>> values = {
+            {-1.0, -1.0}, {-1.0, 0.0}, {-1.0, 1.0},
+            {0.0, -1.0}, {0.0, 0.0}, {0.0, 1.0},
+            {1.0, -1.0}, {1.0, 0.0}, {1.0, 1.0}
+        };
+        for (const auto& value : values)
+        {
+            Models::ModelSample sample(value);
+            model->invoke(sample);
+            proxy.trainingSamples.push_back(sample);
+        }
+
+        proxy.settings->MethodType = Proxies::ProxyMethodType::SecondOrder;
+        auto trainingSamples = proxy.prepareTrainingSamples();
+        auto method = proxy.createProxyMethod();
+        auto coefficients = method->train(trainingSamples);
+        Models::ModelSample sample(std::vector<double>{0.25, -0.5});
+        method->invoke(sample, coefficients);
+
+        const double expected = 1.0 + 2.0 * 0.25 + 3.0 * -0.5
+            + 4.0 * 0.25 * 0.25 + 5.0 * -0.5 * -0.5
+            + 6.0 * 0.25 * -0.5;
+        EXPECT_NEAR(sample.Z, expected, 1e-10);
+    }
+
+    TEST(SecondOrderProxyModelTest, TrainsWeightedLinearFallbackForZAndOutputs)
+    {
+        auto model = std::make_shared<Models::ZModel>();
+        Proxies::SecondOrderProxyModel proxy(model);
+        proxy.trainingSamples.emplace_back(std::vector<double>{0.0, 0.0});
+        proxy.trainingSamples.emplace_back(std::vector<double>{1.0, 0.0});
+        proxy.trainingSamples.emplace_back(std::vector<double>{0.0, 1.0});
+        proxy.trainingSamples.emplace_back(std::vector<double>{0.0, 0.0});
+        const std::vector<double> responses = {0.0, 1.0, 1.0, 4.0};
+        for (size_t i = 0; i < responses.size(); ++i)
+        {
+            proxy.trainingSamples[i].Z = responses[i];
+            proxy.trainingSamples[i].OutputValues = {2.0 * responses[i]};
+        }
+        proxy.trainingSamples.back().Weight = 2.0;
+        auto samples = proxy.prepareTrainingSamples();
+        auto method = proxy.createProxyMethod();
+        auto coefficients = method->train(samples);
+        Models::ModelSample result(std::vector<double>{0.0, 0.0});
+        method->invoke(result, coefficients);
+
+        EXPECT_EQ(coefficients.zCoefficients.coefficients.size(), 3u);
+        EXPECT_NEAR(result.Z, 3.2, 1e-10);
+        ASSERT_EQ(result.OutputValues.size(), 1u);
+        EXPECT_NEAR(result.OutputValues[0], 6.4, 1e-10);
+    }
+
+    TEST(SecondOrderProxyModelTest, EnablesTermsWhenEnoughSamplesAreAvailable)
+    {
+        const std::vector<std::vector<double>> points = {
+            {0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, {-1.0, 0.0}, {0.0, -1.0}, {1.0, 1.0}
+        };
+        for (size_t count : {3u, 5u, 6u})
+        {
+            SCOPED_TRACE(count);
+            std::vector<Models::ModelSample> storage;
+            for (size_t i = 0; i < count; ++i)
+            {
+                storage.emplace_back(points[i]);
+                const double x = points[i][0];
+                const double y = points[i][1];
+                storage.back().Z = 1.0 + 2.0 * x + 3.0 * y;
+                if (count >= 5) storage.back().Z += 4.0 * x * x + 5.0 * y * y;
+                if (count >= 6) storage.back().Z += 6.0 * x * y;
+            }
+            std::vector<Models::ModelSample*> samples;
+            for (auto& sample : storage) samples.push_back(&sample);
+            Proxies::SecondOrderProxyMethod method;
+            auto coefficients = method.train(samples);
+            Models::ModelSample result(std::vector<double>{0.25, 0.5});
+            method.invoke(result, coefficients);
+            double expected = 1.0 + 2.0 * 0.25 + 3.0 * 0.5;
+            if (count >= 5) expected += 4.0 * 0.25 * 0.25 + 5.0 * 0.5 * 0.5;
+            if (count >= 6) expected += 6.0 * 0.25 * 0.5;
+            EXPECT_EQ(coefficients.zCoefficients.coefficients.size(), count);
+            EXPECT_NEAR(result.Z, expected, 1e-10);
+        }
+    }
+
+    TEST(SecondOrderProxyModelTest, RejectsInvalidTrainingSamples)
+    {
+        Proxies::SecondOrderProxyMethod method;
+        std::vector<Models::ModelSample*> samples;
+        EXPECT_THROW(method.train(samples), Reliability::ProbabilisticLibraryException);
+        Models::ModelSample first(std::vector<double>{0.0});
+        samples.push_back(&first);
+        EXPECT_THROW(method.train(samples), Reliability::ProbabilisticLibraryException);
+        Models::ModelSample second(std::vector<double>{0.0, 1.0});
+        samples.push_back(&second);
+        EXPECT_THROW(method.train(samples), Reliability::ProbabilisticLibraryException);
+        samples[1] = nullptr;
+        EXPECT_THROW(method.train(samples), Reliability::ProbabilisticLibraryException);
     }
 
     TEST(GaussianProxyModelTest, TrainsAndReturnsPredictionUncertainty)
@@ -356,7 +467,7 @@ namespace Deltares::Probabilistic::Test
         EXPECT_EQ(wrapper.designPoints.size(), 1u);
         EXPECT_EQ(wrapper.modelRuns, 3);
 
-        wrapper.proxySettings->InitializationType = Proxies::ProxyInitializationType::Random;
+        wrapper.proxySettings->InitializationType = static_cast<Proxies::ProxyInitializationType>(-1);
         EXPECT_THROW(wrapper.run(), Reliability::ProbabilisticLibraryException);
         EXPECT_EQ(wrapper.designPoint, nullptr);
         EXPECT_EQ(project->designPoint, nullptr);

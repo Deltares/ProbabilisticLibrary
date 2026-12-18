@@ -30,6 +30,7 @@
 #include "LinearProxyMethod.h"
 #include "ProxyTrainer.h"
 #include "RandomProxyTrainer.h"
+#include "SecondOrderProxyModel.h"
 #include "SingleProxyTrainer.h"
 #include "../Math/Matrix.h"
 #include "../Math/Vector1D.h"
@@ -151,112 +152,6 @@ namespace Deltares::Proxies
                     else
                     {
                         z += inputValues[j] * proxyCoefficient.coefficients(j + 1 + inputCount);
-                    }
-                }
-
-                return z;
-            }
-        };
-
-        class SecondOrderProxyMethod final : public ProxyMethod
-        {
-        protected:
-            ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-                const std::vector<double>& proxyValues) override
-            {
-                const size_t sampleCount = trainingSamples.size();
-                const size_t inputCount = trainingSamples.front()->Values.size();
-
-                const size_t requiredLinear = 1 + inputCount;
-                const size_t requiredQuadratic = 1 + 2 * inputCount;
-                const size_t requiredCross = requiredQuadratic + (inputCount * inputCount - inputCount) / 2;
-
-                const bool withQuadratic = requiredQuadratic <= sampleCount;
-                const bool withCross = requiredCross <= sampleCount;
-
-                size_t featureCount = requiredLinear;
-                if (withQuadratic)
-                {
-                    featureCount += inputCount;
-                }
-                if (withCross)
-                {
-                    featureCount += (inputCount * inputCount - inputCount) / 2;
-                }
-
-                Numeric::Vector1D results(sampleCount);
-                Numeric::Matrix xValues(sampleCount, featureCount);
-
-                for (size_t i = 0; i < sampleCount; ++i)
-                {
-                    const double weight = trainingSamples[i]->Weight;
-                    const auto& values = trainingSamples[i]->Values;
-
-                    results(i) = proxyValues[i] * weight;
-
-                    size_t column = 0;
-                    xValues(i, column++) = 1.0 * weight;
-
-                    for (size_t j = 0; j < inputCount; ++j)
-                    {
-                        xValues(i, column++) = values[j] * weight;
-                    }
-
-                    if (withQuadratic)
-                    {
-                        for (size_t j = 0; j < inputCount; ++j)
-                        {
-                            xValues(i, column++) = values[j] * values[j] * weight;
-                        }
-                    }
-
-                    if (withCross)
-                    {
-                        for (size_t j = 0; j < inputCount; ++j)
-                        {
-                            for (size_t k = 0; k < j; ++k)
-                            {
-                                xValues(i, column++) = values[j] * values[k] * weight;
-                            }
-                        }
-                    }
-                }
-
-                Numeric::QRMatrix qr = xValues.qr_decompose();
-                Numeric::Vector1D solution = qr.solve(results);
-
-                ProxyCoefficient coefficient;
-                coefficient.valid = true;
-                coefficient.coefficients = solution;
-                return coefficient;
-            }
-
-            double invokeValue(const std::vector<double>& inputValues, const ProxyCoefficient& proxyCoefficient) override
-            {
-                const size_t inputCount = inputValues.size();
-                const size_t coefficientCount = proxyCoefficient.coefficients.size();
-
-                double z = proxyCoefficient.coefficients(0);
-
-                size_t index = 1;
-                for (size_t j = 0; j < inputCount && index < coefficientCount; ++j)
-                {
-                    z += inputValues[j] * proxyCoefficient.coefficients(index++);
-                }
-
-                if (coefficientCount > 1 + inputCount)
-                {
-                    for (size_t j = 0; j < inputCount && index < coefficientCount; ++j)
-                    {
-                        z += inputValues[j] * inputValues[j] * proxyCoefficient.coefficients(index++);
-                    }
-                }
-
-                for (size_t j = 0; j < inputCount && index < coefficientCount; ++j)
-                {
-                    for (size_t k = 0; k < j && index < coefficientCount; ++k)
-                    {
-                        z += inputValues[j] * inputValues[k] * proxyCoefficient.coefficients(index++);
                     }
                 }
 
