@@ -296,6 +296,9 @@
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
+    <ClCompile Include="Optimization\BFGS.cpp" />
+    <ClCompile Include="Proxies\GaussianProcess.cpp" />
+    <ClCompile Include="Proxies\GaussianProxyModel.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -684,6 +687,9 @@
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
+    <ClInclude Include="Optimization\BFGS.h" />
+    <ClInclude Include="Proxies\GaussianProcess.h" />
+    <ClInclude Include="Proxies\GaussianProxyModel.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

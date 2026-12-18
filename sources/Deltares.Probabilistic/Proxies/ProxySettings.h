@@ -53,8 +53,31 @@ namespace Deltares::Proxies
         High
     };
 
+    enum class KernelType
+    {
+        SquaredExponential,
+        Matern12,
+        Matern32,
+        Matern52
+    };
+
+    enum class LearnFunctionType
+    {
+        FailQualification,
+        Variance,
+        Weighted
+    };
+
+    enum class ConvergenceFunctionType
+    {
+        Stable,
+        Qualification,
+        Probability,
+        Beta
+    };
+
     /**
-     * \brief Settings for FORM algorithm
+     * \brief Settings for proxy models
      */
     class ProxySettings : public Models::Validatable
     {
@@ -149,10 +172,28 @@ namespace Deltares::Proxies
          */
         std::vector<Models::ModelSample*> TrainingSamples;
 
+        Proxies::KernelType KernelType = Proxies::KernelType::SquaredExponential;
+        Proxies::LearnFunctionType LearnFunctionType = Proxies::LearnFunctionType::FailQualification;
+        Proxies::ConvergenceFunctionType ConvergenceFunctionType = Proxies::ConvergenceFunctionType::Stable;
+        bool UseNoise = false;
+        bool CalculateUncertainty = false;
+        double UncertaintyBand = 0.05;
+        int StableIterations = 1;
+
         void validate(Logging::ValidationReport& report) const override
         {
             Logging::ValidationSupport::checkMinimumInt(report, 1, NumberOfRuns, "number of runs");
+            if (MethodType == ProxyMethodType::GPR && ConvergenceFunctionType == Proxies::ConvergenceFunctionType::Stable)
+            {
+                Logging::ValidationSupport::checkMinimumInt(report, 1, StableIterations, "stable iterations");
+            }
             Logging::ValidationSupport::checkMinimum(report, 0.01, VarianceFactor, "variance factor");
+            if (CalculateUncertainty)
+            {
+                Logging::ValidationSupport::checkFinite(report, UncertaintyBand, "uncertainty band");
+                Logging::ValidationSupport::checkMinimum(report, 1e-8, UncertaintyBand, "uncertainty band");
+                Logging::ValidationSupport::checkMaximum(report, 0.5, UncertaintyBand, "uncertainty band");
+            }
             if (IsProxyModel)
             {
                 Logging::ValidationSupport::checkMinimum(report, 0, ThresholdOffset, "threshold offset");

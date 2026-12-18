@@ -23,6 +23,7 @@
 
 #include <cmath>
 
+#include "../Proxies/GaussianProxyModel.h"
 #include "../Proxies/ProxyModel.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
@@ -53,9 +54,10 @@ namespace Deltares::Reliability
             throw ProbabilisticLibraryException("Proxy reliability requires a design point and a z-value model.");
         }
         if (proxySettings->InitializationType != Proxies::ProxyInitializationType::Single ||
-            proxySettings->MethodType != Proxies::ProxyMethodType::FirstOrder)
+            (proxySettings->MethodType != Proxies::ProxyMethodType::FirstOrder &&
+             proxySettings->MethodType != Proxies::ProxyMethodType::GPR))
         {
-            throw ProbabilisticLibraryException("Proxy reliability supports only single training and a first-order proxy.");
+            throw ProbabilisticLibraryException("Proxy reliability supports single training with first-order or Gaussian process proxies.");
         }
         const double trainingDirection = proxySettings->GetQualitativeValue(proxySettings->Direction);
         if (proxySettings->NumberOfRuns < 1 || !std::isfinite(zTolerance) || zTolerance < 0 ||
@@ -92,7 +94,15 @@ namespace Deltares::Reliability
             model->clearRepository();
         }
 
-        auto proxy = std::make_shared<Proxies::ProxyModel>(model);
+        std::shared_ptr<Proxies::ProxyModel> proxy;
+        if (proxySettings->MethodType == Proxies::ProxyMethodType::GPR)
+        {
+            proxy = std::make_shared<Proxies::GaussianProxyModel>(model);
+        }
+        else
+        {
+            proxy = std::make_shared<Proxies::ProxyModel>(model);
+        }
         proxy->settings = proxySettings;
         proxy->inputParameters = model->inputParameters;
         proxy->outputParameters = model->outputParameters;

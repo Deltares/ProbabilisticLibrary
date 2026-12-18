@@ -159,6 +159,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Optimization\BFGS.h" />
+    <ClInclude Include="Proxies\GaussianProcess.h" />
+    <ClInclude Include="Proxies\GaussianProxyModel.h" />
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
@@ -502,6 +505,9 @@
     <ClInclude Include="Server\Handlers\ConvergenceReportHandler.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Optimization\BFGS.cpp" />
+    <ClCompile Include="Proxies\GaussianProcess.cpp" />
+    <ClCompile Include="Proxies\GaussianProxyModel.cpp" />
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />

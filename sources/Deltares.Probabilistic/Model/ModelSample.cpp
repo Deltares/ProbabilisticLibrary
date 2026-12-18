@@ -33,6 +33,7 @@ namespace Deltares::Models
         AllowProxy = true;
         UsedProxy = false;
         Z = std::nan("");
+        ZDeviation = std::nan("");
         Beta = 0;
         Tag = 0;
     }
@@ -44,6 +45,7 @@ namespace Deltares::Models
 
         clone.AllowProxy = this->AllowProxy;
         clone.Beta = this->Beta;
+        clone.ZDeviation = this->ZDeviation;
         clone.ExtendedLogging = this->ExtendedLogging;
         clone.IterationIndex = this->IterationIndex;
         clone.Tag = this->Tag;
@@ -57,6 +59,7 @@ namespace Deltares::Models
     void ModelSample::copyFrom(ModelSample& source)
     {
         this->Z = source.Z;
+        this->ZDeviation = source.ZDeviation;
         this->OutputValues = std::vector<double>(source.OutputValues.size());
         for (size_t i = 0; i < this->OutputValues.size(); i++)
         {
@@ -79,6 +82,7 @@ namespace Deltares::Models
         sampleStruct->UsedProxy = UsedProxy;
         sampleStruct->Beta = Beta;
         sampleStruct->Z = Z;
+        sampleStruct->ZDeviation = ZDeviation;
         sampleStruct->ExtendedLogging = ExtendedLogging;
         sampleStruct->LoggingCounter = LoggingCounter;
         sampleStruct->Tag = Tag;
@@ -105,6 +109,7 @@ namespace Deltares::Models
         UsedProxy = sampleStruct->UsedProxy;
         Beta = sampleStruct->Beta;
         Z = sampleStruct->Z;
+        ZDeviation = sampleStruct->ZDeviation;
         ExtendedLogging = sampleStruct->ExtendedLogging;
         LoggingCounter = sampleStruct->LoggingCounter;
         Tag = sampleStruct->Tag;

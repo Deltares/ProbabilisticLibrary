@@ -40,6 +40,7 @@ namespace Deltares::Models
             bool UsedProxy;
             double Beta;
             double Z;
+            double ZDeviation;
             bool ExtendedLogging;
             int LoggingCounter;
             int Tag;

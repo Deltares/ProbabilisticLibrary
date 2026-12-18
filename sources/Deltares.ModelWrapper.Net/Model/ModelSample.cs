@@ -65,6 +65,7 @@ public class ModelSample
         this.Iteration = sample.IterationIndex;
         this.Beta = sample.Beta;
         this.Z = sample.Z;
+        this.ZDeviation = sample.ZDeviation;
         this.Weight = sample.Weight;
         this.AllowProxy = sample.AllowProxy;
         this.UsedProxy = sample.UsedProxy;
@@ -88,6 +89,7 @@ public class ModelSample
         sample.IterationIndex = Iteration;
         sample.Beta = Beta;
         sample.Z = Z;
+        sample.ZDeviation = ZDeviation;
         sample.Weight = Weight;
         sample.AllowProxy = AllowProxy;
         sample.UsedProxy = UsedProxy;
@@ -110,6 +112,8 @@ public class ModelSample
     public double Beta { get; set; }
 
     public double Z { get; set; }
+
+    public double ZDeviation { get; set; }
 
     public double Weight { get; set; }
 
@@ -146,6 +150,7 @@ public class ModelSample
             Iteration = this.Iteration,
             Beta = this.Beta,
             Z = this.Z,
+            ZDeviation = this.ZDeviation,
             Weight = this.Weight,
             AllowProxy = this.AllowProxy,
             UsedProxy = this.UsedProxy,
@@ -171,6 +176,7 @@ public struct ModelSampleStruct
     [MarshalAs(UnmanagedType.I1)] public bool UsedProxy;
     public double Beta;
     public double Z;
+    public double ZDeviation;
     [MarshalAs(UnmanagedType.I1)] public bool ExtendedLogging;
     public int LoggingCounter;
     public int Tag;

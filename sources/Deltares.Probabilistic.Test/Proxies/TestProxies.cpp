@@ -23,11 +23,15 @@
 
 #include "../ProjectBuilder.h"
 
+#include "../../Deltares.Probabilistic/Optimization/BFGS.h"
+#include "../../Deltares.Probabilistic/Proxies/GaussianProcess.h"
+#include "../../Deltares.Probabilistic/Proxies/GaussianProxyModel.h"
 #include "../../Deltares.Probabilistic/Proxies/ProxyModel.h"
 #include "../../Deltares.Probabilistic/Proxies/LinearProxyMethod.h"
 #include "../../Deltares.Probabilistic/Reliability/ProxyReliabilityProject.h"
 #include "../../Deltares.Probabilistic/Utils/ProbabilisticLibraryException.h"
 
+#include <cmath>
 #include <gtest/gtest.h>
 
 namespace Deltares::Probabilistic::Test
@@ -122,6 +126,67 @@ namespace Deltares::Probabilistic::Test
         EXPECT_THROW(proxy.setTrainedProxy(nullptr, Proxies::ProxyCoefficients()), Reliability::ProbabilisticLibraryException);
     }
 
+    TEST(BFGSTest, MaximizesWithinBounds)
+    {
+        auto optimum = Optimization::BFGS::findMaximum(
+            [](const std::vector<double>& values) { return -(values[0] - 2.0) * (values[0] - 2.0); },
+            [](const std::vector<double>& values) { return std::vector<double>{-2.0 * (values[0] - 2.0)}; },
+            {0.0}, {5.0}, {0.0});
+        ASSERT_EQ(optimum.size(), 1u);
+        EXPECT_NEAR(optimum[0], 2.0, 1e-5);
+    }
+
+    TEST(GaussianProcessTest, RegressionPredictsTrainingValues)
+    {
+        Proxies::ProxySettings settings;
+        Proxies::GaussianProcessRegression regression(settings);
+        regression.train({
+            Proxies::GaussianRegressionSample({0.0}, 0.0),
+            Proxies::GaussianRegressionSample({0.5}, 0.5),
+            Proxies::GaussianRegressionSample({1.0}, 1.0)});
+
+        const auto prediction = regression.predict({0.5});
+        EXPECT_NEAR(prediction.Prediction, 0.5, 0.05);
+        EXPECT_GE(prediction.Variance, 0.0);
+    }
+
+    TEST(GaussianProcessTest, ClassificationRecognizesMissingResponses)
+    {
+        Proxies::ProxySettings settings;
+        Proxies::GaussianProcessClassification classification(settings);
+        classification.train({
+            Proxies::GaussianClassificationSample({0.0}, 0),
+            Proxies::GaussianClassificationSample({0.5}, 1),
+            Proxies::GaussianClassificationSample({1.0}, 1)});
+
+        EXPECT_EQ(classification.predict({1.0}).Prediction, 1);
+    }
+
+    TEST(GaussianProxyModelTest, TrainsAndReturnsPredictionUncertainty)
+    {
+        auto model = std::make_shared<Models::ZModel>([](Models::ModelSample& sample)
+        {
+            sample.Z = sample.Values[0];
+        });
+        Proxies::GaussianProxyModel proxy(model);
+        proxy.settings->CalculateUncertainty = true;
+        proxy.trainingSamples.emplace_back(std::vector<double>{0.0});
+        proxy.trainingSamples.back().Z = 0.0;
+        proxy.trainingSamples.emplace_back(std::vector<double>{0.5});
+        proxy.trainingSamples.back().Z = 0.5;
+        proxy.trainingSamples.emplace_back(std::vector<double>{1.0});
+        proxy.trainingSamples.back().Z = 1.0;
+
+        auto trainingSamples = proxy.prepareTrainingSamples();
+        auto method = proxy.createProxyMethod();
+        auto coefficients = method->train(trainingSamples);
+        Models::ModelSample sample(std::vector<double>{0.5});
+        method->invoke(sample, coefficients);
+
+        EXPECT_NEAR(sample.Z, 0.5, 0.05);
+        EXPECT_TRUE(std::isfinite(sample.ZDeviation));
+    }
+
     void testCumulativeProxyTraining(bool useOutput)
     {
         Reliability::ProxyReliabilityProject wrapper;
@@ -190,6 +255,28 @@ namespace Deltares::Probabilistic::Test
             const double expectedDesignPoint = meanX - meanZ / slope;
             EXPECT_NEAR(wrapper.designPoints[iteration]->Alphas[0]->X, expectedDesignPoint, 1e-4);
         }
+    }
+
+    TEST(ProxyReliabilityProjectTest, UsesGaussianProxyModelForGprSettings)
+    {
+        Reliability::ProxyReliabilityProject wrapper;
+        auto project = wrapper.reliabilityProject;
+        project->stochasts.push_back(ProjectBuilder::getNormalStochast());
+        project->correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
+        project->correlation->Init(project->stochasts);
+        project->model = std::make_shared<Models::ZModel>([](Models::ModelSample& sample)
+        {
+            sample.Z = 3.0 - sample.Values[0] - 0.1 * sample.Values[0] * sample.Values[0];
+        });
+        wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::GPR;
+        wrapper.proxySettings->NumberOfRuns = 1;
+        wrapper.zTolerance = 0;
+
+        wrapper.run();
+
+        EXPECT_FALSE(wrapper.converged);
+        ASSERT_EQ(wrapper.designPoints.size(), 1u);
+        EXPECT_EQ(wrapper.modelRuns, 3);
     }
 
     TEST(ProxyReliabilityProjectTest, AccumulatesZOnlyDesignPoints)

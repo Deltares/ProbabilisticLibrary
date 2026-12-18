@@ -82,7 +82,7 @@ namespace Deltares::Proxies
         /**
          * \brief Creates the proxy method selected by the settings
          */
-        std::unique_ptr<ProxyMethod> createProxyMethod() const;
+        virtual std::unique_ptr<ProxyMethod> createProxyMethod() const;
 
         /**
          * \brief Uses an explicitly trained method and its coefficients for subsequent runs

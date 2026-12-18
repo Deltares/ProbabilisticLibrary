@@ -49,6 +49,7 @@ namespace Deltares::Models
         bool UsedProxy = false;
         double Beta = 0;
         double Z = nan("");
+        double ZDeviation = nan("");
 
         bool ExtendedLogging = false;
 
