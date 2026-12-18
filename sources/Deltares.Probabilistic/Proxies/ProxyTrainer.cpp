@@ -21,4 +21,30 @@
 //
 #include "ProxyTrainer.h"
 
+#include <algorithm>
+
+#include "../Statistics/StandardNormal.h"
+#include "../Utils/ProbabilisticLibraryException.h"
+
+namespace Deltares::Proxies
+{
+    double ProxyTrainer::getUValue(const QualitativeValue qualitativeValue, const double perturbation) const
+    {
+        double p = settings.GetQualitativeValue(qualitativeValue) + perturbation;
+        p = std::clamp(p, 1.0e-12, 1.0 - 1.0e-12);
+        return Statistics::StandardNormal::getUFromP(p);
+    }
+
+    Models::ModelSample ProxyTrainer::createSampleFromU(const std::vector<double>& uValues) const
+    {
+        if (!uConverter)
+        {
+            throw Reliability::ProbabilisticLibraryException("Proxy trainer converter is not set.");
+        }
+
+        Models::Sample uSample(uValues);
+        return Models::ModelSample(uConverter->getXValues(uSample));
+    }
+}
+
 

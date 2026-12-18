@@ -28,9 +28,9 @@ namespace Deltares::Proxies
 {
     std::vector<Models::ModelSample> SingleProxyTrainer::getTrainingSet()
     {
-        int nStochasts = uConverter->getStochastCount();
-
+        const int nStochasts = uConverter->getStochastCount();
         std::vector<Models::ModelSample> samples;
+        samples.reserve(static_cast<size_t>(nStochasts + 1 + (settings.AddFullFactorial ? 1 : 0)));
 
         for (int i = 0; i < nStochasts + 1; ++i)
         {
@@ -38,14 +38,10 @@ namespace Deltares::Proxies
 
             for (int j = 0; j < nStochasts; ++j)
             {
-                u[j] = settings.GetQualitativeValue(i == j ? settings.Direction : QualitativeValue::Medium);
+                u[j] = getUValue(i == j ? settings.Direction : QualitativeValue::Medium);
             }
 
-            Models::Sample uSample = Models::Sample(u);
-            std::vector<double> xValues = uConverter->getXValues(uSample);
-            Models::ModelSample sample = Models::ModelSample(xValues);
-
-            samples.push_back(sample);
+            samples.push_back(createSampleFromU(u));
         }
 
         if (settings.AddFullFactorial)
@@ -54,14 +50,10 @@ namespace Deltares::Proxies
 
             for (int j = 0; j < nStochasts; ++j)
             {
-                u[j] = settings.GetQualitativeValue(settings.Direction);
+                u[j] = getUValue(settings.Direction);
             }
 
-            Models::Sample uSample = Models::Sample(u);
-            std::vector<double> xValues = uConverter->getXValues(uSample);
-            Models::ModelSample sample = Models::ModelSample(xValues);
-
-            samples.push_back(sample);
+            samples.push_back(createSampleFromU(u));
         }
 
         return samples;

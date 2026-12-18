@@ -163,7 +163,7 @@ namespace Deltares::Reliability
         }
         if (reliabilityProject->settings->ReliabilityResult != ReliabilityResultType::ResultDesignPoint ||
             reliabilityProject->settings->RunSettings->modelReturnType != Models::ModelReturnType::ZValue ||
-            reliabilityProject->settings->RunSettings->UseZFromSample)
+            !reliabilityProject->settings->RunSettings->UseZFromSample)
         {
             throw ProbabilisticLibraryException("Proxy reliability requires a design point and a z-value model.");
         }

@@ -54,6 +54,10 @@ namespace Deltares::Proxies
          * \brief Settings for training
          */
         ProxySettings settings;
+
+    protected:
+        double getUValue(QualitativeValue qualitativeValue, double perturbation = 0.0) const;
+        Models::ModelSample createSampleFromU(const std::vector<double>& uValues) const;
     };
 }
 

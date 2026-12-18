@@ -160,8 +160,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Optimization\BFGS.h" />
+    <ClInclude Include="Proxies\DoubleProxyTrainer.h" />
+    <ClInclude Include="Proxies\ExperimentalDesignProxyTrainer.h" />
+    <ClInclude Include="Proxies\FullFactorialProxyTrainer.h" />
     <ClInclude Include="Proxies\GaussianProcess.h" />
     <ClInclude Include="Proxies\GaussianProxyModel.h" />
+    <ClInclude Include="Proxies\RandomProxyTrainer.h" />
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
@@ -508,8 +512,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Optimization\BFGS.cpp" />
+    <ClCompile Include="Proxies\DoubleProxyTrainer.cpp" />
+    <ClCompile Include="Proxies\ExperimentalDesignProxyTrainer.cpp" />
+    <ClCompile Include="Proxies\FullFactorialProxyTrainer.cpp" />
     <ClCompile Include="Proxies\GaussianProcess.cpp" />
     <ClCompile Include="Proxies\GaussianProxyModel.cpp" />
+    <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
