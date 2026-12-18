@@ -89,14 +89,6 @@ namespace Deltares::Reliability
         {
             if (directionIndex % chunkSize == 0)
             {
-                // check whether restart is needed
-                if (modelRunner->shouldExitPrematurely(samples))
-                {
-                    // return the result so far
-                    auto designPointSample = designPointBuilder.getSample();
-                    return modelRunner->getDesignPoint(designPointSample, StandardNormal::getUFromQ(pf), convergenceReport);
-                }
-
                 samples.clear();
                 storage.clear();
 

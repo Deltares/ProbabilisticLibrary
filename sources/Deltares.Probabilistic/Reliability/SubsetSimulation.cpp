@@ -126,13 +126,6 @@ namespace Deltares::Reliability
                         initial = false;
                         continue;
                     }
-
-                    if (modelRunner->shouldExitPrematurely(samples))
-                    {
-                        // return the result so far
-                        auto designPointSample = designPointBuilder.getSample();
-                        return modelRunner->getDesignPoint(designPointSample, Statistics::StandardNormal::getUFromQ(pf), convergenceReport);
-                    }
                 }
 
                 double z = zValues[zIndex] * z0Fac;

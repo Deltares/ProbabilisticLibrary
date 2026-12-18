@@ -43,7 +43,6 @@
 
 namespace Deltares::Models
 {
-    typedef std::function<bool(bool finalCall)> ShouldExitLambda;
     typedef std::function<void(int iterationIndex)> RemoveTaskLambda;
     typedef std::function<bool(int stochastIndex)> ShouldInvertLambda;
 
@@ -78,7 +77,6 @@ namespace Deltares::Models
         double getBeta(Sample& sample) const;
         int getStochastCount() const;
         int getVaryingStochastCount() const;
-        bool shouldExitPrematurely(const std::vector<Sample*>& samples) const;
         void removeTask(int iterationIndex) const;
         void setSampleProvider(const std::shared_ptr<SampleProvider>& sample_provider);
 
@@ -92,7 +90,6 @@ namespace Deltares::Models
         ModelSample getModelSampleFromType(Statistics::RunValuesType type) const;
         std::vector<double> getOnlyVaryingValues(const std::vector<double>& values) const;
 
-        void setShouldExitFunction(ShouldExitLambda shouldExitFunction) { this->shouldExitFunction = shouldExitFunction; }
         void setShouldInvertFunction(ShouldInvertLambda shouldInvertFunction) { this->shouldInvertFunction = shouldInvertFunction; }
         void setRemoveTaskFunction(RemoveTaskLambda removeTaskFunction) { this->removeTaskFunction = removeTaskFunction; }
         void runDesignPoint(const std::shared_ptr<Reliability::DesignPoint>& designPoint);
@@ -114,7 +111,6 @@ namespace Deltares::Models
 
         std::shared_ptr<SampleProvider> sampleProvider = nullptr;
 
-        ShouldExitLambda shouldExitFunction = nullptr;
         ShouldInvertLambda shouldInvertFunction = nullptr;
         RemoveTaskLambda removeTaskFunction = nullptr;
     };

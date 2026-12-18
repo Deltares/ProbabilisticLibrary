@@ -180,20 +180,6 @@ namespace Deltares::Reliability
                     }
                 }
 
-                if (modelRunner->shouldExitPrematurely(samples))
-                {
-                    // return the result so far
-                    auto designPointSample = combinedCluster->designPointBuilder.getSample();
-                    auto designPoint = modelRunner->getDesignPoint(designPointSample,
-                        Statistics::StandardNormal::getUFromQ(combinedCluster->ProbFailure), convergenceReport);
-                    if (startDesignPoint != nullptr)
-                    {
-                        designPoint->ContributingDesignPoints.push_back(startDesignPoint);
-                    }
-
-                    return designPoint;
-                }
-
                 zIndex = 0;
             }
 

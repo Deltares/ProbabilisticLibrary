@@ -220,29 +220,6 @@ namespace Deltares::Models
     }
 
     /**
-     * \brief Indicates whether the reliability algorithm should be stopped
-     * \param samples Already calculated samples
-     * \return Indication
-     */
-    bool ModelRunner::shouldExitPrematurely(const std::vector<Sample*>& samples) const
-    {
-        for (Sample* sample : samples)
-        {
-            if (sample->IsRestartRequired)
-            {
-                return true;
-            }
-        }
-
-        if (shouldExitFunction != nullptr)
-        {
-            return shouldExitFunction(false);
-        }
-
-        return false;
-    }
-
-    /**
      * \brief Removes a task for further processing
      * \param iterationIndex Iteration index of the task
      */
