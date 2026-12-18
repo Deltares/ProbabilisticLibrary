@@ -38,7 +38,6 @@ namespace Deltares::Models
             double Weight;
             bool AllowProxy;
             bool UsedProxy;
-            bool IsRestartRequired;
             double Beta;
             double Z;
             bool ExtendedLogging;

@@ -66,7 +66,6 @@ namespace Deltares::Reliability
             if (foundZ0)
             {
                 uDirection.AllowProxy = precomputedResult.AllowProxy;
-                uDirection.IsRestartRequired = precomputedResult.IsRestartRequired;
                 return precomputedResult.z;
             }
 

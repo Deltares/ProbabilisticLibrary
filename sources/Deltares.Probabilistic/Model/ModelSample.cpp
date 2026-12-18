@@ -32,7 +32,6 @@ namespace Deltares::Models
         Weight = std::nan("");
         AllowProxy = true;
         UsedProxy = false;
-        IsRestartRequired = false;
         Z = std::nan("");
         Beta = 0;
         Tag = 0;
@@ -46,7 +45,6 @@ namespace Deltares::Models
         clone.AllowProxy = this->AllowProxy;
         clone.Beta = this->Beta;
         clone.ExtendedLogging = this->ExtendedLogging;
-        clone.IsRestartRequired = this->IsRestartRequired;
         clone.IterationIndex = this->IterationIndex;
         clone.Tag = this->Tag;
         clone.UsedProxy = this->UsedProxy;
@@ -79,7 +77,6 @@ namespace Deltares::Models
         sampleStruct->Weight = Weight;
         sampleStruct->AllowProxy = AllowProxy;
         sampleStruct->UsedProxy = UsedProxy;
-        sampleStruct->IsRestartRequired = IsRestartRequired;
         sampleStruct->Beta = Beta;
         sampleStruct->Z = Z;
         sampleStruct->ExtendedLogging = ExtendedLogging;
@@ -106,7 +103,6 @@ namespace Deltares::Models
         Weight = sampleStruct->Weight;
         AllowProxy = sampleStruct->AllowProxy;
         UsedProxy = sampleStruct->UsedProxy;
-        IsRestartRequired = sampleStruct->IsRestartRequired;
         Beta = sampleStruct->Beta;
         Z = sampleStruct->Z;
         ExtendedLogging = sampleStruct->ExtendedLogging;

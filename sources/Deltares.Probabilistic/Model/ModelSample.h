@@ -47,7 +47,6 @@ namespace Deltares::Models
         double Weight = 1;
         bool AllowProxy = true;
         bool UsedProxy = false;
-        bool IsRestartRequired = false;
         double Beta = 0;
         double Z = nan("");
 

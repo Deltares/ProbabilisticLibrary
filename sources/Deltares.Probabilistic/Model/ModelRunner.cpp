@@ -83,7 +83,6 @@ namespace Deltares::Models
         xSample.IterationIndex = sample.IterationIndex;
         xSample.threadId = sample.threadId;
         xSample.Weight = sample.Weight;
-        xSample.IsRestartRequired = sample.IsRestartRequired;
         xSample.Beta = sample.getBeta();
         xSample.OutputValues.resize(this->getOutputParametersSize());
 
@@ -201,7 +200,6 @@ namespace Deltares::Models
         {
             samples[i]->Z = xSamples[i]->Z;
             samples[i]->AllowProxy = xSamples[i]->AllowProxy;
-            samples[i]->IsRestartRequired = xSamples[i]->IsRestartRequired;
             zValues[i] = xSamples[i]->Z;
         }
 

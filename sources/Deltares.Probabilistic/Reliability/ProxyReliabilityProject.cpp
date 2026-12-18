@@ -142,7 +142,7 @@ namespace Deltares::Reliability
             }
             sample.AllowProxy = false;
             model->invoke(sample);
-            if (sample.IsRestartRequired || !std::isfinite(sample.Z))
+            if (!std::isfinite(sample.Z))
             {
                 throw ProbabilisticLibraryException("Model did not return a valid z-value at the proxy design point.");
             }

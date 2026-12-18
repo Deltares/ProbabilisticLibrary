@@ -68,7 +68,6 @@ public class ModelSample
         this.Weight = sample.Weight;
         this.AllowProxy = sample.AllowProxy;
         this.UsedProxy = sample.UsedProxy;
-        this.IsRestartRequired = sample.IsRestartRequired;
     }
 
     public void PrepareForReturn(ref ModelSampleStruct sample, TagRepository tagRepository)
@@ -92,7 +91,6 @@ public class ModelSample
         sample.Weight = Weight;
         sample.AllowProxy = AllowProxy;
         sample.UsedProxy = UsedProxy;
-        sample.IsRestartRequired = IsRestartRequired;
         sample.Tag = tagRepository?.RegisterTag(Tag) ?? 0;
     }
 
@@ -118,8 +116,6 @@ public class ModelSample
     public bool AllowProxy { get; set; }
 
     public bool UsedProxy { get; set; }
-
-    public bool IsRestartRequired { get; set; }
 
     public object Tag { get; set; } = null;
 
@@ -153,7 +149,6 @@ public class ModelSample
             Weight = this.Weight,
             AllowProxy = this.AllowProxy,
             UsedProxy = this.UsedProxy,
-            IsRestartRequired = this.IsRestartRequired,
             Tag = this.Tag,
             OutputValues = new double[this.OutputValues.Length],
         };
@@ -174,7 +169,6 @@ public struct ModelSampleStruct
     public double Weight;
     [MarshalAs(UnmanagedType.I1)] public bool AllowProxy;
     [MarshalAs(UnmanagedType.I1)] public bool UsedProxy;
-    [MarshalAs(UnmanagedType.I1)] public bool IsRestartRequired;
     public double Beta;
     public double Z;
     [MarshalAs(UnmanagedType.I1)] public bool ExtendedLogging;
