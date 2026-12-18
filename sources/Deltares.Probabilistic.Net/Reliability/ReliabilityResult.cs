@@ -38,6 +38,8 @@ public class ReliabilityResult
         this.Contribution = Interface.GetValue(id, "contribution");
         this.Difference = Interface.GetValue(id, "difference");
         this.Samples = Interface.GetIntValue(id, "samples");
+        this.LowReliability = Interface.GetValue(id, "low_reliability");
+        this.HighReliability = Interface.GetValue(id, "high_reliability");
 
         Interface.Destroy(id);
     }

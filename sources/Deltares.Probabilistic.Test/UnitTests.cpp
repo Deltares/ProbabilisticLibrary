@@ -1677,6 +1677,11 @@ TEST(UnitTests, testProjectHandlerSettings)
     UnitTestProjectHandler::TestSettings();
 }
 
+TEST(UnitTests, testProjectHandlerProxySettings)
+{
+    UnitTestProjectHandler::TestProxySettings();
+}
+
 TEST(UnitTests, testProjectEntries)
 {
     UnitTestProjectHandler::TestProjectEntries();

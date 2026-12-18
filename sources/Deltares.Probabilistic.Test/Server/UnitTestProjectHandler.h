@@ -34,6 +34,7 @@ namespace Deltares::Probabilistic::Test
         static void TestStochast();
         static void TestCopula();
         static void TestSettings();
+        static void TestProxySettings();
         static void TestProjectEntries();
         static void TestCreateDestroyAllEntries();
     private:

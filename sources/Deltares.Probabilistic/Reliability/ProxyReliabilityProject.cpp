@@ -29,6 +29,120 @@
 
 namespace Deltares::Reliability
 {
+    void ProxyReliabilityProject::invokeProxyCallback(const std::function<void()>& callback)
+    {
+        callback();
+        if (callbackFailed)
+        {
+            throw ProbabilisticLibraryException("External proxy callback failed.");
+        }
+    }
+
+    void ProxyReliabilityProject::calculateExternalDesignPoint()
+    {
+        lowDesignPoint.reset();
+        highDesignPoint.reset();
+        uncertaintyOffset = 0;
+        invokeProxyCallback(setUncertaintyOffset);
+        // Predictions from a different proxy fit or uncertainty offset cannot be reused.
+        reliabilityProject->model->clearRepository();
+        reliabilityProject->run();
+        modelRuns += reliabilityProject->modelRuns;
+        designPoint = reliabilityProject->designPoint;
+        invokeProxyCallback(checkDesignPoint);
+
+        if (proxySettings->CalculateUncertainty && designPoint)
+        {
+            uncertaintyOffset = Statistics::StandardNormal::getUFromP(proxySettings->UncertaintyBand);
+            invokeProxyCallback(setUncertaintyOffset);
+            reliabilityProject->model->clearRepository();
+            reliabilityProject->run();
+            modelRuns += reliabilityProject->modelRuns;
+            lowDesignPoint = reliabilityProject->designPoint;
+
+            uncertaintyOffset = -uncertaintyOffset;
+            invokeProxyCallback(setUncertaintyOffset);
+            reliabilityProject->model->clearRepository();
+            reliabilityProject->run();
+            modelRuns += reliabilityProject->modelRuns;
+            highDesignPoint = reliabilityProject->designPoint;
+
+            for (size_t i = 0; i < designPoint->ReliabilityResults.size(); ++i)
+            {
+                if (lowDesignPoint && i < lowDesignPoint->ReliabilityResults.size())
+                {
+                    designPoint->ReliabilityResults[i]->LowReliability = lowDesignPoint->ReliabilityResults[i]->Reliability;
+                }
+                if (highDesignPoint && i < highDesignPoint->ReliabilityResults.size())
+                {
+                    designPoint->ReliabilityResults[i]->HighReliability = highDesignPoint->ReliabilityResults[i]->Reliability;
+                }
+            }
+        }
+
+        uncertaintyOffset = 0;
+        invokeProxyCallback(setUncertaintyOffset);
+        reliabilityProject->model->clearRepository();
+        reliabilityProject->designPoint = designPoint;
+        designPoints.push_back(designPoint);
+        invokeProxyCallback(processDesignPoint);
+    }
+
+    void ProxyReliabilityProject::runWithExternalProxy()
+    {
+        if (!reliabilityProject || !reliabilityProject->model || !reliabilityProject->settings ||
+            !proxySettings || !buildProxy || !checkDesignPoint || !processDesignPoint ||
+            !checkUpdate || !updateProxy || !setUncertaintyOffset)
+        {
+            throw ProbabilisticLibraryException("External proxy reliability project is not fully configured.");
+        }
+        if (iteration < 0 || proxySettings->NumberOfRuns < 0)
+        {
+            throw ProbabilisticLibraryException("Invalid external proxy iteration settings.");
+        }
+        if (proxySettings->CalculateUncertainty && (!std::isfinite(proxySettings->UncertaintyBand) ||
+            proxySettings->UncertaintyBand <= 0 || proxySettings->UncertaintyBand > 0.5))
+        {
+            throw ProbabilisticLibraryException("Invalid proxy uncertainty band.");
+        }
+
+        designPoints.clear();
+        lowDesignPoint.reset();
+        highDesignPoint.reset();
+        modelRuns = 0;
+        converged = false;
+        designPoint = initialDesignPoint;
+        callbackFailed = false;
+        if (designPoint)
+        {
+            designPoints.push_back(designPoint);
+        }
+        else
+        {
+            invokeProxyCallback(buildProxy);
+            calculateExternalDesignPoint();
+        }
+
+        while (iteration < proxySettings->NumberOfRuns)
+        {
+            updateRequired = false;
+            invokeProxyCallback(checkUpdate);
+            if (!updateRequired)
+            {
+                break;
+            }
+            ++iteration;
+            if (designPoint)
+            {
+                designPoint->Identifier = "Response surface iteration " + std::to_string(iteration);
+            }
+            invokeProxyCallback(updateProxy);
+            calculateExternalDesignPoint();
+        }
+        reliabilityProject->designPoint = designPoint;
+        reliabilityProject->modelRuns = modelRuns;
+    }
+
     void ProxyReliabilityProject::run()
     {
         designPoints.clear();

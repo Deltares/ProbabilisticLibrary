@@ -46,6 +46,8 @@ namespace Deltares::Server
             else if (property_ == "convergence") return std::isnan(result->ConvBeta) ? result->Variation : result->ConvBeta;
             else if (property_ == "variation") return result->Variation;
             else if (property_ == "contribution") return result->Contribution;
+            else if (property_ == "low_reliability") return result->LowReliability;
+            else if (property_ == "high_reliability") return result->HighReliability;
             else return DerivedObjectHandler::GetValue(result, property_);
         }
 

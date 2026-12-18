@@ -32,6 +32,9 @@ namespace Deltares.Probabilistic.Reliability
         private LimitStateFunction limitStateFunction = null;
         private DesignPoint designPoint = null;
 
+        internal int ServerId => id;
+        internal TagRepository ResultTags => TagRepository;
+
         public ReliabilityProject() : base(-1)
         {
             this.id = Interface.Create("project");
@@ -103,9 +106,14 @@ namespace Deltares.Probabilistic.Reliability
             return Settings.MaxParallelProcesses;
         }
 
-        public void Run()
+        internal void InvalidateDesignPoint()
         {
             designPoint = null;
+        }
+
+        public void Run()
+        {
+            InvalidateDesignPoint();
             Interface.Execute(id, "run");
         }
 

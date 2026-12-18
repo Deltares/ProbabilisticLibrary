@@ -690,6 +690,8 @@
     <ClInclude Include="Optimization\BFGS.h" />
     <ClInclude Include="Proxies\GaussianProcess.h" />
     <ClInclude Include="Proxies\GaussianProxyModel.h" />
+    <ClInclude Include="Server\Handlers\ProxySettingsHandler.h" />
+    <ClInclude Include="Server\Handlers\ProxyReliabilityProjectHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

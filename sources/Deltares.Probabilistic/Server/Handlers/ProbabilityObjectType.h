@@ -66,7 +66,9 @@ namespace Deltares::Server
         ReliabilityResult,
         ConvergenceResult,
         CopulaCorrelation,
-        ConvergenceReport
+        ConvergenceReport,
+        ProxySettings,
+        ProxyReliabilityProject
     };
 
     /// <summary>

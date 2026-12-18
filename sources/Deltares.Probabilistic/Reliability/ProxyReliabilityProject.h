@@ -24,14 +24,16 @@
 #include "ReliabilityProject.h"
 #include "../Proxies/ProxySettings.h"
 
+#include <functional>
+
 namespace Deltares::Reliability
 {
 	/**
 	 * \brief Iteratively trains a proxy and runs a reliability project on it.
-	 * \remark Supports z-value design-point results, varying inputs, and single-variation
-	 * first-order training. Each evaluated design point extends the initial training set.
-	 * Convergence means the true model's absolute z-value is at most zTolerance;
-	 * converged remains false when the iteration limit is reached.
+	 * \remark run() supports z-value design points, varying inputs, and single-variation
+	 * first-order or Gaussian process training. Each evaluated design point extends the training set.
+	 * Native convergence means the true model's absolute z-value is at most zTolerance.
+	 * runWithExternalProxy() retains caller-owned training through callbacks instead.
 	 */
 	class ProxyReliabilityProject
 	{
@@ -50,5 +52,31 @@ namespace Deltares::Reliability
 
 		/** Run at most proxySettings->NumberOfRuns reliability calculations. */
 		void run();
+
+		/** Adapters for proxy models whose training and result presentation are owned by the caller. */
+		std::function<void()> buildProxy;
+		std::function<void()> checkDesignPoint;
+		std::function<void()> processDesignPoint;
+		std::function<void()> checkUpdate;
+		std::function<void()> updateProxy;
+		std::function<void()> setUncertaintyOffset;
+		std::shared_ptr<DesignPoint> initialDesignPoint;
+		std::shared_ptr<DesignPoint> lowDesignPoint;
+		std::shared_ptr<DesignPoint> highDesignPoint;
+		int iteration = 0;
+		bool updateRequired = false;
+		bool callbackFailed = false;
+		double uncertaintyOffset = 0;
+
+		/**
+		 * Runs an externally trained proxy and its uncertainty bands. NumberOfRuns bounds updates
+		 * after the initial calculation; iteration and initialDesignPoint allow interrupted runs to resume.
+		 * checkUpdate sets updateRequired, while processDesignPoint handles caller-specific convergence.
+		 */
+		void runWithExternalProxy();
+
+	private:
+		void invokeProxyCallback(const std::function<void()>& callback);
+		void calculateExternalDesignPoint();
 	};
 }

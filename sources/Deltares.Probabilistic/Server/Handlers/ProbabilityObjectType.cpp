@@ -70,6 +70,8 @@ namespace Deltares::Server
         case ProbabilityObjectType::ConvergenceResult: return "convergence_result";
         case ProbabilityObjectType::CopulaCorrelation: return "copula_correlation";
         case ProbabilityObjectType::ConvergenceReport: return "convergence_report";
+        case ProbabilityObjectType::ProxySettings: return "proxy_settings";
+        case ProbabilityObjectType::ProxyReliabilityProject: return "proxy_reliability_project";
         default: throw Reliability::ProbabilisticLibraryException("probability object type");
         }
     }

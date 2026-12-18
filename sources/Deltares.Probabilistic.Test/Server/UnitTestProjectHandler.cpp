@@ -159,6 +159,35 @@ namespace Deltares::Probabilistic::Test
         handler.Destroy(id1);
     }
 
+    void UnitTestProjectHandler::TestProxySettings()
+    {
+        auto handler = Server::ProjectHandler();
+        ASSERT_TRUE(handler.CanHandle("proxy_settings"));
+        const auto id = handler.Create("proxy_settings");
+
+        handler.SetStringValue(id, "method_type", "gpr");
+        handler.SetStringValue(id, "kernel_type", "matern32");
+        handler.SetStringValue(id, "learn_function_type", "weighted");
+        handler.SetStringValue(id, "convergence_function_type", "probability");
+        handler.SetStringValue(id, "initialization_type", "single_and_full_factorial");
+        handler.SetStringValue(id, "direction", "high");
+        handler.SetValue(id, "uncertainty_band", 0.125);
+        handler.SetIntValue(id, "stable_iterations", 3);
+        handler.SetBoolValue(id, "calculate_uncertainty", true);
+
+        EXPECT_EQ("gpr", handler.GetStringValue(id, "method_type"));
+        EXPECT_EQ("matern32", handler.GetStringValue(id, "kernel_type"));
+        EXPECT_EQ("weighted", handler.GetStringValue(id, "learn_function_type"));
+        EXPECT_EQ("probability", handler.GetStringValue(id, "convergence_function_type"));
+        EXPECT_EQ("single_and_full_factorial", handler.GetStringValue(id, "initialization_type"));
+        EXPECT_EQ("high", handler.GetStringValue(id, "direction"));
+        EXPECT_DOUBLE_EQ(0.125, handler.GetValue(id, "uncertainty_band"));
+        EXPECT_EQ(3, handler.GetIntValue(id, "stable_iterations"));
+        EXPECT_TRUE(handler.GetBoolValue(id, "calculate_uncertainty"));
+
+        handler.Destroy(id);
+    }
+
     void UnitTestProjectHandler::TestProjectEntries()
     {
         using namespace Server;
@@ -271,7 +300,9 @@ namespace Deltares::Probabilistic::Test
             "sensitivity_settings",
             "uncertainty_settings",
             "sensitivity_project",
-            "uncertainty_project"
+            "uncertainty_project",
+            "proxy_settings",
+            "proxy_reliability_project"
         };
     }
 }
