@@ -1603,6 +1603,8 @@ class ReliabilityResult(FrozenObject):
     def __dir__(self):
         return ['index',
                 'reliability_index',
+                'low_reliability',
+                'high_reliability',
                 'convergence']
 
     @property
@@ -1614,6 +1616,16 @@ class ReliabilityResult(FrozenObject):
     def reliability_index(self) -> float:
         """Intermediate reliability index in the reliability analysis"""
         return interface.GetValue(self._id, 'reliability_index')
+
+    @property
+    def low_reliability(self) -> float:
+        """Reliability index from the low proxy uncertainty run, or NaN if unavailable."""
+        return interface.GetValue(self._id, 'low_reliability')
+
+    @property
+    def high_reliability(self) -> float:
+        """Reliability index from the high proxy uncertainty run, or NaN if unavailable."""
+        return interface.GetValue(self._id, 'high_reliability')
 
     @property
     def convergence(self) -> float:

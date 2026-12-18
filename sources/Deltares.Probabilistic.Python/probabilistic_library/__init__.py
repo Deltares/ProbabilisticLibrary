@@ -39,6 +39,7 @@ from .statistic import *
 from .reliability import *
 from .uncertainty import *
 from .sensitivity import *
+from .proxies import *
 from .project import *
 
 

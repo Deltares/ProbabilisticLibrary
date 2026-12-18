@@ -32,6 +32,7 @@ from .sensitivity import SensitivityResult, SensitivitySettings
 from .uncertainty import UncertaintyResult, UncertaintySettings
 from .logging import Evaluation, ValidationReport
 from .utils import FrozenObject, FrozenList, CallbackList
+from .proxies import ProxySettings
 from . import interface
 
 import inspect
@@ -1033,6 +1034,214 @@ class ReliabilityProject(ModelProject):
     def total_model_runs(self) -> int:
         """Total model runs performed by the last `run`"""
         return interface.GetIntValue(self._id, 'total_model_runs')
+
+
+class ProxyReliabilityProject(FrozenObject):
+    """Native proxy reliability orchestration around an existing ReliabilityProject.
+
+    ``run`` trains a native first-order or Gaussian-process proxy. Alternatively,
+    ``run_with_external_proxy`` uses Python training callbacks while the server owns
+    iteration, resume state and uncertainty calculations. The supplied reliability
+    project and settings remain shared and are kept alive by this wrapper.
+    """
+
+    def __init__(self, reliability_project: ReliabilityProject, settings: ProxySettings = None):
+        if not isinstance(reliability_project, ReliabilityProject):
+            raise TypeError('reliability_project must be a ReliabilityProject')
+        if settings is not None and not isinstance(settings, ProxySettings):
+            raise TypeError('settings must be ProxySettings')
+        self._reliability_project = reliability_project
+        self._settings = settings if settings is not None else ProxySettings()
+        self._initial_design_point = None
+        self._points = {}
+        self.build_proxy = None
+        self.check_design_point = None
+        self.process_design_point = None
+        self.can_update_proxy = None
+        self.update_proxy = None
+        self.set_uncertainty_offset = None
+        self._id = interface.Create('proxy_reliability_project')
+        interface.SetIntValue(self._id, 'reliability_project', reliability_project._id)
+        interface._check_exception()
+        interface.SetIntValue(self._id, 'proxy_settings', self._settings._id)
+        interface._check_exception()
+        super()._freeze()
+
+    def __del__(self):
+        if hasattr(self, '_id'):
+            interface.Destroy(self._id)
+
+    def __dir__(self):
+        return ['reliability_project', 'settings', 'z_tolerance', 'iteration',
+                'initial_design_point', 'design_point', 'low_design_point',
+                'high_design_point', 'design_points', 'converged', 'total_model_runs',
+                'build_proxy', 'check_design_point', 'process_design_point',
+                'can_update_proxy', 'update_proxy', 'set_uncertainty_offset',
+                'run', 'run_with_external_proxy', 'stop']
+
+    @property
+    def reliability_project(self) -> ReliabilityProject:
+        return self._reliability_project
+
+    @property
+    def settings(self) -> ProxySettings:
+        return self._settings
+
+    @property
+    def z_tolerance(self) -> float:
+        """Maximum absolute true-model z-value for native training convergence."""
+        return interface.GetValue(self._id, 'z_tolerance')
+
+    @z_tolerance.setter
+    def z_tolerance(self, value: float):
+        interface.SetValue(self._id, 'z_tolerance', value)
+
+    @property
+    def iteration(self) -> int:
+        """External proxy update count; set together with initial_design_point to resume."""
+        return interface.GetIntValue(self._id, 'iteration')
+
+    @iteration.setter
+    def iteration(self, value: int):
+        interface.SetIntValue(self._id, 'iteration', value)
+        interface._check_exception()
+
+    @property
+    def initial_design_point(self) -> DesignPoint:
+        return self._initial_design_point
+
+    @initial_design_point.setter
+    def initial_design_point(self, value: DesignPoint):
+        if value is not None and not isinstance(value, DesignPoint):
+            raise TypeError('initial_design_point must be a DesignPoint or None')
+        interface.SetIntValue(self._id, 'initial_design_point', 0 if value is None else value._id)
+        interface._check_exception()
+        self._initial_design_point = value
+        if value is not None:
+            self._points[value._id] = value
+
+    def _wrap_design_point(self, point_id):
+        if point_id == 0:
+            return None
+        if point_id not in self._points:
+            point = self._reliability_project._design_point
+            if point is None or point._id != point_id:
+                point = DesignPoint(point_id, self._reliability_project._get_variables())
+            self._points[point_id] = point
+        return self._points[point_id]
+
+    @property
+    def design_point(self) -> DesignPoint:
+        return self._wrap_design_point(interface.GetIdValue(self._id, 'design_point'))
+
+    @property
+    def low_design_point(self) -> DesignPoint:
+        return self._wrap_design_point(interface.GetIdValue(self._id, 'low_design_point'))
+
+    @property
+    def high_design_point(self) -> DesignPoint:
+        return self._wrap_design_point(interface.GetIdValue(self._id, 'high_design_point'))
+
+    @property
+    def design_points(self) -> FrozenList[DesignPoint]:
+        """Results from the latest run in iteration order, including a resumed point."""
+        return FrozenList([self._wrap_design_point(point_id)
+                           for point_id in interface.GetArrayIdValue(self._id, 'design_points')])
+
+    @property
+    def converged(self) -> bool:
+        """Whether native training reached z_tolerance; external convergence is caller-owned."""
+        return interface.GetBoolValue(self._id, 'converged')
+
+    @property
+    def total_model_runs(self) -> int:
+        """True-model runs in native mode, or reliability model evaluations in external mode."""
+        return interface.GetIntValue(self._id, 'total_model_runs')
+
+    def _prepare_run(self):
+        project = self._reliability_project
+        project._design_point = None
+        project._fragility_curve = None
+        project._initialized = False
+        if not project.is_valid():
+            project.validate()
+            raise ValueError('Proxy reliability project input is not valid')
+
+    def run(self):
+        """Train a native proxy and perform at most settings.number_of_runs calculations.
+
+        Only single initialization and first-order/GPR proxies are currently supported.
+        Uncertainty bands require run_with_external_proxy.
+        """
+        self._prepare_run()
+        interface.Execute(self._id, 'run')
+        self._reliability_project._design_point = self.design_point
+
+    def run_with_external_proxy(self):
+        """Run an initial calculation and at most settings.number_of_runs proxy updates.
+
+        Configure six callbacks: build_proxy(), check_design_point(),
+        process_design_point(), can_update_proxy() -> bool, update_proxy(), and
+        set_uncertainty_offset(offset). Results are available through this project
+        during callbacks. Training callbacks may replace the reliability project's model.
+        Callback exceptions are re-raised after returning safely from native code;
+        uncertainty offsets are reset even if a run fails.
+        """
+        actions = {'build_proxy': self.build_proxy,
+                   'check_design_point': self.check_design_point,
+                   'process_design_point': self.process_design_point,
+                   'check_update': self.can_update_proxy,
+                   'update_proxy': self.update_proxy,
+                   'set_uncertainty_offset': self.set_uncertainty_offset}
+        if not all(callable(action) for action in actions.values()):
+            raise ValueError('External proxy callbacks must be configured before running')
+
+        self._prepare_run()
+        callbacks = {}
+        callback_errors = []
+
+        def make_callback(name, action):
+            def invoke():
+                try:
+                    if name == 'check_update':
+                        interface.SetBoolValue(self._id, 'update_required', action())
+                    elif name == 'set_uncertainty_offset':
+                        action(interface.GetValue(self._id, 'uncertainty_offset'))
+                    else:
+                        action()
+                        if name in ('build_proxy', 'update_proxy'):
+                            self._reliability_project._update()
+                except BaseException as error:
+                    # ctypes callbacks cannot unwind Python exceptions through native code.
+                    callback_errors.append(error)
+                    interface.SetBoolValue(self._id, 'callback_failed', True)
+            return interface.EMPTY_CALLBACK(invoke)
+
+        try:
+            for name, action in actions.items():
+                callbacks[name] = make_callback(name, action)
+                interface.SetEmptyCallBack(self._id, name, callbacks[name])
+            interface.Execute(self._id, 'run_with_external_proxy')
+        except BaseException:
+            if callback_errors:
+                raise callback_errors[0]
+            raise
+        finally:
+            for name in callbacks:
+                interface.SetEmptyCallBack(self._id, name, None)
+            self._reliability_project._design_point = None
+            try:
+                actions['set_uncertainty_offset'](0)
+            except BaseException as cleanup_error:
+                if callback_errors:
+                    raise callback_errors[0] from cleanup_error
+                raise
+        self._reliability_project._design_point = self.design_point
+
+    def stop(self):
+        """Request cancellation of the underlying reliability calculation."""
+        interface.Execute(self._id, 'stop')
+
 
 class CombineProject(FrozenObject):
     """Project for combining design points. This is the main entry point for performing combining design points.
