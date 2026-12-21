@@ -442,7 +442,7 @@ namespace Deltares::Probabilistic::Test
         EXPECT_EQ(wrapper.designPoints.size(), 1u);
         EXPECT_EQ(wrapper.modelRuns, 3);
 
-        wrapper.proxySettings->InitializationType = Proxies::ProxyInitializationType::Random;
+        wrapper.proxySettings->InitializationType = static_cast<Proxies::ProxyInitializationType>(-1);
         EXPECT_THROW(wrapper.run(), Reliability::ProbabilisticLibraryException);
         EXPECT_EQ(wrapper.designPoint, nullptr);
         EXPECT_EQ(project->designPoint, nullptr);

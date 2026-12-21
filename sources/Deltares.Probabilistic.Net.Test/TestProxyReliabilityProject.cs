@@ -22,6 +22,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Deltares.Probabilistic.Model;
 using Deltares.Probabilistic.Proxies;
 using Deltares.Probabilistic.Reliability;
 using Deltares.Probabilistic.Statistics;
@@ -44,6 +45,8 @@ public class TestProxyReliabilityProject
         });
         project.CorrelationMatrix.Initialize(project.Stochasts);
         project.Settings.SaveConvergence = true;
+        project.Settings.ModelReturnType = ModelReturnType.ZValue;
+        project.Settings.UseZFromSample = true;
         project.ZFunction = sample => sample.Z = 2 + (offset?.Invoke() ?? 0) * 0.25 - sample.Values[0];
         return project;
     }
@@ -75,6 +78,26 @@ public class TestProxyReliabilityProject
         Assert.That(proxy.TotalModelRuns, Is.EqualTo(3));
         Assert.That(project.DesignPoint.Beta, Is.EqualTo(proxy.DesignPoint.Beta));
         Assert.That(project.DesignPoint, Is.Not.SameAs(cachedPoint));
+    }
+
+    [Test]
+    public void RunsSecondOrderTrainingThroughNativeProxyReliabilityProject()
+    {
+        var project = CreateProject();
+        project.Run();
+        var settings = new ProxySettings
+        {
+            NumberOfRuns = 1,
+            MethodType = ProxyMethodType.SecondOrder,
+            InitializationType = ProxyInitializationType.Single
+        };
+        using var proxy = new ProxyReliabilityProject(project, settings);
+
+        proxy.Run();
+
+        Assert.That(proxy.Converged, Is.True);
+        Assert.That(proxy.DesignPoint.Beta, Is.EqualTo(2).Within(1e-4));
+        Assert.That(proxy.TotalModelRuns, Is.GreaterThan(0));
     }
 
     [TestCase(0, 1)]

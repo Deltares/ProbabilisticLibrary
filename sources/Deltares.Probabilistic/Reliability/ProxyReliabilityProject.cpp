@@ -164,11 +164,27 @@ namespace Deltares::Reliability
         {
             throw ProbabilisticLibraryException("Proxy reliability requires a design point and a z-value model.");
         }
-        if (proxySettings->InitializationType != Proxies::ProxyInitializationType::Single ||
-            (proxySettings->MethodType != Proxies::ProxyMethodType::FirstOrder &&
-             proxySettings->MethodType != Proxies::ProxyMethodType::GPR))
+        switch (proxySettings->InitializationType)
         {
-            throw ProbabilisticLibraryException("Proxy reliability supports single training with first-order or Gaussian process proxies.");
+        case Proxies::ProxyInitializationType::Single:
+        case Proxies::ProxyInitializationType::SingleAndFullFactorial:
+        case Proxies::ProxyInitializationType::Double:
+        case Proxies::ProxyInitializationType::ExperimentalDesign:
+        case Proxies::ProxyInitializationType::FullFactorial:
+        case Proxies::ProxyInitializationType::Random:
+            break;
+        default:
+            throw ProbabilisticLibraryException("Proxy reliability supports only implemented proxy initialization types.");
+        }
+        switch (proxySettings->MethodType)
+        {
+        case Proxies::ProxyMethodType::FirstOrder:
+        case Proxies::ProxyMethodType::SecondOrder:
+        case Proxies::ProxyMethodType::LinearGrid:
+        case Proxies::ProxyMethodType::GPR:
+            break;
+        default:
+            throw ProbabilisticLibraryException("Proxy reliability supports only implemented proxy methods.");
         }
         const double trainingDirection = proxySettings->GetQualitativeValue(proxySettings->Direction);
         if (proxySettings->NumberOfRuns < 1 || !std::isfinite(zTolerance) || zTolerance < 0 ||

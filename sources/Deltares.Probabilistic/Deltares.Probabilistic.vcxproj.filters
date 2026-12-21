@@ -303,7 +303,6 @@
     <ClCompile Include="Proxies\FullFactorialProxyTrainer.cpp" />
     <ClCompile Include="Proxies\ExperimentalDesignProxyTrainer.cpp" />
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
-    <ClCompile Include="Proxies\SecondOrderProxyModel.cpp" />
     <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
   </ItemGroup>
   <ItemGroup>
