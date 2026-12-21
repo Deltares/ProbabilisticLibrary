@@ -264,6 +264,8 @@ namespace Deltares::Probabilistic::Test
         proxy.trainingSamples.emplace_back(std::vector<double>{1.0});
         proxy.trainingSamples.back().Z = 1.0;
 
+        proxy.settings->MethodType = Proxies::ProxyMethodType::GPR;
+
         proxy.initializeForRun();
 
         Models::ModelSample sample(std::vector<double>{0.5});
