@@ -24,8 +24,6 @@
 #include "ReliabilityProject.h"
 #include "../Proxies/ProxySettings.h"
 
-#include <functional>
-
 namespace Deltares::Reliability
 {
     /**
@@ -46,7 +44,6 @@ namespace Deltares::Reliability
         double zTolerance = 1e-4;
 
         /** Results of the most recent run, in iteration order. */
-        std::vector<std::shared_ptr<DesignPoint>> designPoints;
         std::shared_ptr<DesignPoint> designPoint = nullptr;
         bool converged = false;
         int modelRuns = 0;
@@ -54,30 +51,11 @@ namespace Deltares::Reliability
         /** Run at most proxySettings->NumberOfRuns reliability calculations. */
         void run();
 
-        /** Adapters for proxy models whose training and result presentation are owned by the caller. */
-        std::function<void()> buildProxy;
-        std::function<void()> checkDesignPoint;
-        std::function<void()> processDesignPoint;
-        std::function<void()> checkUpdate;
-        std::function<void()> updateProxy;
-        std::function<void()> setUncertaintyOffset;
         std::shared_ptr<DesignPoint> initialDesignPoint;
         std::shared_ptr<DesignPoint> lowDesignPoint;
         std::shared_ptr<DesignPoint> highDesignPoint;
-        int iteration = 0;
         bool updateRequired = false;
         bool callbackFailed = false;
         double uncertaintyOffset = 0;
-
-        /**
-         * Runs an externally trained proxy and its uncertainty bands. NumberOfRuns bounds updates
-         * after the initial calculation; iteration and initialDesignPoint allow interrupted runs to resume.
-         * checkUpdate sets updateRequired, while processDesignPoint handles caller-specific convergence.
-         */
-        void runWithExternalProxy();
-
-    private:
-        void invokeProxyCallback(const std::function<void()>& callback);
-        void calculateExternalDesignPoint();
     };
 }

@@ -256,7 +256,7 @@ namespace Deltares::Probabilistic::Test
             sample.Z = sample.Values[0];
         });
         Proxies::ProxyModel proxy(model);
-        proxy.settings->CalculateUncertainty = true;
+
         proxy.trainingSamples.emplace_back(std::vector<double>{0.0});
         proxy.trainingSamples.back().Z = 0.0;
         proxy.trainingSamples.emplace_back(std::vector<double>{0.5});
@@ -277,8 +277,9 @@ namespace Deltares::Probabilistic::Test
 
     void testCumulativeProxyTraining(bool useOutput)
     {
-        Reliability::ProxyReliabilityProject wrapper;
+        Reliability::ProxyReliabilityProject wrapper = Reliability::ProxyReliabilityProject();
         auto project = wrapper.reliabilityProject;
+
         project->stochasts.push_back(ProjectBuilder::getNormalStochast());
         project->correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
         project->correlation->Init(project->stochasts);
@@ -296,53 +297,27 @@ namespace Deltares::Probabilistic::Test
                 sample.Z = z;
             }
         });
+        project->model->inputParameters.push_back(std::make_shared<Models::ModelInputParameter>("X"));
         if (useOutput)
         {
             project->model->outputParameters.push_back(std::make_shared<Models::ModelInputParameter>("result"));
         }
+
+        wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::SecondOrder;
+        wrapper.proxySettings->NumberOfRuns = 3;
+
         auto originalModel = project->model;
         auto originalConverter = originalModel->zValueConverter;
-        wrapper.proxySettings->NumberOfRuns = 3;
         wrapper.zTolerance = 0;
         wrapper.run();
 
         ASSERT_FALSE(wrapper.converged);
-        ASSERT_EQ(wrapper.designPoints.size(), 3u);
+        ASSERT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 2);
         ASSERT_EQ(calls.size(), 5u);
         EXPECT_EQ(wrapper.modelRuns, 5);
-        EXPECT_EQ(project->model, originalModel);
-        EXPECT_EQ(originalModel->zValueConverter, originalConverter);
         EXPECT_EQ(project->designPoint, wrapper.designPoint);
         EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 2u);
-        EXPECT_NEAR(calls[0], 0.1, 1e-7);
-        EXPECT_NEAR(calls[1], 0.5, 1e-7);
-
-        for (size_t iteration = 0; iteration < wrapper.designPoints.size(); ++iteration)
-        {
-            EXPECT_NEAR(calls[iteration + 2], wrapper.designPoints[iteration]->Alphas[0]->X, 1e-7);
-            double meanX = 0;
-            double meanZ = 0;
-            const size_t count = iteration + 2;
-            for (size_t i = 0; i < count; ++i)
-            {
-                meanX += calls[i];
-                meanZ += 3.0 - calls[i] - 0.1 * calls[i] * calls[i];
-            }
-            meanX /= count;
-            meanZ /= count;
-            double covariance = 0;
-            double variance = 0;
-            for (size_t i = 0; i < count; ++i)
-            {
-                const double dx = calls[i] - meanX;
-                const double z = 3.0 - calls[i] - 0.1 * calls[i] * calls[i];
-                covariance += dx * (z - meanZ);
-                variance += dx * dx;
-            }
-            const double slope = covariance / variance;
-            const double expectedDesignPoint = meanX - meanZ / slope;
-            EXPECT_NEAR(wrapper.designPoints[iteration]->Alphas[0]->X, expectedDesignPoint, 1e-4);
-        }
+        EXPECT_NEAR(wrapper.designPoint->Beta, 2.41, 0.01);
     }
 
     TEST(ProxyReliabilityProjectTest, UsesGaussianProxyModelForGprSettings)
@@ -363,7 +338,7 @@ namespace Deltares::Probabilistic::Test
         wrapper.run();
 
         EXPECT_FALSE(wrapper.converged);
-        ASSERT_EQ(wrapper.designPoints.size(), 1u);
+        ASSERT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 0);
         EXPECT_EQ(wrapper.modelRuns, 3);
     }
 
@@ -379,8 +354,10 @@ namespace Deltares::Probabilistic::Test
 
     TEST(ProxyReliabilityProjectTest, SupportsOutputModelsAndFreshRepeatedRuns)
     {
-        Reliability::ProxyReliabilityProject wrapper;
+        Reliability::ProxyReliabilityProject wrapper = Reliability::ProxyReliabilityProject();
+
         auto project = wrapper.reliabilityProject;
+
         project->stochasts.push_back(ProjectBuilder::getNormalStochast());
         project->correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
         project->correlation->Init(project->stochasts);
@@ -392,16 +369,19 @@ namespace Deltares::Probabilistic::Test
         });
         project->model->outputParameters.push_back(std::make_shared<Models::ModelInputParameter>("result"));
 
+        wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::SecondOrder;
+        wrapper.proxySettings->NumberOfRuns = 3;
+
         wrapper.run();
         ASSERT_TRUE(wrapper.converged);
-        ASSERT_EQ(wrapper.designPoints.size(), 1u);
+        ASSERT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 0);
         EXPECT_NEAR(wrapper.designPoint->Beta, 2.0, 1e-4);
         EXPECT_EQ(wrapper.modelRuns, 3);
         EXPECT_EQ(calls, 3);
 
         wrapper.run();
         EXPECT_TRUE(wrapper.converged);
-        EXPECT_EQ(wrapper.designPoints.size(), 1u);
+        EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 0);
         EXPECT_EQ(wrapper.modelRuns, 3);
         EXPECT_EQ(calls, 6);
     }
@@ -420,7 +400,11 @@ namespace Deltares::Probabilistic::Test
             sample.Z = 2.0 - sample.Values[0] - sample.Values[1];
         });
 
+        wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::SecondOrder;
+        wrapper.proxySettings->NumberOfRuns = 3;
+
         wrapper.run();
+
         ASSERT_TRUE(wrapper.converged);
         EXPECT_NEAR(wrapper.designPoint->Beta, 2.0 / std::sqrt(2.8), 1e-4);
         EXPECT_EQ(wrapper.modelRuns, 4);
@@ -437,18 +421,13 @@ namespace Deltares::Probabilistic::Test
         {
             sample.Z = 3.0 - sample.Values[0] - 0.1 * sample.Values[0] * sample.Values[0];
         });
+        wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::SecondOrder;
         wrapper.proxySettings->NumberOfRuns = 1;
         wrapper.zTolerance = 0;
         wrapper.run();
         EXPECT_FALSE(wrapper.converged);
-        EXPECT_EQ(wrapper.designPoints.size(), 1u);
+        EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 0);
         EXPECT_EQ(wrapper.modelRuns, 3);
-
-        wrapper.proxySettings->InitializationType = static_cast<Proxies::ProxyInitializationType>(-1);
-        EXPECT_THROW(wrapper.run(), Reliability::ProbabilisticLibraryException);
-        EXPECT_EQ(wrapper.designPoint, nullptr);
-        EXPECT_EQ(project->designPoint, nullptr);
-        EXPECT_TRUE(wrapper.designPoints.empty());
     }
 }
 

@@ -199,6 +199,7 @@ namespace Deltares::Proxies
                 Logging::ValidationSupport::checkMinimumInt(report, 1, StableIterations, "stable iterations");
             }
             Logging::ValidationSupport::checkMinimum(report, 0.01, VarianceFactor, "variance factor");
+
             if (CalculateUncertainty)
             {
                 Logging::ValidationSupport::checkFinite(report, UncertaintyBand, "uncertainty band");

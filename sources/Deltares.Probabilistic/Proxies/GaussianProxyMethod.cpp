@@ -21,6 +21,7 @@
 //
 #include "GaussianProxyMethod.h"
 #include "GaussianProcess.h"
+#include "../Math/NumericSupport.h"
 
 #include <algorithm>
 #include <cmath>
@@ -58,8 +59,7 @@ namespace Deltares::Proxies
             trainResponse(trainingSamples, [outputIndex](const Models::ModelSample& sample) { return sample.OutputValues[outputIndex]; },
                 outputClassifiers[outputIndex], outputRegressions[outputIndex]);
         }
-        trainResponse(trainingSamples, [](const Models::ModelSample& sample) { return sample.Z; },
-            zClassifier, zRegression);
+        trainResponse(trainingSamples, [](const Models::ModelSample& sample) { return sample.Z; }, zClassifier, zRegression);
         return {};
     }
 
@@ -77,14 +77,11 @@ namespace Deltares::Proxies
         }
 
         sample.Z = predict(sample.Values, zClassifier.get(), zRegression.get(), variances);
-        if (settings.CalculateUncertainty && !variances.empty())
+
+        if (!variances.empty())
         {
-            double meanVariance = 0.0;
-            for (double variance : variances)
-            {
-                meanVariance += variance;
-            }
-            sample.ZDeviation = std::sqrt(std::max(0.0, meanVariance / variances.size()));
+            double meanVariance = Numeric::NumericSupport::getMean(variances);
+            sample.ZDeviation = std::sqrt(std::max(0.0, meanVariance));
         }
         else
         {
