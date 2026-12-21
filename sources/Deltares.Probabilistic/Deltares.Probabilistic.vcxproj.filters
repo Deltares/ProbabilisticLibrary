@@ -304,6 +304,8 @@
     <ClCompile Include="Proxies\ExperimentalDesignProxyTrainer.cpp" />
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
     <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
+    <ClCompile Include="Proxies\PiecewiseLinearProxyMethod.cpp" />
+    <ClCompile Include="Proxies\LinearGridProxyMethod.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -702,6 +704,8 @@
     <ClInclude Include="Proxies\ExperimentalDesignProxyTrainer.h" />
     <ClInclude Include="Proxies\RandomProxyTrainer.h" />
     <ClInclude Include="Proxies\SecondOrderProxyMethod.h" />
+    <ClInclude Include="Proxies\PiecewiseLinearProxyMethod.h" />
+    <ClInclude Include="Proxies\LinearGridProxyMethod.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">
