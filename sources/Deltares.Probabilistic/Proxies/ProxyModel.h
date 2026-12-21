@@ -20,14 +20,16 @@
 // All rights reserved.
 //
 #pragma once
+
+#include <memory>
 #include <vector>
 
+#include "../Model/ModelSample.h"
+#include "../Model/UConverter.h"
+#include "../Model/ZModel.h"
 #include "ProxyMethod.h"
 #include "ProxySettings.h"
 #include "ProxyTrainer.h"
-#include "../Model/ModelSample.h"
-#include "../Model/ZModel.h"
-#include "../Model/UConverter.h"
 
 namespace Deltares::Proxies
 {
@@ -74,21 +76,10 @@ namespace Deltares::Proxies
         void initializeForRun() override;
 
         /**
-         * \brief Generates initial samples if needed and evaluates uncalculated samples
-         * \return Pointers valid until trainingSamples is modified
+         * \brief Trains the proxy method and stores it in this model.
+         * \remark Trained method and coefficients are retained for subsequent runs.
          */
-        std::vector<Models::ModelSample*> prepareTrainingSamples();
-
-        /**
-         * \brief Creates the proxy method selected by the settings
-         */
-        virtual std::unique_ptr<ProxyMethod> createProxyMethod() const;
-
-        /**
-         * \brief Uses an explicitly trained method and its coefficients for subsequent runs
-         * \remark Automatic training during initialization is disabled for this model.
-         */
-        void setTrainedProxy(std::unique_ptr<ProxyMethod> method, ProxyCoefficients coefficients);
+        void trainProxyMethod();
 
         /**
          * \brief Gets the underlying model
@@ -124,9 +115,23 @@ namespace Deltares::Proxies
         std::shared_ptr<Models::ZModel> model = nullptr;
 
         std::unique_ptr<ProxyMethod> proxyMethod = nullptr;
-        bool externallyTrained = false;
 
         std::unique_ptr<ProxyTrainer> getProxyTrainer() const;
+
+        /**
+         * \brief Generates initial samples if needed and evaluates uncalculated samples
+         */
+        void initializeTrainingSamples();
+
+        /**
+         * \brief Calculates all training samples which have not been trained before
+         */
+        void calculateTrainingSamples();
+
+        /**
+         * \brief Creates the proxy method selected by the settings
+         */
+        std::unique_ptr<ProxyMethod> createProxyMethod() const;
     };
 }
 

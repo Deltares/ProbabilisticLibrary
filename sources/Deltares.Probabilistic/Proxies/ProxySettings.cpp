@@ -20,3 +20,11 @@
 // All rights reserved.
 //
 #include "ProxySettings.h"
+
+#include "GaussianProxyMethod.h"
+#include "ProxyModel.h"
+#include "SecondOrderProxyMethod.h"
+
+namespace Deltares::Proxies
+{
+}

@@ -21,13 +21,18 @@
 //
 #pragma once
 
+#include <memory>
+
 #include "../Model/RunSettings.h"
 #include "../Model/Validatable.h"
 #include "../Model/ModelSample.h"
+#include "../Model/ZModel.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Proxies
 {
+    class ProxyModel;
+
     enum class ProxyInitializationType
     {
         Single,
@@ -179,6 +184,12 @@ namespace Deltares::Proxies
         bool CalculateUncertainty = false;
         double UncertaintyBand = 0.05;
         int StableIterations = 1;
+
+        /**
+         * \brief Creates the proxy model implementation matching MethodType.
+         * \param model Underlying model used by the proxy.
+         */
+        std::shared_ptr<ProxyModel> CreateProxyModel(const std::shared_ptr<Models::ZModel>& model) const;
 
         void validate(Logging::ValidationReport& report) const override
         {

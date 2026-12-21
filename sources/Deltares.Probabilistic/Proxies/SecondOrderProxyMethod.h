@@ -25,11 +25,13 @@
 
 namespace Deltares::Proxies
 {
-    class GaussianProxyModel : public ProxyModel
+    class SecondOrderProxyMethod final : public ProxyMethod
     {
     public:
-        explicit GaussianProxyModel(const std::shared_ptr<Models::ZModel>& model) : ProxyModel(model) {}
+        ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples) override;
 
-        std::unique_ptr<ProxyMethod> createProxyMethod() const override;
+    protected:
+        ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues) override;
+        double invokeValue(const std::vector<double>& inputValues, const ProxyCoefficient& coefficient) override;
     };
 }

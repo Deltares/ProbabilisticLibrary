@@ -27,9 +27,11 @@
 #include "DoubleProxyTrainer.h"
 #include "ExperimentalDesignProxyTrainer.h"
 #include "FullFactorialProxyTrainer.h"
+#include "GaussianProxyMethod.h"
 #include "LinearProxyMethod.h"
 #include "ProxyTrainer.h"
 #include "RandomProxyTrainer.h"
+#include "SecondOrderProxyMethod.h"
 #include "SingleProxyTrainer.h"
 #include "../Math/Matrix.h"
 #include "../Math/Vector1D.h"
@@ -350,79 +352,66 @@ namespace Deltares::Proxies
 
     void ProxyModel::initializeForRun()
     {
-        if (!externallyTrained)
+        if (trainingSamples.empty())
         {
-            this->proxyMethod = createProxyMethod();
-            auto samples = prepareTrainingSamples();
-            proxyCoefficients = proxyMethod->train(samples);
+            initializeTrainingSamples();
+        }
+
+        proxyMethod = createProxyMethod();
+        trainProxyMethod();
+    }
+
+    void ProxyModel::trainProxyMethod()
+    {
+        calculateTrainingSamples();
+
+        std::vector<Models::ModelSample*> samplesForTraining;
+        samplesForTraining.reserve(trainingSamples.size());
+        for (Models::ModelSample& trainingSample : trainingSamples)
+        {
+            samplesForTraining.push_back(&trainingSample);
+        }
+
+        proxyCoefficients = proxyMethod->train(samplesForTraining);
+    }
+
+    void ProxyModel::initializeTrainingSamples()
+    {
+        trainingSamples.clear();
+
+        std::unique_ptr<ProxyTrainer> proxyTrainer = getProxyTrainer();
+        proxyTrainer->uConverter = this->uConverter;
+        proxyTrainer->settings = *this->settings;
+
+        std::vector<Models::ModelSample> initialSamples = proxyTrainer->getTrainingSet();
+
+        for (auto newSample : initialSamples)
+        {
+            this->trainingSamples.push_back(newSample);
         }
     }
 
-    void ProxyModel::setTrainedProxy(std::unique_ptr<ProxyMethod> method, ProxyCoefficients coefficients)
+    void ProxyModel::calculateTrainingSamples()
     {
-        if (!method)
-        {
-            throw Reliability::ProbabilisticLibraryException("Trained proxy method is not set.");
-        }
-        proxyMethod = std::move(method);
-        proxyCoefficients = std::move(coefficients);
-        externallyTrained = true;
-    }
-
-    std::vector<Models::ModelSample*> ProxyModel::prepareTrainingSamples()
-    {
-        if (!model || !settings || (trainingSamples.empty() && !uConverter))
-        {
-            throw Reliability::ProbabilisticLibraryException("Proxy training is not fully configured.");
-        }
-        if (this->trainingSamples.empty())
-        {
-            std::unique_ptr<ProxyTrainer> proxyTrainer = getProxyTrainer();
-            proxyTrainer->uConverter = this->uConverter;
-            proxyTrainer->settings = *this->settings;
-
-            std::vector<Models::ModelSample> initialSamples = proxyTrainer->getTrainingSet();
-
-            for (auto newSample : initialSamples)
-            {
-                this->trainingSamples.push_back(newSample);
-            }
-        }
-
         std::vector<Models::ModelSample*> samplesToCalculate;
-        std::vector<Models::ModelSample*> proxyTrainingSamples;
 
         for (Models::ModelSample& trainingSample : trainingSamples)
         {
             if (trainingSample.OutputValues.empty() && (std::isnan(trainingSample.Z) || !model->outputParameters.empty()))
             {
-                trainingSample.AllowProxy = false;
                 for (const auto& parameter : model->outputParameters)
                 {
                     trainingSample.OutputValues.resize(trainingSample.OutputValues.size() + (parameter->isArray ? parameter->arraySize : 1));
                 }
                 samplesToCalculate.push_back(&trainingSample);
             }
-            proxyTrainingSamples.push_back(&trainingSample);
         }
 
-        if (proxyTrainingSamples.empty())
-        {
-            throw Reliability::ProbabilisticLibraryException("Proxy training set is empty.");
-        }
-
-        invoke(samplesToCalculate);
-
-        return proxyTrainingSamples;
+        model->invoke(samplesToCalculate);
     }
 
     std::unique_ptr<ProxyMethod> ProxyModel::createProxyMethod() const
     {
-        if (!settings)
-        {
-            throw Reliability::ProbabilisticLibraryException("Proxy settings are not set.");
-        }
-
         switch (settings->MethodType)
         {
         case ProxyMethodType::FirstOrder:
@@ -435,8 +424,10 @@ namespace Deltares::Proxies
             return std::make_unique<SecondOrderProxyMethod>();
         case ProxyMethodType::LinearGrid:
             return std::make_unique<LinearGridProxyMethod>();
-        default:
-            throw Reliability::ProbabilisticLibraryException("Proxy method is not implemented.");
+        case ProxyMethodType::GPR:
+            std::unique_ptr<GaussianProxyMethod> method = std::make_unique<GaussianProxyMethod>();
+            method->settings = *settings;
+            return method;
         }
     }
 

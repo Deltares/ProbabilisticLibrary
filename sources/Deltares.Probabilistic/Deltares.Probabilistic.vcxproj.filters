@@ -298,11 +298,13 @@
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
     <ClCompile Include="Optimization\BFGS.cpp" />
     <ClCompile Include="Proxies\GaussianProcess.cpp" />
-    <ClCompile Include="Proxies\GaussianProxyModel.cpp" />
+    <ClCompile Include="Proxies\GaussianProxyMethod.cpp" />
     <ClCompile Include="Proxies\DoubleProxyTrainer.cpp" />
     <ClCompile Include="Proxies\FullFactorialProxyTrainer.cpp" />
     <ClCompile Include="Proxies\ExperimentalDesignProxyTrainer.cpp" />
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
+    <ClCompile Include="Proxies\SecondOrderProxyModel.cpp" />
+    <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -693,13 +695,14 @@
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
     <ClInclude Include="Optimization\BFGS.h" />
     <ClInclude Include="Proxies\GaussianProcess.h" />
-    <ClInclude Include="Proxies\GaussianProxyModel.h" />
+    <ClInclude Include="Proxies\GaussianProxyMethod.h" />
     <ClInclude Include="Server\Handlers\ProxySettingsHandler.h" />
     <ClInclude Include="Server\Handlers\ProxyReliabilityProjectHandler.h" />
     <ClInclude Include="Proxies\DoubleProxyTrainer.h" />
     <ClInclude Include="Proxies\FullFactorialProxyTrainer.h" />
     <ClInclude Include="Proxies\ExperimentalDesignProxyTrainer.h" />
     <ClInclude Include="Proxies\RandomProxyTrainer.h" />
+    <ClInclude Include="Proxies\SecondOrderProxyMethod.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

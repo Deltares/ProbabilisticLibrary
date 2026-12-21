@@ -21,9 +21,8 @@
 //
 #include "ProxyReliabilityProject.h"
 
-#include <cmath>
+#include <cmath>        
 
-#include "../Proxies/GaussianProxyModel.h"
 #include "../Proxies/ProxyModel.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
@@ -149,11 +148,9 @@ namespace Deltares::Reliability
         designPoint = nullptr;
         converged = false;
         modelRuns = 0;
-        if (reliabilityProject)
-        {
-            reliabilityProject->designPoint = nullptr;
-            reliabilityProject->modelRuns = 0;
-        }
+
+        reliabilityProject->designPoint = nullptr;
+        reliabilityProject->modelRuns = 0;
 
         if (!reliabilityProject || !reliabilityProject->model || !reliabilityProject->settings ||
             !reliabilityProject->settings->RunSettings || !reliabilityProject->limitStateFunction ||
@@ -208,15 +205,8 @@ namespace Deltares::Reliability
             model->clearRepository();
         }
 
-        std::shared_ptr<Proxies::ProxyModel> proxy;
-        if (proxySettings->MethodType == Proxies::ProxyMethodType::GPR)
-        {
-            proxy = std::make_shared<Proxies::GaussianProxyModel>(model);
-        }
-        else
-        {
-            proxy = std::make_shared<Proxies::ProxyModel>(model);
-        }
+        std::shared_ptr<Proxies::ProxyModel> proxy = std::make_shared<Proxies::ProxyModel>(model);
+
         proxy->settings = proxySettings;
         proxy->inputParameters = model->inputParameters;
         proxy->outputParameters = model->outputParameters;
@@ -228,10 +218,7 @@ namespace Deltares::Reliability
 
         for (int iteration = 0; iteration < proxySettings->NumberOfRuns; ++iteration)
         {
-            auto trainingSamples = proxy->prepareTrainingSamples();
-            auto proxyMethod = proxy->createProxyMethod();
-            auto coefficients = proxyMethod->train(trainingSamples);
-            proxy->setTrainedProxy(std::move(proxyMethod), std::move(coefficients));
+            proxy->trainProxyMethod();
 
             project.run();
             if (!project.designPoint || !std::isfinite(project.designPoint->Beta) ||
