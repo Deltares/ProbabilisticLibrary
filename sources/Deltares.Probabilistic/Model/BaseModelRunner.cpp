@@ -30,18 +30,9 @@ namespace Deltares::Models
 {
     void BaseModelRunner::initializeForRun()
     {
-        this->zModel->setMaxProcesses(this->Settings->MaxParallelProcesses);
-        this->zModel->setHandleInvalidType(this->Settings->handleInvalidType);
-        this->zModel->setAllowRepository(this->Settings->AllowRepository);
-        this->zModel->setUseZFromSample(this->Settings->UseZFromSample);
-        this->zModel->resetModelRuns();
+        this->zModel->applyRunSettings(this->Settings);
 
         this->zModel->initializeForRun();
-
-        if (!this->Settings->ReuseCalculations)
-        {
-            this->zModel->clearRepository();
-        }
 
         if (this->locker == nullptr)
         {

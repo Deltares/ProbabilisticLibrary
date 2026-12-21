@@ -81,6 +81,12 @@ namespace Deltares::Models
         }
 
         /**
+         * \brief Applies the run settings to the model
+         * \param runSettings The run settings to apply
+         */
+        void applyRunSettings(const std::shared_ptr<Models::RunSettings>& runSettings);
+
+        /**
          * \brief Name of the model
          */
         std::string name = "";

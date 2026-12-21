@@ -140,6 +140,20 @@ namespace Deltares::Models
         return calcValuesLambda;
     }
 
+    void ZModel::applyRunSettings(const std::shared_ptr<Models::RunSettings>& runSettings)
+    {
+        this->setMaxProcesses(runSettings->MaxParallelProcesses);
+        this->setHandleInvalidType(runSettings->handleInvalidType);
+        this->setAllowRepository(runSettings->AllowRepository);
+        this->setUseZFromSample(runSettings->UseZFromSample);
+        this->resetModelRuns();
+
+        if (!runSettings->ReuseCalculations)
+        {
+            this->clearRepository();
+        }
+    }
+
     void ZModel::initializeForRun()
     {
         this->inputParametersCount = 0;

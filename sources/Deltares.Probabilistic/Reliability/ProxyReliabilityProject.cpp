@@ -37,18 +37,6 @@ namespace Deltares::Reliability
         reliabilityProject->designPoint = nullptr;
         reliabilityProject->modelRuns = 0;
 
-        if (!reliabilityProject || !reliabilityProject->model || !reliabilityProject->settings ||
-            !reliabilityProject->settings->RunSettings || !reliabilityProject->limitStateFunction ||
-            !reliabilityProject->correlation || !proxySettings)
-        {
-            throw ProbabilisticLibraryException("Proxy reliability project is not fully configured.");
-        }
-        if (reliabilityProject->settings->ReliabilityResult != ReliabilityResultType::ResultDesignPoint ||
-            reliabilityProject->settings->RunSettings->modelReturnType != Models::ModelReturnType::ZValue)
-        {
-            throw ProbabilisticLibraryException("Proxy reliability requires a design point and a z-value model.");
-        }
-
         std::vector<std::shared_ptr<DesignPoint>> designPoints;
         const double trainingDirection = proxySettings->GetQualitativeValue(proxySettings->Direction);
 
@@ -65,26 +53,12 @@ namespace Deltares::Reliability
             throw ProbabilisticLibraryException("Proxy reliability requires varying stochastic inputs.");
         }
 
+        // keep the original model
         auto model = reliabilityProject->model;
-        const auto originalConverter = model->zValueConverter;
-        struct RestoreConverter
-        {
-            std::shared_ptr<Models::ZModel> model;
-            std::shared_ptr<Models::ZValueConverter> converter;
-            ~RestoreConverter() { model->zValueConverter = converter; }
-        } restoreConverter{model, originalConverter};
 
         model->zValueConverter = reliabilityProject->limitStateFunction;
-        model->setMaxProcesses(reliabilityProject->settings->RunSettings->MaxParallelProcesses);
-        model->setHandleInvalidType(reliabilityProject->settings->RunSettings->handleInvalidType);
-        model->setAllowRepository(reliabilityProject->settings->RunSettings->AllowRepository);
-        model->setUseZFromSample(reliabilityProject->settings->RunSettings->UseZFromSample);
-        model->resetModelRuns();
+        model->applyRunSettings(reliabilityProject->settings->RunSettings);
         model->initializeForRun();
-        if (!reliabilityProject->settings->RunSettings->ReuseCalculations)
-        {
-            model->clearRepository();
-        }
 
         std::shared_ptr<Proxies::ProxyModel> proxy = std::make_shared<Proxies::ProxyModel>(model);
 
@@ -121,15 +95,6 @@ namespace Deltares::Reliability
             }
 
             Models::Sample uSample = designPoint->getSample();
-
-            //Models::Sample uSample = converter->getSampleFromStochastPoint(designPoint);
-            //for (double value : uSample.Values)
-            //{
-            //    if (!std::isfinite(value))
-            //    {
-            //        throw ProbabilisticLibraryException("Design point contains a non-finite coordinate.");
-            //    }
-            //}
 
             Models::ModelSample sample(converter->getXValues(uSample));
             for (const auto& parameter : model->outputParameters)
