@@ -85,6 +85,7 @@ namespace Deltares::Reliability
                 proxy->trainProxyMethod();
             }
 
+            proxy->resetMostUncertainSample();
             reliabilityProject->run();
 
             designPoint = reliabilityProject->designPoint;
@@ -97,11 +98,23 @@ namespace Deltares::Reliability
             Models::Sample uSample = designPoint->getSample();
 
             Models::ModelSample sample(converter->getXValues(uSample));
+            if (proxySettings->MethodType == Proxies::ProxyMethodType::GPR)
+            {
+                const auto mostUncertainSample = proxy->getMostUncertainSample();
+                if (mostUncertainSample.has_value())
+                {
+                    sample = Models::ModelSample(mostUncertainSample->Values);
+                }
+            }
+
+            sample.OutputValues.clear();
             for (const auto& parameter : model->outputParameters)
             {
                 sample.OutputValues.resize(sample.OutputValues.size() + (parameter->isArray ? parameter->arraySize : 1));
             }
             sample.AllowProxy = false;
+            sample.UsedProxy = false;
+            sample.ZDeviation = std::nan("");
             model->invoke(sample);
 
             modelRuns = model->getModelRuns();

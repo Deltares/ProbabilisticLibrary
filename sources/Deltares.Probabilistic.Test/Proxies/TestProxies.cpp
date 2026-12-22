@@ -320,6 +320,48 @@ namespace Deltares::Probabilistic::Test
         EXPECT_NEAR(wrapper.designPoint->Beta, 2.41, 0.01);
     }
 
+    TEST(GaussianProxyModelTest, TracksSampleWithHighestPredictionUncertainty)
+    {
+        auto stochasts = std::vector<std::shared_ptr<Statistics::Stochast>>{ProjectBuilder::getNormalStochast()};
+        auto correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
+        correlation->Init(stochasts);
+        auto converter = std::make_shared<Models::UConverter>(stochasts, correlation);
+        converter->initializeForRun();
+
+        Proxies::ProxyModel proxy(std::make_shared<Models::ZModel>());
+        proxy.setConverter(converter);
+        for (double uValue : {-2.0, 0.0, 2.0})
+        {
+            Models::Sample uSample(std::vector<double>{uValue});
+            proxy.trainingSamples.emplace_back(converter->getXValues(uSample));
+            proxy.trainingSamples.back().Z = uValue;
+        }
+        proxy.settings->MethodType = Proxies::ProxyMethodType::GPR;
+        proxy.initializeForRun();
+
+        double highestDeviation = -1.0;
+        double expectedValue = 0.0;
+        for (double uValue : {-1.5, 0.25, 1.5})
+        {
+            Models::Sample uSample(std::vector<double>{uValue});
+            Models::ModelSample sample(converter->getXValues(uSample));
+            proxy.invoke(sample);
+            ASSERT_TRUE(std::isfinite(sample.ZDeviation));
+            if (sample.ZDeviation > highestDeviation)
+            {
+                highestDeviation = sample.ZDeviation;
+                expectedValue = sample.Values[0];
+            }
+        }
+
+        const auto mostUncertainSample = proxy.getMostUncertainSample();
+        ASSERT_TRUE(mostUncertainSample.has_value());
+        EXPECT_DOUBLE_EQ(mostUncertainSample->Values[0], expectedValue);
+
+        proxy.resetMostUncertainSample();
+        EXPECT_FALSE(proxy.getMostUncertainSample().has_value());
+    }
+
     TEST(ProxyReliabilityProjectTest, UsesGaussianProxyModelForGprSettings)
     {
         Reliability::ProxyReliabilityProject wrapper;

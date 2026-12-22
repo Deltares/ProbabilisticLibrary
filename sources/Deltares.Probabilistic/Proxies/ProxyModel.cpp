@@ -75,6 +75,18 @@ namespace Deltares::Proxies
         proxyCoefficients = proxyMethod->train(samplesForTraining);
     }
 
+    void ProxyModel::resetMostUncertainSample()
+    {
+        std::lock_guard lock(mostUncertainSampleMutex);
+        mostUncertainSample.reset();
+    }
+
+    std::optional<Models::ModelSample> ProxyModel::getMostUncertainSample() const
+    {
+        std::lock_guard lock(mostUncertainSampleMutex);
+        return mostUncertainSample;
+    }
+
     void ProxyModel::initializeTrainingSamples()
     {
         trainingSamples.clear();
@@ -189,6 +201,15 @@ namespace Deltares::Proxies
             sample.OutputValues = proxySample.OutputValues;
             sample.Z = proxySample.Z;
             sample.ZDeviation = proxySample.ZDeviation;
+
+            if (settings->MethodType == ProxyMethodType::GPR && std::isfinite(sample.ZDeviation))
+            {
+                std::lock_guard lock(mostUncertainSampleMutex);
+                if (!mostUncertainSample || sample.ZDeviation > mostUncertainSample->ZDeviation)
+                {
+                    mostUncertainSample = sample.clone();
+                }
+            }
 
             if (!sample.OutputValues.empty())
             {

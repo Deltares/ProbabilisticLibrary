@@ -22,6 +22,8 @@
 #pragma once
 
 #include <memory>
+#include <mutex>
+#include <optional>
 #include <vector>
 
 #include "../Model/ModelSample.h"
@@ -81,6 +83,9 @@ namespace Deltares::Proxies
          */
         void trainProxyMethod();
 
+        void resetMostUncertainSample();
+        std::optional<Models::ModelSample> getMostUncertainSample() const;
+
         /**
          * \brief Gets the underlying model
          */
@@ -115,6 +120,8 @@ namespace Deltares::Proxies
         std::shared_ptr<Models::ZModel> model = nullptr;
 
         std::unique_ptr<ProxyMethod> proxyMethod = nullptr;
+        mutable std::mutex mostUncertainSampleMutex;
+        std::optional<Models::ModelSample> mostUncertainSample;
 
         std::unique_ptr<ProxyTrainer> getProxyTrainer() const;
 
