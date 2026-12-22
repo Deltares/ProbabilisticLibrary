@@ -48,7 +48,7 @@ namespace Deltares::Reliability
 
         auto converter = std::make_shared<Models::UConverter>(reliabilityProject->stochasts, reliabilityProject->correlation);
         converter->initializeForRun();
-        if (converter->getStochastCount() == 0 || converter->getStochastCount() != converter->getVaryingStochastCount())
+        if (converter->getVaryingStochastCount() == 0)
         {
             throw ProbabilisticLibraryException("Proxy reliability requires varying stochastic inputs.");
         }
