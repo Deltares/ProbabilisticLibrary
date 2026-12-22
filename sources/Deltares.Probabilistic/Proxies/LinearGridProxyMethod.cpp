@@ -21,7 +21,6 @@
 //
 #include "LinearGridProxyMethod.h"
 
-#include <cmath>
 #include <limits>
 
 #include "../Utils/ProbabilisticLibraryException.h"

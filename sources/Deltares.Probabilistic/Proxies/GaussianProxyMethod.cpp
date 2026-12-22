@@ -20,11 +20,9 @@
 // All rights reserved.
 //
 #include "GaussianProxyMethod.h"
-#include "GaussianProcess.h"
 #include "../Math/NumericSupport.h"
 
 #include <algorithm>
-#include <cmath>
 #include <memory>
 #include <stdexcept>
 
