@@ -308,6 +308,7 @@
     <ClCompile Include="Proxies\LinearGridProxyMethod.cpp" />
     <ClCompile Include="Proxies\FirstOrderLinearProxyMethod.cpp" />
     <ClCompile Include="Reliability\ProxyRunProject.cpp" />
+    <ClCompile Include="Proxies\LinearGridProxyTrainer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -712,6 +713,7 @@
     <ClInclude Include="Reliability\ProxyModelProject.h" />
     <ClInclude Include="Reliability\ProxyRunProject.h" />
     <ClInclude Include="Server\Handlers\ProxyRunProjectHandler.h" />
+    <ClInclude Include="Proxies\LinearGridProxyTrainer.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

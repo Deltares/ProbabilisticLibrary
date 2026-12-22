@@ -1,4 +1,4 @@
-        // Copyright (C) Stichting Deltares. All rights reserved.
+// Copyright (C) Stichting Deltares. All rights reserved.
 //
 // This file is part of the Probabilistic Library.
 //
@@ -28,7 +28,7 @@ namespace Deltares::Proxies
 {
     std::vector<Models::ModelSample> SingleProxyTrainer::getTrainingSet()
     {
-        const int nStochasts = uConverter->getStochastCount();
+        const int nStochasts = uConverter->getVaryingStochastCount();
         std::vector<Models::ModelSample> samples;
         samples.reserve(static_cast<size_t>(nStochasts + 1 + (settings.AddFullFactorial ? 1 : 0)));
 

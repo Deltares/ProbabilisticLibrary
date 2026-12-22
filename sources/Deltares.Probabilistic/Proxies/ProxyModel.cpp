@@ -30,6 +30,7 @@
 #include "FullFactorialProxyTrainer.h"
 #include "GaussianProxyMethod.h"
 #include "LinearGridProxyMethod.h"
+#include "LinearGridProxyTrainer.h"
 #include "PiecewiseLinearProxyMethod.h"
 #include "ProxyTrainer.h"
 #include "RandomProxyTrainer.h"
@@ -145,6 +146,13 @@ namespace Deltares::Proxies
 
     std::unique_ptr<ProxyTrainer> ProxyModel::getProxyTrainer() const
     {
+        if (settings->MethodType == ProxyMethodType::LinearGrid)
+        {
+            auto trainer = std::make_unique<LinearGridProxyTrainer>();
+            trainer->settings = *settings;
+            return trainer;
+        }
+
         switch (settings->InitializationType)
         {
         case ProxyInitializationType::Single:
@@ -202,20 +210,7 @@ namespace Deltares::Proxies
             sample.Z = proxySample.Z;
             sample.ZDeviation = proxySample.ZDeviation;
 
-            if (settings->MethodType == ProxyMethodType::GPR && std::isfinite(sample.ZDeviation))
-            {
-                std::lock_guard lock(mostUncertainSampleMutex);
-                if (!mostUncertainSample || sample.ZDeviation > mostUncertainSample->ZDeviation)
-                {
-                    mostUncertainSample = sample.clone();
-                }
-            }
-
-            if (!sample.OutputValues.empty())
-            {
-                this->model->zValueConverter->updateZValue(sample);
-            }
-
+            this->model->zValueConverter->updateZValue(sample);
             sample.UsedProxy = true;
         }
         else

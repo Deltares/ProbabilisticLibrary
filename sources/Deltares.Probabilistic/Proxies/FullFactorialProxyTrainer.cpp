@@ -1,4 +1,4 @@
-        // Copyright (C) Stichting Deltares. All rights reserved.
+// Copyright (C) Stichting Deltares. All rights reserved.
 //
 // This file is part of the Probabilistic Library.
 //
@@ -27,7 +27,7 @@ namespace Deltares::Proxies
 {
     std::vector<Models::ModelSample> FullFactorialProxyTrainer::getTrainingSet()
     {
-        const int nStochasts = uConverter->getStochastCount();
+        const int nStochasts = uConverter->getVaryingStochastCount();
         const int combinations = 1 << nStochasts;
 
         uint64_t state = 1ULL;

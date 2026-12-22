@@ -167,6 +167,7 @@
     <ClInclude Include="Proxies\GaussianProcess.h" />
     <ClInclude Include="Proxies\GaussianProxyMethod.h" />
     <ClInclude Include="Proxies\LinearGridProxyMethod.h" />
+    <ClInclude Include="Proxies\LinearGridProxyTrainer.h" />
     <ClInclude Include="Proxies\PiecewiseLinearProxyMethod.h" />
     <ClInclude Include="Proxies\RandomProxyTrainer.h" />
     <ClInclude Include="Proxies\SecondOrderProxyMethod.h" />
@@ -526,6 +527,7 @@
     <ClCompile Include="Proxies\GaussianProcess.cpp" />
     <ClCompile Include="Proxies\GaussianProxyMethod.cpp" />
     <ClCompile Include="Proxies\LinearGridProxyMethod.cpp" />
+    <ClCompile Include="Proxies\LinearGridProxyTrainer.cpp" />
     <ClCompile Include="Proxies\PiecewiseLinearProxyMethod.cpp" />
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
     <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
