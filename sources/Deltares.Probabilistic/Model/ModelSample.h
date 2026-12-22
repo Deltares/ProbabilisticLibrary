@@ -60,7 +60,7 @@ namespace Deltares::Models
 
         int Tag = 0;
 
-        bool hasSameValues(ModelSample& other);
+        bool hasSameValues(const ModelSample& other) const;
 
         /**
          * \brief Resets all contents of the sample to its default values
@@ -72,13 +72,13 @@ namespace Deltares::Models
          * \brief Gets a clone of this model sample
          * \return Clone
          */
-        ModelSample clone();
+        ModelSample clone() const;
 
         /**
          * \brief Copies the results from another sample
          * \param source The model sample to copy from
          */
-        void copyFrom(ModelSample& source);
+        void copyFrom(const ModelSample& source);
 
         void fillModelSampleStruct(ModelSampleStruct* sampleStruct) const;
 

@@ -25,7 +25,7 @@ namespace Deltares::Proxies
 {
     std::vector<Models::ModelSample> DoubleProxyTrainer::getTrainingSet()
     {
-        const int nStochasts = uConverter->getStochastCount();
+        const int nStochasts = uConverter->getVaryingStochastCount();
         std::vector<Models::ModelSample> samples;
         samples.reserve(static_cast<size_t>(1 + 2 * nStochasts));
 

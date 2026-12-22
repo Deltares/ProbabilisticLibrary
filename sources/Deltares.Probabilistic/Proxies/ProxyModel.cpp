@@ -55,9 +55,19 @@ namespace Deltares::Proxies
     {
         calculateTrainingSamples();
 
+        std::vector<Models::ModelSample> varyingTrainingSamples;
+        varyingTrainingSamples.reserve(trainingSamples.size());
+
+        for (const Models::ModelSample& trainingSample : trainingSamples)
+        {
+            Models::ModelSample varyingSample = trainingSample.clone();
+            varyingSample.Values = uConverter->getVaryingValues(varyingSample.Values);
+            varyingTrainingSamples.push_back(std::move(varyingSample));
+        }
+
         std::vector<Models::ModelSample*> samplesForTraining;
-        samplesForTraining.reserve(trainingSamples.size());
-        for (Models::ModelSample& trainingSample : trainingSamples)
+        samplesForTraining.reserve(varyingTrainingSamples.size());
+        for (Models::ModelSample& trainingSample : varyingTrainingSamples)
         {
             samplesForTraining.push_back(&trainingSample);
         }
@@ -171,8 +181,20 @@ namespace Deltares::Proxies
     {
         if (sample.AllowProxy)
         {
-            proxyMethod->invoke(sample, proxyCoefficients);
-            this->model->zValueConverter->updateZValue(sample);
+            Models::ModelSample proxySample = sample.clone();
+            proxySample.Values = uConverter->getVaryingValues(sample.Values);
+
+            proxyMethod->invoke(proxySample, proxyCoefficients);
+
+            sample.OutputValues = proxySample.OutputValues;
+            sample.Z = proxySample.Z;
+            sample.ZDeviation = proxySample.ZDeviation;
+
+            if (!sample.OutputValues.empty())
+            {
+                this->model->zValueConverter->updateZValue(sample);
+            }
+
             sample.UsedProxy = true;
         }
         else

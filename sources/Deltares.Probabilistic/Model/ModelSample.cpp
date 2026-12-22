@@ -38,7 +38,7 @@ namespace Deltares::Models
         Tag = 0;
     }
 
-    ModelSample ModelSample::clone()
+    ModelSample ModelSample::clone() const
     {
         ModelSample clone = ModelSample(Numeric::NumericSupport::select(this->Values, [] (double x) {return x; }));
         clone.copyFrom(*this);
@@ -56,7 +56,7 @@ namespace Deltares::Models
         return clone;
     }
 
-    void ModelSample::copyFrom(ModelSample& source)
+    void ModelSample::copyFrom(const ModelSample& source)
     {
         this->Z = source.Z;
         this->ZDeviation = source.ZDeviation;
@@ -115,7 +115,7 @@ namespace Deltares::Models
         Tag = sampleStruct->Tag;
     }
 
-    bool ModelSample::hasSameValues(ModelSample& other)
+    bool ModelSample::hasSameValues(const ModelSample& other) const
     {
         if (this->Values.size() != other.Values.size())
         {
