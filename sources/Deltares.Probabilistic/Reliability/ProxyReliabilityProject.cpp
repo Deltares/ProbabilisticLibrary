@@ -21,7 +21,7 @@
 //
 #include "ProxyReliabilityProject.h"
 
-#include <cmath>        
+#include <cmath>
 
 #include "../Proxies/ProxyModel.h"
 #include "../Utils/ProbabilisticLibraryException.h"
