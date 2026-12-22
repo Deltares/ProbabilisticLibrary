@@ -81,6 +81,10 @@ namespace Deltares::Server
         proxyReliabilityProjectHandler.proxySettingsHandler = &proxySettingsHandler;
         proxyReliabilityProjectHandler.designPointHandler = &reliabilityHandlers.designPointHandler;
 
+        proxyRunProjectHandler.runProjectHandler = &statisticsHandlers.runProjectHandler;
+        proxyRunProjectHandler.proxySettingsHandler = &proxySettingsHandler;
+        proxyRunProjectHandler.evaluationHandler = &modelHandlers.evaluationHandler;
+
         Register(&uncertaintyResultHandler);
         Register(&sensitivityResultHandler);
         Register(&sensitivityValueHandler);
@@ -90,6 +94,7 @@ namespace Deltares::Server
         Register(&uncertaintyProjectHandler);
         Register(&proxySettingsHandler);
         Register(&proxyReliabilityProjectHandler);
+        Register(&proxyRunProjectHandler);
     }
 
     std::shared_ptr<Reliability::DesignPointIds> ProjectHandler::GetDesignPointIds(int id)

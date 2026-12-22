@@ -42,6 +42,8 @@ namespace Deltares.Probabilistic.Reliability
             this.id = id;
         }
 
+        internal int ServerId => id;
+
         public RunSettings Settings
         {
             get

@@ -38,6 +38,7 @@
 #include "Handlers/UncertaintyProjectHandler.h"
 #include "Handlers/ProxySettingsHandler.h"
 #include "Handlers/ProxyReliabilityProjectHandler.h"
+#include "Handlers/ProxyRunProjectHandler.h"
 
 namespace Deltares::Server
 {
@@ -70,5 +71,6 @@ namespace Deltares::Server
         UncertaintyProjectHandler uncertaintyProjectHandler;
         ProxySettingsHandler proxySettingsHandler;
         ProxyReliabilityProjectHandler proxyReliabilityProjectHandler;
+        ProxyRunProjectHandler proxyRunProjectHandler;
     };
 }

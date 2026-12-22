@@ -22,34 +22,28 @@
 #pragma once
 
 #include "ReliabilityProject.h"
-#include "../Proxies/ProxySettings.h"
+#include "ProxyModelProject.h"
 
 namespace Deltares::Reliability
 {
     /**
      * \brief Iteratively trains a proxy and runs a reliability project on it.
-     * \remark run() supports z-value design points and varying inputs with the implemented
-     * proxy initialization types and first-order, second-order, linear-grid, or Gaussian process methods.
-     * Each evaluated design point extends the training set.
-     * Native convergence means the true model's absolute z-value is at most zTolerance.
-     * runWithExternalProxy() retains caller-owned training through callbacks instead.
      */
-    class ProxyReliabilityProject
+    class ProxyReliabilityProject : public ProxyModelProject
     {
     public:
         std::shared_ptr<ReliabilityProject> reliabilityProject = std::make_shared<ReliabilityProject>();
-        std::shared_ptr<Proxies::ProxySettings> proxySettings = std::make_shared<Proxies::ProxySettings>();
-
-        /** Maximum absolute true-model z-value at the proxy design point. */
-        double zTolerance = 1e-4;
 
         /** Results of the most recent run, in iteration order. */
         std::shared_ptr<DesignPoint> designPoint = nullptr;
-        bool converged = false;
-        int modelRuns = 0;
 
         /** Run at most proxySettings->NumberOfRuns reliability calculations. */
-        void run();
+        void run() override;
+
+        void stop() override
+        {
+            reliabilityProject->stop();
+        }
 
         std::shared_ptr<DesignPoint> initialDesignPoint;
         std::shared_ptr<DesignPoint> lowDesignPoint;

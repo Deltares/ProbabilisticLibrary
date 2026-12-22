@@ -162,6 +162,7 @@
     <ClInclude Include="Optimization\BFGS.h" />
     <ClInclude Include="Proxies\DoubleProxyTrainer.h" />
     <ClInclude Include="Proxies\ExperimentalDesignProxyTrainer.h" />
+    <ClInclude Include="Proxies\FirstOrderLinearProxyMethod.h" />
     <ClInclude Include="Proxies\FullFactorialProxyTrainer.h" />
     <ClInclude Include="Proxies\GaussianProcess.h" />
     <ClInclude Include="Proxies\GaussianProxyMethod.h" />
@@ -169,7 +170,9 @@
     <ClInclude Include="Proxies\PiecewiseLinearProxyMethod.h" />
     <ClInclude Include="Proxies\RandomProxyTrainer.h" />
     <ClInclude Include="Proxies\SecondOrderProxyMethod.h" />
+    <ClInclude Include="Reliability\ProxyModelProject.h" />
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
+    <ClInclude Include="Reliability\ProxyRunProject.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
     <ClInclude Include="Model\ConvergenceReport.h" />
@@ -193,6 +196,7 @@
     <ClInclude Include="Server\Handlers\OptimizationSettingsHandler.h" />
     <ClInclude Include="Server\Handlers\BaseCorrelationMatrixHandler.h" />
     <ClInclude Include="Server\Handlers\ProxyReliabilityProjectHandler.h" />
+    <ClInclude Include="Server\Handlers\ProxyRunProjectHandler.h" />
     <ClInclude Include="Server\Handlers\ProxySettingsHandler.h" />
     <ClInclude Include="Server\Handlers\ReliabilityHandlers.h" />
     <ClInclude Include="Server\Handlers\StatisticsHandlers.h" />
@@ -517,6 +521,7 @@
     <ClCompile Include="Optimization\BFGS.cpp" />
     <ClCompile Include="Proxies\DoubleProxyTrainer.cpp" />
     <ClCompile Include="Proxies\ExperimentalDesignProxyTrainer.cpp" />
+    <ClCompile Include="Proxies\FirstOrderLinearProxyMethod.cpp" />
     <ClCompile Include="Proxies\FullFactorialProxyTrainer.cpp" />
     <ClCompile Include="Proxies\GaussianProcess.cpp" />
     <ClCompile Include="Proxies\GaussianProxyMethod.cpp" />
@@ -525,6 +530,7 @@
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
     <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
+    <ClCompile Include="Reliability\ProxyRunProject.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
     <ClCompile Include="Server\Handlers\ModelObjectType.cpp" />

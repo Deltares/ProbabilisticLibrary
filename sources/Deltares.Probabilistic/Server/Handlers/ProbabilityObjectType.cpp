@@ -1,4 +1,4 @@
-// Copyright (C) Stichting Deltares. All rights reserved.
+    // Copyright (C) Stichting Deltares. All rights reserved.
 //
 // This file is part of the Probabilistic Library.
 //
@@ -72,6 +72,7 @@ namespace Deltares::Server
         case ProbabilityObjectType::ConvergenceReport: return "convergence_report";
         case ProbabilityObjectType::ProxySettings: return "proxy_settings";
         case ProbabilityObjectType::ProxyReliabilityProject: return "proxy_reliability_project";
+        case ProbabilityObjectType::ProxyRunProject: return "proxy_run_project";
         default: throw Reliability::ProbabilisticLibraryException("probability object type");
         }
     }

@@ -306,6 +306,8 @@
     <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
     <ClCompile Include="Proxies\PiecewiseLinearProxyMethod.cpp" />
     <ClCompile Include="Proxies\LinearGridProxyMethod.cpp" />
+    <ClCompile Include="Proxies\FirstOrderLinearProxyMethod.cpp" />
+    <ClCompile Include="Reliability\ProxyRunProject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
@@ -706,6 +708,10 @@
     <ClInclude Include="Proxies\SecondOrderProxyMethod.h" />
     <ClInclude Include="Proxies\PiecewiseLinearProxyMethod.h" />
     <ClInclude Include="Proxies\LinearGridProxyMethod.h" />
+    <ClInclude Include="Proxies\FirstOrderLinearProxyMethod.h" />
+    <ClInclude Include="Reliability\ProxyModelProject.h" />
+    <ClInclude Include="Reliability\ProxyRunProject.h" />
+    <ClInclude Include="Server\Handlers\ProxyRunProjectHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">
