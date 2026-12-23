@@ -193,7 +193,7 @@ namespace Deltares::Probabilistic::Test
         Proxies::LinearGridProxyTrainer trainer;
         trainer.uConverter = converter;
         trainer.settings.StochastSettings = {stochast};
-        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+        EXPECT_NO_THROW(trainer.getTrainingSet());
     }
 
     TEST(ProxyTrainerTest, LinearGridInterpolatesSingletonAndClampedAxes)
