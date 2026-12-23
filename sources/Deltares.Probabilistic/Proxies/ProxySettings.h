@@ -27,6 +27,7 @@
 #include "../Model/Validatable.h"
 #include "../Model/ModelSample.h"
 #include "../Model/ZModel.h"
+#include "../Reliability/StochastSettings.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
 namespace Deltares::Proxies
@@ -127,6 +128,9 @@ namespace Deltares::Proxies
          * \brief Random generator seed
          */
         int Seed = 0;
+
+        /** Per-stochast settings for linear-grid training. */
+        std::vector<std::shared_ptr<Reliability::StochastSettings>> StochastSettings;
 
         /**
          * \brief Indicates in a single variation training set whether a full factorial combination should be added

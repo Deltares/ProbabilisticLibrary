@@ -22,6 +22,7 @@
 #pragma once
 #include <cmath>
 #include <memory>
+#include <vector>
 
 #include "../Statistics/StandardNormal.h"
 #include "../Statistics/Stochast.h"
@@ -72,6 +73,9 @@ namespace Deltares::Reliability
         bool IsQualitative = false;
 
         std::shared_ptr<Statistics::Stochast> stochast = nullptr;
+
+        /** X-space values used to construct a linear proxy grid. */
+        std::vector<double> ProxyGridValues;
 
         double getRepresentativeU(double u);
 

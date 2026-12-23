@@ -52,6 +52,31 @@ public class TestProxyReliabilityProject
     }
 
     [Test]
+    public void LinearGridUsesPerStochastValuesThroughServer()
+    {
+        var project = CreateProject();
+        var modelValues = new List<double>();
+        project.ZFunction = sample =>
+        {
+            modelValues.Add(sample.Values[0]);
+            sample.Z = 2 - sample.Values[0];
+        };
+        var settings = new ProxySettings { MethodType = ProxyMethodType.LinearGrid, NumberOfRuns = 1 };
+        var stochastSettings = new StochastSettings { Stochast = project.Stochasts[0], ProxyGridValues = new[] { -3.0, 0.0, 4.0, 6.0 } };
+        settings.StochastSettings.Add(stochastSettings);
+        Assert.That(stochastSettings.ProxyGridValues, Is.EqualTo(new[] { -3.0, 0.0, 4.0, 6.0 }));
+        using var proxy = new ProxyReliabilityProject(project, settings);
+
+        proxy.Run();
+
+        Assert.That(modelValues, Does.Contain(-3.0));
+        Assert.That(modelValues, Does.Contain(0.0));
+        Assert.That(modelValues, Does.Contain(4.0));
+        Assert.That(modelValues, Does.Contain(6.0));
+        Assert.That(proxy.DesignPoint.Beta, Is.EqualTo(2.0).Within(1e-4));
+    }
+
+    [Test]
     public void RunsNativeTrainingThroughServer()
     {
         var project = CreateProject();

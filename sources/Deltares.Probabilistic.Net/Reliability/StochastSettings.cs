@@ -71,6 +71,13 @@ public class StochastSettings
         }
     }
 
+    /// <summary>X-space grid values for linear proxy training; values must be finite and distinct.</summary>
+    public double[] ProxyGridValues
+    {
+        get => Interface.GetArrayValue(id, "proxy_grid_values");
+        set => Interface.SetArrayValue(id, "proxy_grid_values", value);
+    }
+
     public double MinValue
     {
         get { return Interface.GetValue(id, "min_value"); }

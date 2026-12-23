@@ -77,6 +77,7 @@ namespace Deltares::Server
         optimizationHandlers.optimizationProjectHandler.SetBaseHandler(&statisticsHandlers.modelProjectHandler);
         optimizationHandlers.optimizationSettingsHandler.SetBaseHandler(&statisticsHandlers.modelProjectSettingsHandler);
 
+        proxySettingsHandler.stochastSettingsHandler = &statisticsHandlers.stochastSettingsHandler;
         proxyReliabilityProjectHandler.reliabilityProjectHandler = &reliabilityHandlers.reliabilityProjectHandler;
         proxyReliabilityProjectHandler.proxySettingsHandler = &proxySettingsHandler;
         proxyReliabilityProjectHandler.designPointHandler = &reliabilityHandlers.designPointHandler;

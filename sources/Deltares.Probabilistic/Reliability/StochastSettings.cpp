@@ -56,6 +56,7 @@ namespace Deltares::Reliability
         clone->VarianceFactor = this->VarianceFactor;
         clone->StochastIndex = this->StochastIndex;
         clone->stochast = this->stochast;
+        clone->ProxyGridValues = this->ProxyGridValues;
 
         return clone;
 

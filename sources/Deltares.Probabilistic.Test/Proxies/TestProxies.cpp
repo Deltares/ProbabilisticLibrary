@@ -27,6 +27,8 @@
 #include "../../Deltares.Probabilistic/Model/RandomSampleGenerator.h"
 #include "../../Deltares.Probabilistic/Proxies/FullFactorialProxyTrainer.h"
 #include "../../Deltares.Probabilistic/Proxies/GaussianProcess.h"
+#include "../../Deltares.Probabilistic/Proxies/LinearGridProxyMethod.h"
+#include "../../Deltares.Probabilistic/Proxies/LinearGridProxyTrainer.h"
 #include "../../Deltares.Probabilistic/Proxies/ProxyModel.h"
 #include "../../Deltares.Probabilistic/Proxies/RandomProxyTrainer.h"
 #include "../../Deltares.Probabilistic/Statistics/StandardNormal.h"
@@ -133,6 +135,87 @@ namespace Deltares::Probabilistic::Test
                 EXPECT_EQ(repeated[i].Values, actual[i].Values);
             }
         }
+    }
+
+    TEST(ProxyTrainerTest, LinearGridUsesConfiguredXValuesWithCorrelatedInputs)
+    {
+        std::vector<std::shared_ptr<Statistics::Stochast>> stochasts{
+            ProjectBuilder::getNormalStochast(), ProjectBuilder::getDeterministicStochast(4.0),
+            ProjectBuilder::getNormalStochast(2.0, 3.0)};
+        auto correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
+        correlation->Init(stochasts);
+        correlation->SetCorrelation(0, 2, 0.4, CorrelationType::Gaussian);
+        auto converter = std::make_shared<Models::UConverter>(stochasts, correlation);
+        converter->initializeForRun();
+
+        auto first = std::make_shared<Reliability::StochastSettings>();
+        first->stochast = stochasts[0];
+        first->ProxyGridValues = {-2.0, 1.0};
+        auto second = std::make_shared<Reliability::StochastSettings>();
+        second->stochast = stochasts[2];
+        second->ProxyGridValues = {3.0, 7.0, 11.0};
+        Proxies::LinearGridProxyTrainer trainer;
+        trainer.uConverter = converter;
+        trainer.settings.StochastSettings = {second, first};
+        const auto samples = trainer.getTrainingSet();
+        ASSERT_EQ(samples.size(), 6u);
+        for (size_t i = 0; i < samples.size(); ++i)
+        {
+            ASSERT_EQ(samples[i].Values.size(), 3u);
+            EXPECT_DOUBLE_EQ(samples[i].Values[0], first->ProxyGridValues[i / 3]);
+            EXPECT_DOUBLE_EQ(samples[i].Values[1], 4.0);
+            EXPECT_DOUBLE_EQ(samples[i].Values[2], second->ProxyGridValues[i % 3]);
+        }
+
+        second->ProxyGridValues.clear();
+        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+        second->ProxyGridValues = {3.0, 3.0};
+        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+        second->ProxyGridValues = {std::numeric_limits<double>::quiet_NaN()};
+        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+        trainer.settings.StochastSettings = {first};
+        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+        trainer.settings.StochastSettings = {nullptr};
+        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+    }
+
+    TEST(ProxyTrainerTest, LinearGridRejectsFullyCorrelatedInputs)
+    {
+        std::vector<std::shared_ptr<Statistics::Stochast>> stochasts{ProjectBuilder::getNormalStochast(), ProjectBuilder::getNormalStochast()};
+        auto correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
+        correlation->Init(stochasts);
+        correlation->SetCorrelation(0, 1, 1.0, CorrelationType::Gaussian);
+        auto converter = std::make_shared<Models::UConverter>(stochasts, correlation);
+        converter->initializeForRun();
+        auto stochast = std::make_shared<Reliability::StochastSettings>();
+        stochast->stochast = stochasts[0];
+        stochast->ProxyGridValues = {-1.0, 1.0};
+        Proxies::LinearGridProxyTrainer trainer;
+        trainer.uConverter = converter;
+        trainer.settings.StochastSettings = {stochast};
+        EXPECT_THROW(trainer.getTrainingSet(), Reliability::ProbabilisticLibraryException);
+    }
+
+    TEST(ProxyTrainerTest, LinearGridInterpolatesSingletonAndClampedAxes)
+    {
+        Models::ModelSample first(std::vector<double>{2.0, 1.0});
+        Models::ModelSample second(std::vector<double>{2.0, 3.0});
+        first.Z = 5.0;
+        second.Z = 9.0;
+        first.OutputValues = {10.0};
+        second.OutputValues = {18.0};
+        std::vector<Models::ModelSample*> samples{&first, &second};
+        Proxies::LinearGridProxyMethod method;
+        auto coefficients = method.train(samples);
+        Models::ModelSample interpolated(std::vector<double>{2.0, 2.0});
+        method.invoke(interpolated, coefficients);
+        EXPECT_DOUBLE_EQ(interpolated.Z, 7.0);
+        ASSERT_EQ(interpolated.OutputValues.size(), 1u);
+        EXPECT_DOUBLE_EQ(interpolated.OutputValues[0], 14.0);
+        Models::ModelSample clamped(std::vector<double>{8.0, -1.0});
+        method.invoke(clamped, coefficients);
+        EXPECT_DOUBLE_EQ(clamped.Z, 5.0);
+        EXPECT_DOUBLE_EQ(clamped.OutputValues[0], 10.0);
     }
 
     void TestProxies::testLinearModel() const

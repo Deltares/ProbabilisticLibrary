@@ -208,6 +208,11 @@ namespace Deltares::Proxies
             for (size_t j = 0; j < inputCount; ++j)
             {
                 size_t axisIndex = lowerIndices[j];
+                if (lowerIndices[j] == upperIndices[j] && (mask & (static_cast<size_t>(1) << j)) != 0)
+                {
+                    weight = 0.0;
+                    break;
+                }
                 if (lowerIndices[j] != upperIndices[j])
                 {
                     if ((mask & (static_cast<size_t>(1) << j)) == 0)

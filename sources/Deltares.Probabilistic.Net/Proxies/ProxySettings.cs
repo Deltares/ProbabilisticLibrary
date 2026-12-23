@@ -20,7 +20,9 @@
 // All rights reserved.
 //
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Deltares.Probabilistic.Reliability;
 using Deltares.Probabilistic.Utils;
 
 namespace Deltares.Probabilistic.Proxies;
@@ -76,6 +78,7 @@ public enum ProxyConvergenceFunctionType
 public class ProxySettings
 {
     private readonly int id;
+    private CallBackList<StochastSettings> stochastSettings;
 
     public ProxySettings()
     {
@@ -93,6 +96,29 @@ public class ProxySettings
     }
 
     internal int GetId() => id;
+
+    /// <summary>Per-stochast X-space values for linear-grid training.</summary>
+    /// <remarks>When specified, every varying stochast needs grid values. Conditional and fully correlated stochasts are not supported. An empty list uses the default grid.</remarks>
+    public IList<StochastSettings> StochastSettings
+    {
+        get
+        {
+            if (stochastSettings == null)
+            {
+                stochastSettings = new CallBackList<StochastSettings>(StochastSettingsChanged);
+                foreach (int settingsId in Interface.GetArrayIdValue(id, "stochast_settings"))
+                {
+                    stochastSettings.AddWithoutCallBack(new StochastSettings(settingsId));
+                }
+            }
+            return stochastSettings;
+        }
+    }
+
+    private void StochastSettingsChanged(ListOperationType operation, StochastSettings item)
+    {
+        Interface.SetArrayIntValue(id, "stochast_settings", stochastSettings.Select(p => p.GetId()).ToArray());
+    }
 
     public bool IsProxyModel
     {

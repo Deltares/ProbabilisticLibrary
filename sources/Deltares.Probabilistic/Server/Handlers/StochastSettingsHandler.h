@@ -61,7 +61,24 @@ namespace Deltares::Server
         int GetIntValue(const std::shared_ptr<Reliability::StochastSettings>& stochastSettings, const std::string& property_) override
         {
             if (property_ == "intervals") return stochastSettings->Intervals;
+            else if (property_ == "proxy_grid_values_count") return static_cast<int>(stochastSettings->ProxyGridValues.size());
             else return StoredObjectHandler::GetIntValue(stochastSettings, property_);
+        }
+
+        double GetIndexedValue(const std::shared_ptr<Reliability::StochastSettings>& stochastSettings, const std::string& property_, int index) override
+        {
+            if (property_ == "proxy_grid_values") return stochastSettings->ProxyGridValues.at(index);
+            else return StoredObjectHandler::GetIndexedValue(stochastSettings, property_, index);
+        }
+
+        void SetArrayValue(const std::shared_ptr<Reliability::StochastSettings>& stochastSettings, const std::string& property_, double* values, int size) override
+        {
+            if (property_ == "proxy_grid_values")
+            {
+                stochastSettings->ProxyGridValues.clear();
+                for (int i = 0; i < size; ++i) stochastSettings->ProxyGridValues.push_back(values[i]);
+            }
+            else StoredObjectHandler::SetArrayValue(stochastSettings, property_, values, size);
         }
 
         int GetIdValue(const std::shared_ptr<Reliability::StochastSettings>& stochastSettings, const std::string& property_) override

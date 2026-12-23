@@ -26,6 +26,7 @@
 #include <utility>
 
 #include "StoredObjectHandler.h"
+#include "StochastSettingsHandler.h"
 #include "ProbabilityObjectType.h"
 #include "../../Proxies/ProxySettings.h"
 
@@ -91,7 +92,22 @@ namespace Deltares::Server
 			if (property_ == "number_of_runs") return settings->NumberOfRuns;
 			else if (property_ == "seed") return settings->Seed;
 			else if (property_ == "stable_iterations") return settings->StableIterations;
+			else if (property_ == "stochast_settings_count") return static_cast<int>(settings->StochastSettings.size());
 			else return StoredObjectHandler::GetIntValue(settings, property_);
+		}
+
+		StochastSettingsHandler* stochastSettingsHandler = nullptr;
+
+		int GetIndexedIdValue(const std::shared_ptr<Proxies::ProxySettings>& settings, const std::string& property_, int index) override
+		{
+			if (property_ == "stochast_settings") return stochastSettingsHandler->GetObjectId(settings->StochastSettings.at(index));
+			else return StoredObjectHandler::GetIndexedIdValue(settings, property_, index);
+		}
+
+		void SetArrayIntValue(const std::shared_ptr<Proxies::ProxySettings>& settings, const std::string& property_, int* values, int size) override
+		{
+			if (property_ == "stochast_settings") stochastSettingsHandler->SetIdValues(settings->StochastSettings, values, size);
+			else StoredObjectHandler::SetArrayIntValue(settings, property_, values, size);
 		}
 
 		void SetIntValue(const std::shared_ptr<Proxies::ProxySettings>& settings, const std::string& property_, int value) override
