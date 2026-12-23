@@ -234,11 +234,6 @@ namespace Deltares::Models
         return varyingValues;
     }
 
-    bool UConverter::supportsCartesianXGrid() const
-    {
-        return !hasVariableStochasts && std::find(varyingStochastIndex.begin(), varyingStochastIndex.end(), -1) == varyingStochastIndex.end();
-    }
-
     bool UConverter::isFullyCorrelated(const int index, std::vector<int> varyingIndices)
     {
         return correlationMatrix->IsFullyCorrelated(index, varyingIndices);

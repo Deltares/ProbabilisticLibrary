@@ -12,6 +12,7 @@ namespace Deltares::Proxies
     class LinearGridProxyTrainer final : public ProxyTrainer
     {
     public:
+        void checkValues(std::vector<double> values);
         std::vector<Models::ModelSample> getTrainingSet() override;
     };
 }
