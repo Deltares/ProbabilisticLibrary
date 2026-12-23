@@ -123,15 +123,15 @@ class TestProxies(unittest.TestCase):
         project = self.create_project()
         proxy = ProxyReliabilityProject(project)
         proxy.settings.method_type = ProxyMethodType.gpr
-        proxy.settings.number_of_runs = 1
+        proxy.settings.number_of_runs = 3
         proxy.settings.disturbed = False
         proxy.z_tolerance = 0
 
         proxy.run()
 
-        self.assertEqual(1, len(proxy.design_points))
-        self.assertEqual(3, proxy.total_model_runs)
-        self.assertAlmostEqual(2, proxy.design_point.reliability_index, delta=0.02)
+        self.assertEqual(3, len(proxy.design_points))
+        self.assertEqual(5, proxy.total_model_runs)
+        self.assertAlmostEqual(2, proxy.design_point.reliability_index, delta=1e-4)
         self.assertFalse(proxy.converged)
         self.assertIs(project.design_point, proxy.design_point)
 
@@ -280,9 +280,10 @@ class TestProxies(unittest.TestCase):
         proxy = ProxyReliabilityProject(self.create_project())
         with self.assertRaisesRegex(ValueError, 'callbacks must be configured'):
             proxy.run_with_external_proxy()
-        proxy.settings.initialization_type = ProxyInitializationType.double
-        with self.assertRaisesRegex(ValueError, 'supports single training'):
+        proxy.settings.number_of_runs = 0
+        with self.assertRaisesRegex(ValueError, 'Invalid proxy iteration or training settings'):
             proxy.run()
+        proxy.settings.number_of_runs = 1
         self.configure_callbacks(proxy)
         proxy.settings.calculate_uncertainty = True
         proxy.settings.uncertainty_band = 0

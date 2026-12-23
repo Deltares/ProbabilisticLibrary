@@ -1039,7 +1039,7 @@ class ReliabilityProject(ModelProject):
 class ProxyReliabilityProject(FrozenObject):
     """Native proxy reliability orchestration around an existing ReliabilityProject.
 
-    ``run`` trains a native first-order or Gaussian-process proxy. Alternatively,
+    ``run`` trains a native proxy. Alternatively,
     ``run_with_external_proxy`` uses Python training callbacks while the server owns
     iteration, resume state and uncertainty calculations. The supplied reliability
     project and settings remain shared and are kept alive by this wrapper.
@@ -1150,7 +1150,7 @@ class ProxyReliabilityProject(FrozenObject):
 
     @property
     def converged(self) -> bool:
-        """Whether native training reached z_tolerance; external convergence is caller-owned."""
+        """Whether native training reached z_tolerance or cannot update; external convergence is caller-owned."""
         return interface.GetBoolValue(self._id, 'converged')
 
     @property
@@ -1170,7 +1170,6 @@ class ProxyReliabilityProject(FrozenObject):
     def run(self):
         """Train a native proxy and perform at most settings.number_of_runs calculations.
 
-        Only single initialization and first-order/GPR proxies are currently supported.
         Uncertainty bands require run_with_external_proxy.
         """
         self._prepare_run()

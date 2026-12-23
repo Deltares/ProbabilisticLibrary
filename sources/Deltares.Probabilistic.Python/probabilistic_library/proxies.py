@@ -93,9 +93,8 @@ class ProxyConvergenceFunctionType(Enum):
 class ProxySettings(FrozenObject):
     """Server-backed proxy settings, including Gaussian-process training options.
 
-    Settings are shared with the native project, not copied. Native training currently
-    supports single initialization with first-order or Gaussian-process proxies.
-    Other training strategies require an external proxy adapter.
+    Settings are shared with the native project, not copied. Native training supports
+    first-order, second-order, linear-grid and Gaussian-process proxies.
     """
 
     def __init__(self):

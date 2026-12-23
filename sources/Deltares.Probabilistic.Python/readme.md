@@ -51,9 +51,10 @@ proxy.run()
 print(proxy.design_point.reliability_index)
 ```
 
-Native `run()` supports single initialization and first-order/Gaussian-process
+Native `run()` supports first-order, second-order, linear-grid and Gaussian-process
 training; `number_of_runs` limits total reliability calculations. Results include
-`design_points`, `converged` (true-model z tolerance) and `total_model_runs`.
+`design_points`, `converged` (true-model z tolerance reached or proxy cannot update)
+and `total_model_runs`.
 Gaussian kernels, noise and the other native settings are exposed by `ProxySettings`.
 The wrapper does not implement a separate Python Gaussian optimizer.
 

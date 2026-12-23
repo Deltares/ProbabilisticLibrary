@@ -494,6 +494,10 @@ namespace Deltares::Probabilistic::Test
 
         ASSERT_FALSE(wrapper.converged);
         ASSERT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 2);
+        ASSERT_EQ(wrapper.designPoints.size(), 3u);
+        EXPECT_EQ(wrapper.designPoints[0], wrapper.designPoint->ContributingDesignPoints[0]);
+        EXPECT_EQ(wrapper.designPoints[1], wrapper.designPoint->ContributingDesignPoints[1]);
+        EXPECT_EQ(wrapper.designPoints[2], wrapper.designPoint);
         ASSERT_EQ(calls.size(), 5u);
         EXPECT_EQ(wrapper.modelRuns, 5);
         EXPECT_EQ(project->designPoint, wrapper.designPoint);
