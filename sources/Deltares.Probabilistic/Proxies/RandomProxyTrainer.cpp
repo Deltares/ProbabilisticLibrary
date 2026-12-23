@@ -21,36 +21,31 @@
 //
 #include "RandomProxyTrainer.h"
 
-#include <cstdint>
-
-#include "../Statistics/StandardNormal.h"
+#include "../Model/RandomSampleGenerator.h"
 
 namespace Deltares::Proxies
 {
     std::vector<Models::ModelSample> RandomProxyTrainer::getTrainingSet()
     {
-        const int nStochasts = uConverter->getVaryingStochastCount();
         const int sampleCount = settings.NumberOfRuns;
 
-        uint64_t state = static_cast<uint64_t>(settings.Seed) + 1ULL;
-        auto next01 = [&state]()
-        {
-            state = state * 6364136223846793005ULL + 1ULL;
-            const uint64_t mantissa = (state >> 11) & ((1ULL << 53) - 1ULL);
-            return static_cast<double>(mantissa) / static_cast<double>(1ULL << 53);
-        };
+        auto randomSettings = std::make_shared<Models::RandomSampleSettings>();
+        randomSettings->Seed = settings.Seed;
+        randomSettings->SkipUnvaryingParameters = false;
+        uConverter->updateStochastSettings(randomSettings->StochastSet);
+        Models::RandomSampleGenerator generator(randomSettings, randomSettings->StochastSet);
 
         std::vector<Models::ModelSample> samples;
         samples.reserve(static_cast<size_t>(sampleCount));
 
         for (int i = 0; i < sampleCount; ++i)
         {
-            std::vector<double> u(nStochasts);
-            for (int j = 0; j < nStochasts; ++j)
+            Models::Sample u = generator.getRandomSample();
+            for (double& value : u.Values)
             {
-                u[j] = Statistics::StandardNormal::getUFromP(next01()) * settings.VarianceFactor;
+                value *= settings.VarianceFactor;
             }
-            samples.push_back(createSampleFromU(u));
+            samples.push_back(createSampleFromU(u.Values));
         }
 
         return samples;

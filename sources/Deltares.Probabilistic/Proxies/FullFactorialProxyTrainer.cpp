@@ -21,7 +21,7 @@
 //
 #include "FullFactorialProxyTrainer.h"
 
-#include <cstdint>
+#include "../Math/RandomValueGenerator.h"
 
 namespace Deltares::Proxies
 {
@@ -30,13 +30,8 @@ namespace Deltares::Proxies
         const int nStochasts = uConverter->getVaryingStochastCount();
         const int combinations = 1 << nStochasts;
 
-        uint64_t state = 1ULL;
-        auto next01 = [&state]()
-        {
-            state = state * 6364136223846793005ULL + 1ULL;
-            const uint64_t mantissa = (state >> 11) & ((1ULL << 53) - 1ULL);
-            return static_cast<double>(mantissa) / static_cast<double>(1ULL << 53);
-        };
+        Numeric::RandomValueGenerator random;
+        random.initialize();
 
         std::vector<Models::ModelSample> samples;
         samples.reserve(static_cast<size_t>(1 + combinations));
@@ -55,7 +50,7 @@ namespace Deltares::Proxies
             {
                 const bool high = ((i / (1 << (nStochasts - j - 1))) % 2) == 1;
                 const QualitativeValue q = high ? QualitativeValue::High : QualitativeValue::Low;
-                const double perturbation = settings.Disturbed ? (next01() * 0.1 - 0.05) : 0.0;
+                const double perturbation = settings.Disturbed ? (random.next() * 0.1 - 0.05) : 0.0;
                 u[j] = getUValue(q, perturbation);
             }
             samples.push_back(createSampleFromU(u));

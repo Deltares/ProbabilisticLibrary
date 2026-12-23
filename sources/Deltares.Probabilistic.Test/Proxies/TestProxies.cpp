@@ -24,8 +24,12 @@
 #include "../ProjectBuilder.h"
 
 #include "../../Deltares.Probabilistic/Optimization/BFGS.h"
+#include "../../Deltares.Probabilistic/Model/RandomSampleGenerator.h"
+#include "../../Deltares.Probabilistic/Proxies/FullFactorialProxyTrainer.h"
 #include "../../Deltares.Probabilistic/Proxies/GaussianProcess.h"
 #include "../../Deltares.Probabilistic/Proxies/ProxyModel.h"
+#include "../../Deltares.Probabilistic/Proxies/RandomProxyTrainer.h"
+#include "../../Deltares.Probabilistic/Statistics/StandardNormal.h"
 #include "../../Deltares.Probabilistic/Proxies/LinearProxyMethod.h"
 #include "../../Deltares.Probabilistic/Proxies/SecondOrderProxyMethod.h"
 #include "../../Deltares.Probabilistic/Reliability/ProxyReliabilityProject.h"
@@ -36,6 +40,100 @@
 
 namespace Deltares::Probabilistic::Test
 {
+    TEST(ProxyTrainerTest, RandomSamplesUseSeededSampleGenerator)
+    {
+        std::vector<std::shared_ptr<Statistics::Stochast>> stochasts{
+            ProjectBuilder::getNormalStochast(), ProjectBuilder::getDeterministicStochast(4.0),
+            ProjectBuilder::getNormalStochast(2.0, 3.0)};
+        auto correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
+        correlation->Init(stochasts);
+        auto converter = std::make_shared<Models::UConverter>(stochasts, correlation);
+        converter->initializeForRun();
+
+        Proxies::RandomProxyTrainer trainer;
+        trainer.uConverter = converter;
+        trainer.settings.Seed = 314;
+        trainer.settings.NumberOfRuns = 4;
+        trainer.settings.VarianceFactor = 1.7;
+        const auto actual = trainer.getTrainingSet();
+        const auto repeated = trainer.getTrainingSet();
+        ASSERT_EQ(actual.size(), 4u);
+        ASSERT_EQ(repeated.size(), actual.size());
+
+        auto randomSettings = std::make_shared<Models::RandomSampleSettings>();
+        randomSettings->Seed = trainer.settings.Seed;
+        randomSettings->SkipUnvaryingParameters = false;
+        converter->updateStochastSettings(randomSettings->StochastSet);
+        Models::RandomSampleGenerator generator(randomSettings, randomSettings->StochastSet);
+        for (size_t i = 0; i < actual.size(); ++i)
+        {
+            auto u = generator.getRandomSample();
+            for (double& value : u.Values)
+            {
+                value *= trainer.settings.VarianceFactor;
+            }
+            const auto expected = converter->getXValues(u);
+            ASSERT_EQ(actual[i].Values.size(), expected.size());
+            EXPECT_EQ(repeated[i].Values, actual[i].Values);
+            for (size_t j = 0; j < expected.size(); ++j)
+            {
+                EXPECT_NEAR(actual[i].Values[j], expected[j], 1e-12);
+            }
+        }
+
+        trainer.settings.Seed++;
+        const auto differentSeed = trainer.getTrainingSet();
+        ASSERT_EQ(differentSeed.size(), actual.size());
+        EXPECT_NE(differentSeed[0].Values, actual[0].Values);
+    }
+
+    TEST(ProxyTrainerTest, FactorialPerturbationsUseRepeatableValueGenerator)
+    {
+        std::vector<std::shared_ptr<Statistics::Stochast>> stochasts{ProjectBuilder::getNormalStochast(), ProjectBuilder::getNormalStochast()};
+        auto correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
+        correlation->Init(stochasts);
+        auto converter = std::make_shared<Models::UConverter>(stochasts, correlation);
+        converter->initializeForRun();
+
+        Proxies::FullFactorialProxyTrainer trainer;
+        trainer.uConverter = converter;
+        for (bool disturbed : {false, true})
+        {
+            trainer.settings.Disturbed = disturbed;
+            const auto actual = trainer.getTrainingSet();
+            ASSERT_EQ(actual.size(), 5u);
+            Numeric::RandomValueGenerator random;
+            random.initialize();
+            for (size_t i = 0; i < actual.size(); ++i)
+            {
+                std::vector<double> u(2, 0.0);
+                if (i > 0)
+                {
+                    for (int j = 0; j < 2; ++j)
+                    {
+                        const bool high = (((i - 1) >> (1 - j)) & 1) != 0;
+                        const double p = (high ? trainer.settings.HighDefinition : trainer.settings.LowDefinition)
+                            + (disturbed ? random.next() * 0.1 - 0.05 : 0.0);
+                        u[j] = Statistics::StandardNormal::getUFromP(p);
+                    }
+                }
+                Models::Sample sample(u);
+                const auto expected = converter->getXValues(sample);
+                ASSERT_EQ(actual[i].Values.size(), expected.size());
+                for (size_t j = 0; j < expected.size(); ++j)
+                {
+                    EXPECT_NEAR(actual[i].Values[j], expected[j], 1e-12);
+                }
+            }
+            trainer.settings.Seed++;
+            const auto repeated = trainer.getTrainingSet();
+            ASSERT_EQ(repeated.size(), actual.size());
+            for (size_t i = 0; i < actual.size(); ++i)
+            {
+                EXPECT_EQ(repeated[i].Values, actual[i].Values);
+            }
+        }
+    }
 
     void TestProxies::testLinearModel() const
     {
