@@ -20,3 +20,18 @@
 // All rights reserved.
 //
 #include "Evaluation.h"
+
+namespace Deltares::Models
+{
+    Evaluation::Evaluation(const ModelSample& sample)
+    {
+        Z = sample.Z;
+        Beta = sample.Beta;
+        Iteration = sample.IterationIndex;
+        Weight = sample.Weight;
+        usedProxy = sample.UsedProxy;
+        InputValues = sample.Values;
+        OutputValues = sample.OutputValues;
+        Tag = sample.Tag;
+    }
+}

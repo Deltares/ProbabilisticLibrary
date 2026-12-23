@@ -127,7 +127,7 @@ namespace Deltares::Models
 
         this->invoke(xSample);
 
-        Evaluation evaluation = getEvaluationFromSample(xSample);
+        Evaluation evaluation = Evaluation(xSample);
 
         return evaluation;
     }
@@ -143,7 +143,7 @@ namespace Deltares::Models
 
         this->invoke(xSample);
 
-        Evaluation evaluation = getEvaluationFromSample(xSample);
+        Evaluation evaluation = Evaluation(xSample);
 
         return evaluation;
     }

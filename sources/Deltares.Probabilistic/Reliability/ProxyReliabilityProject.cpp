@@ -95,6 +95,14 @@ namespace Deltares::Reliability
                 result->ProxyIteration = iteration;
             }
 
+            if (reliabilityProject->runSettings->SaveEvaluations)
+            {
+                for (const auto& trainingSample : proxy->trainingSamples)
+                {
+                    designPoint->Evaluations.push_back(std::make_shared<Models::Evaluation>(trainingSample));
+                }
+            }
+
             Models::Sample uSample = designPoint->getSample();
 
             Models::ModelSample sample(converter->getXValues(uSample));

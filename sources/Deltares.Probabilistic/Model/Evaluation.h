@@ -23,12 +23,16 @@
 
 #include <cmath>
 #include <vector>
+#include "ModelSample.h"
 
 namespace Deltares::Models
 {
     class Evaluation
     {
     public:
+        Evaluation() = default;
+        explicit Evaluation(const ModelSample& sample);
+
         /**
          * \brief Only for reliability calculations: The limit state value which corresponds with this evaluation
          * \remarks Only for reliability calculation

@@ -178,13 +178,6 @@ namespace Deltares::Models
         size_t getOutputParametersSize() const;
 
         /**
-         * \brief Creates an evaluation of an already calculated sample
-         * \param sample The sample to create an evaluation from
-         * \return Evaluation
-         */
-        Evaluation getEvaluationFromSample(const ModelSample& sample) const;
-
-        /**
          * \brief Indicates whether progress messages can be sent
          * \return Indication
          */

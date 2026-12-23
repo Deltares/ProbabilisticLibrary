@@ -49,22 +49,6 @@ namespace Deltares::Models
         this->convergenceResults.clear();
     }
 
-    Evaluation BaseModelRunner::getEvaluationFromSample(const ModelSample& sample) const
-    {
-        Evaluation evaluation = Evaluation();
-
-        evaluation.Z = sample.Z;
-        evaluation.Beta = sample.Beta;
-        evaluation.Iteration = sample.IterationIndex;
-        evaluation.Weight = sample.Weight;
-        evaluation.usedProxy = sample.UsedProxy;
-        evaluation.InputValues = sample.Values;
-        evaluation.OutputValues = sample.OutputValues;
-        evaluation.Tag = sample.Tag;
-
-        return evaluation;
-    }
-
     size_t BaseModelRunner::getOutputParametersSize() const
     {
         return this->zModel->outputParameters.size();
@@ -72,7 +56,7 @@ namespace Deltares::Models
 
     void BaseModelRunner::registerEvaluation(const ModelSample& sample)
     {
-        std::shared_ptr<Evaluation> evaluation = std::make_shared<Evaluation>(getEvaluationFromSample(sample));
+        std::shared_ptr<Evaluation> evaluation = std::make_shared<Evaluation>(sample);
 
         if (this->Settings->MaxParallelProcesses > 1)
         {
@@ -253,5 +237,5 @@ namespace Deltares::Models
     }
 }
 
-
+    
 
