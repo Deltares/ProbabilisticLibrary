@@ -137,6 +137,7 @@ namespace Deltares::Proxies
         mutable std::mutex mostUncertainSampleMutex;
         std::optional<Models::ModelSample> mostUncertainSample;
 
+        std::vector<double> getVaryingValues(const std::vector<double>& values) const;
         std::unique_ptr<ProxyTrainer> getProxyTrainer() const;
 
         /**

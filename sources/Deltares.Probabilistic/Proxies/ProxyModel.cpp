@@ -62,7 +62,7 @@ namespace Deltares::Proxies
         for (const Models::ModelSample& trainingSample : trainingSamples)
         {
             Models::ModelSample varyingSample = trainingSample.clone();
-            varyingSample.Values = uConverter->getVaryingValues(varyingSample.Values);
+            varyingSample.Values = getVaryingValues(varyingSample.Values);
             varyingTrainingSamples.push_back(std::move(varyingSample));
         }
 
@@ -144,6 +144,11 @@ namespace Deltares::Proxies
         }
     }
 
+    std::vector<double> ProxyModel::getVaryingValues(const std::vector<double>& values) const
+    {
+        return uConverter == nullptr ? values : uConverter->getVaryingValues(values);
+    }
+
     std::unique_ptr<ProxyTrainer> ProxyModel::getProxyTrainer() const
     {
         if (settings->MethodType == ProxyMethodType::LinearGrid)
@@ -206,7 +211,7 @@ namespace Deltares::Proxies
         }
 
         Models::ModelSample proxySample = sample.clone();
-        proxySample.Values = uConverter->getVaryingValues(sample.Values);
+        proxySample.Values = getVaryingValues(sample.Values);
 
         proxyMethod->invoke(proxySample, proxyCoefficients);
 
