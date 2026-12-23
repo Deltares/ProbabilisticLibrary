@@ -83,6 +83,14 @@ namespace Deltares::Proxies
          */
         void trainProxyMethod();
 
+        /*
+         * Indicates whether the proxy can be updated with new training samples
+         */
+        bool canUpdate() const
+        {
+            return proxyMethod->canUpdate();
+        }
+
         void resetMostUncertainSample();
         std::optional<Models::ModelSample> getMostUncertainSample() const;
 

@@ -1,4 +1,4 @@
-    // Copyright (C) Stichting Deltares. All rights reserved.
+// Copyright (C) Stichting Deltares. All rights reserved.
 //
 // This file is part of the Probabilistic Library.
 //
@@ -21,6 +21,7 @@
 //
 #pragma once
 
+#include <limits>
 #include <vector>
 
 #include "ProxyMethod.h"
@@ -33,6 +34,12 @@ namespace Deltares::Proxies
         ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples) override;
         void invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients) override;
 
+        bool canUpdate() override
+        {
+            return false;
+        }
+
+
     protected:
         ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
             const std::vector<double>& proxyValues) override;
@@ -43,5 +50,11 @@ namespace Deltares::Proxies
         std::vector<std::vector<double>> samples;
         std::vector<std::vector<double>> outputValues;
         std::vector<double> zValues;
+
+        std::vector<std::vector<double>> gridAxes;
+        std::vector<size_t> gridStrides;
+        std::vector<size_t> gridSampleIndices;
+
+        static constexpr size_t InvalidSampleIndex = std::numeric_limits<size_t>::max();
     };
 }

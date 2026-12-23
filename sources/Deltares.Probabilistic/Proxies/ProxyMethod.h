@@ -48,6 +48,14 @@ namespace Deltares::Proxies
          */
         virtual ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples);
 
+        /**
+         * \brief Indicates whether the proxy can be updated with new training samples
+         */
+        virtual bool canUpdate()
+        {
+            return true;
+        }
+
     protected:
         /**
          * \brief Trains the proxy method for one particular output value

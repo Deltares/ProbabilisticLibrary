@@ -119,7 +119,7 @@ namespace Deltares::Reliability
 
             modelRuns = model->getModelRuns();
 
-            if (std::abs(sample.Z) <= zTolerance)
+            if (std::abs(sample.Z) <= zTolerance || !proxy->canUpdate())
             {
                 converged = true;
                 break;
