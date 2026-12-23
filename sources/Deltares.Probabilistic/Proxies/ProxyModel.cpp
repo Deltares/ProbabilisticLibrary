@@ -128,19 +128,26 @@ namespace Deltares::Proxies
         switch (settings->MethodType)
         {
         case ProxyMethodType::FirstOrder:
-            if (settings->InitializationType == ProxyInitializationType::Double)
             {
-                return std::make_unique<PiecewiseLinearProxyMethod>();
+                if (settings->InitializationType == ProxyInitializationType::Double)
+                {
+                    return std::make_unique<PiecewiseLinearProxyMethod>();
+                }
+                return std::make_unique<FirstOrderLinearProxyMethod>();
             }
-            return std::make_unique<FirstOrderLinearProxyMethod>();
         case ProxyMethodType::SecondOrder:
             return std::make_unique<SecondOrderProxyMethod>();
         case ProxyMethodType::LinearGrid:
             return std::make_unique<LinearGridProxyMethod>();
         case ProxyMethodType::GPR:
-            std::unique_ptr<GaussianProxyMethod> method = std::make_unique<GaussianProxyMethod>();
-            method->settings = *settings;
-            return method;
+            {
+                auto method = std::make_unique<GaussianProxyMethod>();
+                method->settings = *settings;
+                return method;
+            }
+        default:  // NOLINT(clang-diagnostic-covered-switch-default)
+            throw Reliability::ProbabilisticLibraryException("Unsupported ProxyMethodType: ",
+                static_cast<int>(settings->MethodType));
         }
     }
 
@@ -197,7 +204,7 @@ namespace Deltares::Proxies
             trainer->settings = *settings;
             return trainer;
         }
-        default:
+        default:  // NOLINT(clang-diagnostic-covered-switch-default)
             throw Reliability::ProbabilisticLibraryException("Proxy trainer is not implemented.");
         }
     }
