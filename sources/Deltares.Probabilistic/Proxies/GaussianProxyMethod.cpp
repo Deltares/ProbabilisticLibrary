@@ -23,11 +23,71 @@
 #include "../Math/NumericSupport.h"
 
 #include <algorithm>
+#include <cmath>
 #include <memory>
 #include <stdexcept>
 
 namespace Deltares::Proxies
 {
+    template<typename Selector>
+    void GaussianProxyMethod::trainResponse(const std::vector<Models::ModelSample*>& samples,
+        Selector select,
+        std::unique_ptr<GaussianProcessClassification>& classifier,
+        std::unique_ptr<GaussianProcessRegression>& regression)
+    {
+        bool hasMissing = false;
+        bool hasFinite = false;
+        std::vector<GaussianClassificationSample> classificationSamples;
+        std::vector<GaussianRegressionSample> regressionSamples;
+        classificationSamples.reserve(samples.size());
+        regressionSamples.reserve(samples.size());
+        for (const Models::ModelSample* sample : samples)
+        {
+            const double observation = select(*sample);
+            hasMissing = hasMissing || std::isnan(observation);
+            if (std::isfinite(observation))
+            {
+                hasFinite = true;
+                regressionSamples.emplace_back(sample->Values, observation);
+            }
+            classificationSamples.emplace_back(sample->Values, std::isnan(observation) ? 1 : 0);
+        }
+
+        if (hasMissing)
+        {
+            classifier = std::make_unique<GaussianProcessClassification>(settings);
+            classifier->train(classificationSamples);
+        }
+        if (hasFinite)
+        {
+            regression = std::make_unique<GaussianProcessRegression>(settings);
+            regression->train(regressionSamples);
+        }
+    }
+
+    double GaussianProxyMethod::predict(const std::vector<double>& values,
+        const GaussianProcessClassification* classifier,
+        const GaussianProcessRegression* regression,
+        std::vector<double>& variances) const
+    {
+        if (classifier != nullptr)
+        {
+            const GaussianClassificationSample classification = classifier->predict(values);
+            if (classification.Prediction == 1)
+            {
+                variances.push_back(classification.Variance);
+                return std::nan("");
+            }
+        }
+        if (regression != nullptr)
+        {
+            const GaussianRegressionSample prediction = regression->predict(values);
+            variances.push_back(prediction.Variance);
+            return prediction.Prediction;
+        }
+        return std::nan("");
+    }
+
     ProxyCoefficients GaussianProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples)
     {
         if (trainingSamples.empty())
