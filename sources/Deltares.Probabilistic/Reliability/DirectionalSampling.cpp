@@ -255,18 +255,6 @@ namespace Deltares::Reliability
             }
         }
 
-        // keep results from non-proxy runs when proxies are used for a next run
-        if (modelRunner.ProxySettings->IsProxyModel)
-        {
-            for (size_t i = 0; i < samples.size(); i++)
-            {
-                if (!samples[i]->AllowProxy)
-                {
-                    previousResults.insert({ samples[i]->IterationIndex, betaValues[i] });
-                }
-            }
-        }
-
         return betaValues;
     }
 }

@@ -30,7 +30,6 @@ namespace Deltares::Models
         IterationIndex = -1;
         threadId = 0;
         Weight = std::nan("");
-        AllowProxy = true;
         UsedProxy = false;
         Z = std::nan("");
         ZDeviation = std::nan("");
@@ -43,7 +42,6 @@ namespace Deltares::Models
         ModelSample clone = ModelSample(Numeric::NumericSupport::select(this->Values, [] (double x) {return x; }));
         clone.copyFrom(*this);
 
-        clone.AllowProxy = this->AllowProxy;
         clone.Beta = this->Beta;
         clone.ZDeviation = this->ZDeviation;
         clone.ExtendedLogging = this->ExtendedLogging;
@@ -78,7 +76,6 @@ namespace Deltares::Models
         sampleStruct->IterationIndex = IterationIndex;
         sampleStruct->threadId = threadId;
         sampleStruct->Weight = Weight;
-        sampleStruct->AllowProxy = AllowProxy;
         sampleStruct->UsedProxy = UsedProxy;
         sampleStruct->Beta = Beta;
         sampleStruct->Z = Z;
@@ -105,7 +102,6 @@ namespace Deltares::Models
         IterationIndex = sampleStruct->IterationIndex;
         threadId = sampleStruct->threadId;
         Weight = sampleStruct->Weight;
-        AllowProxy = sampleStruct->AllowProxy;
         UsedProxy = sampleStruct->UsedProxy;
         Beta = sampleStruct->Beta;
         Z = sampleStruct->Z;

@@ -28,11 +28,10 @@ namespace Deltares::Reliability
     class PrecomputedDirectionValue
     {
     public:
-        PrecomputedDirectionValue(const double u, const double z, const bool allowProxy)
-        : u(u), z(z), AllowProxy(allowProxy) {}
+        PrecomputedDirectionValue(const double u, const double z)
+        : u(u), z(z) {}
         const double u;
         const double z;
-        const bool AllowProxy;
     };
 
     class PrecomputedDirectionValues

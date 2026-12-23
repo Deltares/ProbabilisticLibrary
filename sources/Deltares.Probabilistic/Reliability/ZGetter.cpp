@@ -24,10 +24,9 @@
 
 namespace Deltares::Reliability
 {
-    Models::Sample ZGetter::GetSample(Models::Sample& uDirection, double factor, bool allowProxy) const
+    Models::Sample ZGetter::GetSample(Models::Sample& uDirection, double factor) const
     {
         Models::Sample u = uDirection.getMultipliedSample(factor);
-        u.AllowProxy = allowProxy;
 
         if (settings.UseInitialValues)
         {
@@ -43,9 +42,9 @@ namespace Deltares::Reliability
         return u;
     }
 
-    double ZGetter::GetZ(Models::Sample& uDirection, double factor, bool inverted, bool allowProxy) const
+    double ZGetter::GetZ(Models::Sample& uDirection, double factor, bool inverted) const
     {
-        auto u = GetSample(uDirection, factor, allowProxy);
+        auto u = GetSample(uDirection, factor);
 
         return GetZValueCorrected(u, inverted);
     }

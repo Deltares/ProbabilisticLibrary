@@ -199,38 +199,36 @@ namespace Deltares::Proxies
 
     void ProxyModel::invoke(Models::ModelSample& sample)
     {
-        if (sample.AllowProxy)
-        {
-            Models::ModelSample proxySample = sample.clone();
-            proxySample.Values = uConverter->getVaryingValues(sample.Values);
-
-            proxyMethod->invoke(proxySample, proxyCoefficients);
-
-            sample.OutputValues = proxySample.OutputValues;
-            sample.Z = proxySample.Z;
-            sample.ZDeviation = proxySample.ZDeviation;
-
-            this->model->zValueConverter->updateZValue(sample);
-            sample.UsedProxy = true;
-        }
-        else
+        if (!enabled)
         {
             model->invoke(sample);
+            return;
         }
+
+        Models::ModelSample proxySample = sample.clone();
+        proxySample.Values = uConverter->getVaryingValues(sample.Values);
+
+        proxyMethod->invoke(proxySample, proxyCoefficients);
+
+        sample.OutputValues = proxySample.OutputValues;
+        sample.Z = proxySample.Z;
+        sample.ZDeviation = proxySample.ZDeviation;
+
+        this->model->zValueConverter->updateZValue(sample);
+        sample.UsedProxy = true;
     }
 
     void ProxyModel::invoke(const std::vector<Models::ModelSample*>& samples)
     {
-        if (std::ranges::any_of(samples, [](const auto& sample) { return sample->AllowProxy; }))
-        {
-            for (const auto sample : samples)
-            {
-                invoke(*sample);
-            }
-        }
-        else
+        if (!enabled)
         {
             model->invoke(samples);
+            return;
+        }
+
+        for (const auto sample : samples)
+        {
+            invoke(*sample);
         }
     }
 

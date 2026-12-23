@@ -133,7 +133,6 @@ namespace Deltares::Models
             clonedSample.Values[i] = this->Values[i];
         }
 
-        clonedSample.AllowProxy = this->AllowProxy;
         clonedSample.IterationIndex = this->IterationIndex;
         clonedSample.threadId = this->threadId;
         clonedSample.Weight = this->Weight;

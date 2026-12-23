@@ -69,7 +69,6 @@ namespace Deltares::Models
             IterationIndex = -1;
             threadId = 0;
             Weight = std::nan("");
-            AllowProxy = true;
             Z = std::nan("");
         }
 
@@ -78,7 +77,6 @@ namespace Deltares::Models
         int IterationIndex = -1;
         int threadId = 0;
         double Weight = std::nan("");
-        bool AllowProxy = true;
         double Z = nan("");
 
         /**

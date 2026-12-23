@@ -65,8 +65,6 @@ namespace Deltares::Reliability
         const auto ThresholdOffset = modelRunner.ProxySettings->ThresholdOffset;
         if (modelRunner.ProxySettings->ShouldUpdateFinalSteps && !isProxyAllowed(ThresholdOffset, resultRootFinder.X, this->Threshold))
         {
-            directionCalculation.uDirection.AllowProxy = false;
-
             double z0 = directionCalculation.GetZProxy(0, false);
             double zResult = directionCalculation.GetZProxy(resultRootFinder.X, false);
 

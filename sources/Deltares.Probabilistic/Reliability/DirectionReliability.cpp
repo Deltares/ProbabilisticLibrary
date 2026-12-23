@@ -61,8 +61,6 @@ namespace Deltares::Reliability
         double beta = getDirectionBeta(modelRunner, task);
         beta *= z0;
 
-        directionSample.AllowProxy = task.UValues.AllowProxy;
-
         return beta;
     }
 

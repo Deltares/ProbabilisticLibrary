@@ -52,12 +52,12 @@ namespace Deltares::Reliability
 
         double GetZProxy(double u, bool allowProxy) const
         {
-            return model.GetZ(uDirection, u, settings.inverted, allowProxy);
+            return model.GetZ(uDirection, u, settings.inverted);
         }
 
         double GetZ(double u) const
         {
-            return model.GetZ(uDirection, u, settings.inverted, true);
+            return model.GetZ(uDirection, u, settings.inverted);
         }
 
         double GetZ(size_t index, const PrecomputedDirectionValues& zValues)  const
@@ -65,17 +65,16 @@ namespace Deltares::Reliability
             const auto [foundZ0, precomputedResult] = zValues.findZ(index);
             if (foundZ0)
             {
-                uDirection.AllowProxy = precomputedResult.AllowProxy;
                 return precomputedResult.z;
             }
 
             double factor = std::min(static_cast<double>(index) * settings.Dsdu, settings.MaximumLengthU);
-            return model.GetZ(uDirection, factor, settings.inverted, true);
+            return model.GetZ(uDirection, factor, settings.inverted);
         }
 
         double GetZNoProxy(double u) const
         {
-            return model.GetZ(uDirection, u, settings.inverted, false);
+            return model.GetZ(uDirection, u, settings.inverted);
         }
     };
 }

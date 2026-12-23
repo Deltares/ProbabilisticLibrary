@@ -32,8 +32,8 @@ namespace Deltares::Reliability
     public:
         ZGetter(Models::ModelRunner& modelRunner, const DirectionReliabilitySettings& settings) :
             modelRunner(modelRunner), settings(settings) {}
-        Models::Sample GetSample(Models::Sample& uDirection, double factor, bool allowProxy = true) const;
-        double GetZ(Models::Sample& uDirection, double factor, bool inverted, bool allowProxy = true) const;
+        Models::Sample GetSample(Models::Sample& uDirection, double factor) const;
+        double GetZ(Models::Sample& uDirection, double factor, bool inverted) const;
 
     private:
         Models::ModelRunner& modelRunner;

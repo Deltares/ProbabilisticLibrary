@@ -120,7 +120,6 @@ namespace Deltares::Reliability
             {
                 sample.OutputValues.resize(sample.OutputValues.size() + (parameter->isArray ? parameter->arraySize : 1));
             }
-            sample.AllowProxy = false;
             sample.UsedProxy = false;
             sample.ZDeviation = std::nan("");
             model->invoke(sample);

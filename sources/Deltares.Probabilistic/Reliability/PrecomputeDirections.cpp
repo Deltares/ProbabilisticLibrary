@@ -36,7 +36,7 @@ namespace Deltares::Reliability
         const size_t nSamples = directions.size();
 
         // copy z-value zero sample
-        const auto z0pv = PrecomputedDirectionValue(0.0, std::abs(z0), true);
+        const auto z0pv = PrecomputedDirectionValue(0.0, std::abs(z0));
         const double z0Fac = ReliabilityMethod::getZFactor(z0);
         for (const auto& direction : directions)
         {
@@ -90,10 +90,8 @@ namespace Deltares::Reliability
             {
                 if (shouldCompute[i])
                 {
-                    directions[i].getDirection().AllowProxy = uSamples[ii]->AllowProxy;
                     directions[i].getDirection().Z = uSamples[ii]->Z;
-                    auto z1pv = PrecomputedDirectionValue(uValues[i], z0Fac * zValues[ii],
-                        uSamples[ii]->AllowProxy);
+                    auto z1pv = PrecomputedDirectionValue(uValues[i], z0Fac * zValues[ii]);
                     directions[i].ProvidePrecomputeValue(z1pv);
                     shouldCompute[i] = directions[i].CanPrecomputeSample();
                     ii++;

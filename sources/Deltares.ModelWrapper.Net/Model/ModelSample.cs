@@ -67,7 +67,6 @@ public class ModelSample
         this.Z = sample.Z;
         this.ZDeviation = sample.ZDeviation;
         this.Weight = sample.Weight;
-        this.AllowProxy = sample.AllowProxy;
         this.UsedProxy = sample.UsedProxy;
     }
 
@@ -91,7 +90,6 @@ public class ModelSample
         sample.Z = Z;
         sample.ZDeviation = ZDeviation;
         sample.Weight = Weight;
-        sample.AllowProxy = AllowProxy;
         sample.UsedProxy = UsedProxy;
         sample.Tag = tagRepository?.RegisterTag(Tag) ?? 0;
     }
@@ -116,8 +114,6 @@ public class ModelSample
     public double ZDeviation { get; set; }
 
     public double Weight { get; set; }
-
-    public bool AllowProxy { get; set; }
 
     public bool UsedProxy { get; set; }
 
@@ -152,7 +148,6 @@ public class ModelSample
             Z = this.Z,
             ZDeviation = this.ZDeviation,
             Weight = this.Weight,
-            AllowProxy = this.AllowProxy,
             UsedProxy = this.UsedProxy,
             Tag = this.Tag,
             OutputValues = new double[this.OutputValues.Length],
@@ -172,7 +167,6 @@ public struct ModelSampleStruct
     public int IterationIndex;
     public int threadId;
     public double Weight;
-    [MarshalAs(UnmanagedType.I1)] public bool AllowProxy;
     [MarshalAs(UnmanagedType.I1)] public bool UsedProxy;
     public double Beta;
     public double Z;

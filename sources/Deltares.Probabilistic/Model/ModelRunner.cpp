@@ -79,7 +79,6 @@ namespace Deltares::Models
         // create a sample with values in x-space
         ModelSample xSample = ModelSample(xValues);
 
-        xSample.AllowProxy = sample.AllowProxy && this->isProxyAllowed();
         xSample.IterationIndex = sample.IterationIndex;
         xSample.threadId = sample.threadId;
         xSample.Weight = sample.Weight;
@@ -199,7 +198,6 @@ namespace Deltares::Models
         for (size_t i = 0; i < xSamples.size(); i++)
         {
             samples[i]->Z = xSamples[i]->Z;
-            samples[i]->AllowProxy = xSamples[i]->AllowProxy;
             zValues[i] = xSamples[i]->Z;
         }
 

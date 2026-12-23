@@ -36,7 +36,6 @@ namespace Deltares::Models
             int IterationIndex;
             int threadId;
             double Weight;
-            bool AllowProxy;
             bool UsedProxy;
             double Beta;
             double Z;

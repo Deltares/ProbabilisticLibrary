@@ -72,6 +72,11 @@ namespace Deltares::Proxies
             this->uConverter = converter;
         }
 
+        void setEnabled(bool enabled)
+        {
+            this->enabled = enabled;
+        }
+
         /**
          * \brief Initializes the proxy for running
          */
@@ -127,6 +132,7 @@ namespace Deltares::Proxies
 
         std::shared_ptr<Models::ZModel> model = nullptr;
 
+        bool enabled = true;
         std::unique_ptr<ProxyMethod> proxyMethod = nullptr;
         mutable std::mutex mostUncertainSampleMutex;
         std::optional<Models::ModelSample> mostUncertainSample;

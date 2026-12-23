@@ -34,7 +34,7 @@ namespace Deltares::Reliability
         }
         else
         {
-            auto result = PrecomputedDirectionValue(std::nan(""), std::nan(""), false);
+            auto result = PrecomputedDirectionValue(std::nan(""), std::nan(""));
             return { false, result};
         }
 

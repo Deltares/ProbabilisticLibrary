@@ -35,6 +35,7 @@ namespace Deltares::Proxies
     void ProxyModelRunner::setAllowProxy(const bool allowProxy)
     {
         this->allowProxy = allowProxy;
+        proxyModel->setEnabled(allowProxy);
     }
 }
 
