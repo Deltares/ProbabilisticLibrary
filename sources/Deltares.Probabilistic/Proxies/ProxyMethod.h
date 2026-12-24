@@ -21,6 +21,7 @@
 //
 #pragma once
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "ProxyCoefficients.h"
@@ -44,10 +45,21 @@ namespace Deltares::Proxies
         virtual void invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients);
 
         /**
+         * \brief Gets the names of the coefficients for the proxy method
+         * \param stochastNames Names of the varying stochasts aligned with sample values
+         * \return Names of the coefficients for the proxy method
+         */
+        virtual std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames)
+        {
+            return {};
+        }
+
+        /**
          * \brief Trains the proxy method
          * \param trainingSamples Samples which are used for training
+         * \param stochastNames Names of the varying stochasts aligned with sample values
          */
-        virtual ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples);
+        virtual ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames);
 
         /**
          * \brief Gets a training sample for refinement if available.
@@ -88,9 +100,11 @@ namespace Deltares::Proxies
          * \brief Trains the proxy method for one particular output value
          * \param trainingSamples Samples which are used for training
          * \param proxyValues Values to be proxied
+         * \param stochastNames Names of the varying stochasts aligned with sample values
          */
         virtual ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-            const std::vector<double>& proxyValues) = 0;
+            const std::vector<double>& proxyValues,
+            const std::vector<std::string>& stochastNames) = 0;
 
         /**
          * \brief Gets the output value for one particular output value calculated by the proxy

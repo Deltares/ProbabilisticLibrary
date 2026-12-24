@@ -38,7 +38,7 @@ namespace
 
 namespace Deltares::Proxies
 {
-    ProxyCoefficients LinearGridProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples)
+    ProxyCoefficients LinearGridProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
     {
         if (trainingSamples.empty())
         {
@@ -246,7 +246,8 @@ namespace Deltares::Proxies
     }
 
     ProxyCoefficient LinearGridProxyMethod::trainValue(const std::vector<Models::ModelSample*>&,
-        const std::vector<double>&)
+        const std::vector<double>&,
+        const std::vector<std::string>&)
     {
         return {};
     }
@@ -254,5 +255,19 @@ namespace Deltares::Proxies
     double LinearGridProxyMethod::invokeValue(const std::vector<double>&, const ProxyCoefficient&)
     {
         return std::nan("");
+    }
+
+    std::vector<std::string> LinearGridProxyMethod::getCoefficientNames(const std::vector<std::string>& stochastNames)
+    {
+        std::vector<std::string> names;
+        names.reserve(stochastNames.size());
+
+        for (size_t i = 0; i < stochastNames.size(); ++i)
+        {
+            const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
+            names.push_back("grid_axis(" + baseName + ")");
+        }
+
+        return names;
     }
 }

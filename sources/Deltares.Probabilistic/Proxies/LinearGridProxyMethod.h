@@ -31,7 +31,9 @@ namespace Deltares::Proxies
     class LinearGridProxyMethod final : public ProxyMethod
     {
     public:
-        ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples) override;
+        std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames) override;
+        ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples,
+            const std::vector<std::string>& stochastNames) override;
         void invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients) override;
 
         bool canUpdate() override
@@ -39,10 +41,10 @@ namespace Deltares::Proxies
             return false;
         }
 
-
     protected:
         ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-            const std::vector<double>& proxyValues) override;
+            const std::vector<double>& proxyValues,
+            const std::vector<std::string>& stochastNames) override;
 
         double invokeValue(const std::vector<double>& inputValues, const ProxyCoefficient& proxyCoefficient) override;
 

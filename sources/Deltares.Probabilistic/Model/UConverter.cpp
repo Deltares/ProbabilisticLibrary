@@ -234,6 +234,21 @@ namespace Deltares::Models
         return varyingValues;
     }
 
+    std::vector<std::string> UConverter::getVaryingStochastNames()
+    {
+        std::vector<std::string> varyingStochastNames;
+
+        for (size_t i = 0; i < this->stochasts.size(); i++)
+        {
+            if (varyingStochastIndex[i] >= 0)
+            {
+                varyingStochastNames.push_back(this->stochasts[i]->definition->getIndexedStochastName(this->stochasts[i]->index));
+            }
+        }
+
+        return varyingStochastNames;
+    }
+
     bool UConverter::isFullyCorrelated(const int index, std::vector<int> varyingIndices)
     {
         return correlationMatrix->IsFullyCorrelated(index, varyingIndices);

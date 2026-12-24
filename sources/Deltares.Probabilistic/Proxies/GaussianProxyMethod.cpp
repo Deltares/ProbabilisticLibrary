@@ -88,7 +88,7 @@ namespace Deltares::Proxies
         return std::nan("");
     }
 
-    ProxyCoefficients GaussianProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples)
+    ProxyCoefficients GaussianProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
     {
         if (trainingSamples.empty())
         {
@@ -112,12 +112,14 @@ namespace Deltares::Proxies
         outputRegressions.clear();
         outputClassifiers.resize(outputCount);
         outputRegressions.resize(outputCount);
+
         for (size_t outputIndex = 0; outputIndex < outputCount; ++outputIndex)
         {
             trainResponse(trainingSamples, [outputIndex](const Models::ModelSample& sample) { return sample.OutputValues[outputIndex]; },
                 outputClassifiers[outputIndex], outputRegressions[outputIndex]);
         }
         trainResponse(trainingSamples, [](const Models::ModelSample& sample) { return sample.Z; }, zClassifier, zRegression);
+        //proxyCoefficients.names = getCoefficientNames(stochastNames);
         return {};
     }
 
@@ -145,6 +147,22 @@ namespace Deltares::Proxies
         {
             sample.ZDeviation = std::nan("");
         }
+    }
+
+    std::vector<std::string> GaussianProxyMethod::getCoefficientNames(const std::vector<std::string>& stochastNames)
+    {
+        std::vector<std::string> names;
+        names.reserve(2 + stochastNames.size());
+        names.push_back("gp_signal_variance");
+        names.push_back("gp_noise_variance");
+
+        for (size_t i = 0; i < stochastNames.size(); ++i)
+        {
+            const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
+            names.push_back("gp_length_scale(" + baseName + ")");
+        }
+
+        return names;
     }
 
 }

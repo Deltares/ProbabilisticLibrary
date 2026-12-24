@@ -34,14 +34,16 @@ namespace Deltares::Proxies
      */
     class LinearProxyMethod : public ProxyMethod
     {
+    public:
+        std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames) override;
+
     protected:
         /**
          * \brief Trains the proxy method for one particular output value
          * \param trainingSamples Samples which are used for training
          * \param proxyValues Values to be proxied
          */
-        ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-                                    const std::vector<double>& proxyValues) override;
+        ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues, const std::vector<std::string>& stochastNames) override;
 
         /**
          * \brief Gets the output value for one particular output value calculated by the proxy

@@ -26,8 +26,24 @@
 
 namespace Deltares::Proxies
 {
+    std::vector<std::string> FirstOrderLinearProxyMethod::getCoefficientNames(const std::vector<std::string>& stochastNames)
+    {
+        std::vector<std::string> names;
+        names.reserve(1 + stochastNames.size());
+        names.push_back("constant");
+
+        for (size_t i = 0; i < stochastNames.size(); ++i)
+        {
+            const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
+            names.push_back("linear(" + baseName + ")");
+        }
+
+        return names;
+    }
+
     ProxyCoefficient FirstOrderLinearProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-        const std::vector<double>& proxyValues)
+        const std::vector<double>& proxyValues,
+        const std::vector<std::string>& stochastNames)
     {
         Numeric::Vector1D results(trainingSamples.size());
         Numeric::Vector1D weights(trainingSamples.size());

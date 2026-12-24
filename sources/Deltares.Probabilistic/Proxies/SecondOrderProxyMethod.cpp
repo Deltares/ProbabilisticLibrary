@@ -27,7 +27,39 @@
 
 namespace Deltares::Proxies
 {
-    ProxyCoefficients SecondOrderProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples)
+    std::vector<std::string> SecondOrderProxyMethod::getCoefficientNames(const std::vector<std::string>& stochastNames)
+    {
+        std::vector<std::string> names;
+        const size_t n = stochastNames.size();
+        names.reserve(1 + 2 * n + (n * n - n) / 2);
+        names.push_back("constant");
+
+        for (size_t j = 0; j < n; ++j)
+        {
+            const std::string baseName = stochastNames[j].empty() ? "x" + std::to_string(j + 1) : stochastNames[j];
+            names.push_back("linear(" + baseName + ")");
+        }
+
+        for (size_t j = 0; j < n; ++j)
+        {
+            const std::string baseName = stochastNames[j].empty() ? "x" + std::to_string(j + 1) : stochastNames[j];
+            names.push_back("quadratic(" + baseName + ")");
+        }
+
+        for (size_t j = 0; j < n; ++j)
+        {
+            const std::string nameJ = stochastNames[j].empty() ? "x" + std::to_string(j + 1) : stochastNames[j];
+            for (size_t k = 0; k < j; ++k)
+            {
+                const std::string nameK = stochastNames[k].empty() ? "x" + std::to_string(k + 1) : stochastNames[k];
+                names.push_back("cross(" + nameJ + "," + nameK + ")");
+            }
+        }
+
+        return names;
+    }
+
+    ProxyCoefficients SecondOrderProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
     {
         if (trainingSamples.empty() || !trainingSamples.front())
         {
@@ -46,11 +78,12 @@ namespace Deltares::Proxies
                 throw Reliability::ProbabilisticLibraryException("Second-order proxy training samples have inconsistent dimensions.");
             }
         }
-        return ProxyMethod::train(trainingSamples);
+        return ProxyMethod::train(trainingSamples, stochastNames);
     }
 
     ProxyCoefficient SecondOrderProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-        const std::vector<double>& proxyValues)
+        const std::vector<double>& proxyValues,
+        const std::vector<std::string>&)
     {
         const size_t sampleCount = trainingSamples.size();
         const size_t inputCount = trainingSamples.front()->Values.size();

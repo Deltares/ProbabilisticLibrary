@@ -26,8 +26,34 @@
 
 namespace Deltares::Proxies
 {
-    ProxyCoefficient PiecewiseLinearProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-        const std::vector<double>& proxyValues)
+    std::vector<std::string> PiecewiseLinearProxyMethod::getCoefficientNames(const std::vector<std::string>& stochastNames)
+    {
+        std::vector<std::string> names;
+        names.reserve(1 + 3 * stochastNames.size());
+        names.push_back("constant");
+
+        for (size_t i = 0; i < stochastNames.size(); ++i)
+        {
+            const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
+            names.push_back("slope_high(" + baseName + ")");
+        }
+
+        for (size_t i = 0; i < stochastNames.size(); ++i)
+        {
+            const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
+            names.push_back("slope_low(" + baseName + ")");
+        }
+
+        for (size_t i = 0; i < stochastNames.size(); ++i)
+        {
+            const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
+            names.push_back("threshold(" + baseName + ")");
+        }
+
+        return names;
+    }
+
+    ProxyCoefficient PiecewiseLinearProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues, const std::vector<std::string>& stochastNames)
     {
         const size_t sampleCount = trainingSamples.size();
         const size_t inputCount = trainingSamples.front()->Values.size();

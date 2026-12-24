@@ -75,6 +75,7 @@ namespace Deltares::Models
         int getVaryingStochastCount();
         bool isVaryingStochast(int index);
         std::vector<double> getVaryingValues(std::vector<double> values);
+        std::vector<std::string> getVaryingStochastNames();
         std::shared_ptr<StochastPoint> GetStochastPoint(Sample& sample, double beta);
         std::shared_ptr<StochastPoint> GetStochastPoint(double beta, std::vector<double> alphas);
         Sample getSampleFromStochastPoint(std::shared_ptr<Models::StochastPoint> stochastPoint);

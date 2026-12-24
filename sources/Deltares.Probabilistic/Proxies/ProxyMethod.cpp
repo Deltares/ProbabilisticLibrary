@@ -52,18 +52,17 @@ namespace Deltares::Proxies
         }
     }
 
-    ProxyCoefficients ProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples)
+    ProxyCoefficients ProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
     {
         ProxyCoefficients proxyCoefficients;
 
         for (size_t index = 0; index < trainingSamples[0]->OutputValues.size(); index++)
         {
-            std::vector<double> proxyValues = Models::ModelSample::select(
-                trainingSamples, [index](Models::ModelSample* p) { return p->OutputValues[index]; });
+            std::vector<double> proxyValues = Models::ModelSample::select(trainingSamples, [index](Models::ModelSample* p) { return p->OutputValues[index]; });
 
-            if (std::ranges::all_of(proxyValues, [](double x) {return Numeric::NumericSupport::isValidValue(x); }))
+            if (std::ranges::all_of(proxyValues, [](double x) { return Numeric::NumericSupport::isValidValue(x); }))
             {
-                proxyCoefficients.coefficients.push_back(trainValue(trainingSamples, proxyValues));
+                proxyCoefficients.coefficients.push_back(trainValue(trainingSamples, proxyValues, stochastNames));
             }
             else
             {
@@ -71,17 +70,18 @@ namespace Deltares::Proxies
             }
         }
 
-        std::vector<double> zValues = Models::ModelSample::select(
-            trainingSamples, [](Models::ModelSample* p) { return p->Z; });
+        std::vector<double> zValues = Models::ModelSample::select(trainingSamples, [](Models::ModelSample* p) { return p->Z; });
 
-        if (std::ranges::all_of(zValues, [](double x) {return Numeric::NumericSupport::isValidValue(x); }))
+        if (std::ranges::all_of(zValues, [](double x) { return Numeric::NumericSupport::isValidValue(x); }))
         {
-            proxyCoefficients.zCoefficients = trainValue(trainingSamples, zValues);
+            proxyCoefficients.zCoefficients = trainValue(trainingSamples, zValues, stochastNames);
         }
         else
         {
-            proxyCoefficients.zCoefficients= ProxyCoefficient();
+            proxyCoefficients.zCoefficients = ProxyCoefficient();
         }
+
+        proxyCoefficients.names = getCoefficientNames(stochastNames);
 
         return proxyCoefficients;
     }

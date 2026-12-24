@@ -66,6 +66,8 @@ namespace Deltares::Proxies
             varyingTrainingSamples.push_back(std::move(varyingSample));
         }
 
+        std::vector<std::string> names = uConverter->getVaryingStochastNames();
+
         std::vector<Models::ModelSample*> samplesForTraining;
         samplesForTraining.reserve(varyingTrainingSamples.size());
         for (Models::ModelSample& trainingSample : varyingTrainingSamples)
@@ -73,7 +75,7 @@ namespace Deltares::Proxies
             samplesForTraining.push_back(&trainingSample);
         }
 
-        proxyCoefficients = proxyMethod->train(samplesForTraining);
+        proxyCoefficients = proxyMethod->train(samplesForTraining, names);
     }
 
     void ProxyModel::initializeTrainingSamples()

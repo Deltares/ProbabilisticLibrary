@@ -27,9 +27,13 @@ namespace Deltares::Proxies
 {
     class FirstOrderLinearProxyMethod final : public ProxyMethod
     {
+    public:
+        std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames) override;
+
     protected:
         ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-            const std::vector<double>& proxyValues) override;
+            const std::vector<double>& proxyValues,
+            const std::vector<std::string>& stochastNames) override;
 
         double invokeValue(const std::vector<double>& inputValues, const ProxyCoefficient& proxyCoefficient) override;
     };
