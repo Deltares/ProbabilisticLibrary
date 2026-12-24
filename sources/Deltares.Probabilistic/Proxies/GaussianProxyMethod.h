@@ -38,6 +38,17 @@ namespace Deltares::Proxies
 
         void invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients) override;
 
+        bool updateFinal() override
+        {
+            return false;
+        }
+
+        double getLearnValue(const Models::ModelSample& sample) override
+        {
+            return std::abs(sample.Z / sample.ZDeviation);
+        }
+
+
     protected:
         ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>&, const std::vector<double>&) override
         {

@@ -24,8 +24,6 @@
 #include "ReliabilityProject.h"
 #include "ProxyModelProject.h"
 
-#include <functional>
-
 namespace Deltares::Reliability
 {
     /**
@@ -37,34 +35,18 @@ namespace Deltares::Reliability
         std::shared_ptr<ReliabilityProject> reliabilityProject = std::make_shared<ReliabilityProject>();
 
         /** Results of the most recent run, in iteration order. */
-        std::vector<std::shared_ptr<DesignPoint>> designPoints;
         std::shared_ptr<DesignPoint> designPoint = nullptr;
 
         /** Run at most proxySettings->NumberOfRuns reliability calculations. */
         void run() override;
-        void runWithExternalProxy();
 
         void stop() override
         {
             reliabilityProject->stop();
         }
 
-        std::function<void()> buildProxy;
-        std::function<void()> checkDesignPoint;
-        std::function<void()> processDesignPoint;
-        std::function<void()> checkUpdate;
-        std::function<void()> updateProxy;
-        std::function<void()> setUncertaintyOffset;
-        std::shared_ptr<DesignPoint> initialDesignPoint;
         std::shared_ptr<DesignPoint> lowDesignPoint;
         std::shared_ptr<DesignPoint> highDesignPoint;
-        int iteration = 0;
-        bool updateRequired = false;
-        bool callbackFailed = false;
         double uncertaintyOffset = 0;
-
-    private:
-        void invokeProxyCallback(const std::function<void()>& callback);
-        void calculateExternalDesignPoint();
     };
 }

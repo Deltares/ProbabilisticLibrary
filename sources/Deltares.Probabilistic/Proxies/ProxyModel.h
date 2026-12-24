@@ -22,8 +22,6 @@
 #pragma once
 
 #include <memory>
-#include <mutex>
-#include <optional>
 #include <vector>
 
 #include "../Model/ModelSample.h"
@@ -72,11 +70,6 @@ namespace Deltares::Proxies
             this->uConverter = converter;
         }
 
-        void setEnabled(bool enabled)
-        {
-            this->enabled = enabled;
-        }
-
         /**
          * \brief Initializes the proxy for running
          */
@@ -96,13 +89,33 @@ namespace Deltares::Proxies
             return proxyMethod->canUpdate();
         }
 
-        void resetMostUncertainSample();
-        std::optional<Models::ModelSample> getMostUncertainSample() const;
-
         /**
          * \brief Gets the underlying model
          */
         std::shared_ptr<ZModel> getZModel() { return model; }
+
+        /**
+         * \brief Indicates whether a sample has been trained already
+         * \param sample the sample
+         * \return Indication
+         */
+        bool hasTrained(const Models::ModelSample& sample) const;
+
+        /**
+         * \brief Indicates whether the final result should be added for new training samples
+         * \returns Indication whether the proxy has been updated
+         */
+        bool updateFinal() const
+        {
+            return proxyMethod->updateFinal();
+        }
+
+        /**
+         * \brief Adds the new training samples to the list of training samples
+         * \return Indication whether at least one sample has been added
+         * \remark The new training samples are cleared after this call
+         */
+        bool pushNewTrainingSamples();
 
         /**
          * \brief List of training samples
@@ -132,10 +145,7 @@ namespace Deltares::Proxies
 
         std::shared_ptr<Models::ZModel> model = nullptr;
 
-        bool enabled = true;
         std::unique_ptr<ProxyMethod> proxyMethod = nullptr;
-        mutable std::mutex mostUncertainSampleMutex;
-        std::optional<Models::ModelSample> mostUncertainSample;
 
         std::vector<double> getVaryingValues(const std::vector<double>& values) const;
         std::unique_ptr<ProxyTrainer> getProxyTrainer() const;
@@ -154,6 +164,10 @@ namespace Deltares::Proxies
          * \brief Creates the proxy method selected by the settings
          */
         std::unique_ptr<ProxyMethod> createProxyMethod() const;
+
+        std::vector<Models::ModelSample> newTrainingSamples;
+        double learn = 0.0;
+
     };
 }
 

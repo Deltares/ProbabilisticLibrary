@@ -83,7 +83,7 @@ namespace Deltares::Models
         xSample.threadId = sample.threadId;
         xSample.Weight = sample.Weight;
         xSample.Beta = sample.getBeta();
-        xSample.OutputValues.resize(this->getOutputParametersSize());
+        //xSample.OutputValues.resize(this->getOutputParametersSize());
 
         return xSample;
     }

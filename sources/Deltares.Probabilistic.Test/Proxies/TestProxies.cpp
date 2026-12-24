@@ -220,39 +220,39 @@ namespace Deltares::Probabilistic::Test
 
     void TestProxies::testLinearModel() const
     {
-        std::shared_ptr<Proxies::ProxyModelRunner> modelRunner = ProjectBuilder::BuildLinearProxyProject(2);
+        std::shared_ptr<Proxies::ProxyModelRunner> proxyModelRunner = ProjectBuilder::BuildLinearProxyProject(2);
+        std::shared_ptr<Models::ModelRunner> modelRunner = ProjectBuilder::BuildLinearProject(2);
 
         Models::Sample sample = Models::Sample(std::vector<double> {1.0, 0.5});
 
-        modelRunner->ProxySettings->InitializationType = Proxies::ProxyInitializationType::Single;
-        modelRunner->ProxySettings->MethodType = Proxies::ProxyMethodType::FirstOrder;
+        proxyModelRunner->ProxySettings->InitializationType = Proxies::ProxyInitializationType::Single;
+        proxyModelRunner->ProxySettings->MethodType = Proxies::ProxyMethodType::FirstOrder;
 
-        testProxy(modelRunner, sample);
+        testProxy(proxyModelRunner, modelRunner, sample);
     }
 
     void TestProxies::testLinearOutputOnlyModel() const
     {
-        std::shared_ptr<Proxies::ProxyModelRunner> modelRunner = ProjectBuilder::BuildLinearOutputOnlyProxyProject();
+        std::shared_ptr<Proxies::ProxyModelRunner> proxyModelRunner = ProjectBuilder::BuildLinearOutputOnlyProxyProject();
+        std::shared_ptr<Models::ModelRunner> modelRunner = ProjectBuilder::BuildLinearOutputOnlyProject();
 
         Models::Sample sample = Models::Sample(std::vector<double> {1.0, 0.5});
 
-        modelRunner->ProxySettings->InitializationType = Proxies::ProxyInitializationType::Single;
-        modelRunner->ProxySettings->MethodType = Proxies::ProxyMethodType::FirstOrder;
+        proxyModelRunner->ProxySettings->InitializationType = Proxies::ProxyInitializationType::Single;
+        proxyModelRunner->ProxySettings->MethodType = Proxies::ProxyMethodType::FirstOrder;
 
-        testProxy(modelRunner, sample);
+        testProxy(proxyModelRunner, modelRunner, sample);
     }
 
-    void TestProxies::testProxy(std::shared_ptr<Proxies::ProxyModelRunner> modelRunner, Models::Sample& sample) const
+    void TestProxies::testProxy(std::shared_ptr<Proxies::ProxyModelRunner> proxyModelRunner, std::shared_ptr<Models::ModelRunner> modelRunner, Models::Sample& sample) const
     {
-        modelRunner->setAllowProxy(false);
+        modelRunner->initializeForRun();
 
         Models::Evaluation eval1 = modelRunner->getEvaluation(sample);
 
-        modelRunner->setAllowProxy(true);
+        proxyModelRunner->initializeForRun();
 
-        modelRunner->initializeForRun();
-
-        Models::Evaluation eval2 = modelRunner->getEvaluation(sample);
+        Models::Evaluation eval2 = proxyModelRunner->getEvaluation(sample);
 
         EXPECT_FALSE(eval1.UsedProxy);
         EXPECT_TRUE(eval2.UsedProxy);
@@ -489,62 +489,15 @@ namespace Deltares::Probabilistic::Test
 
         auto originalModel = project->model;
         auto originalConverter = originalModel->zValueConverter;
-        wrapper.zTolerance = 0;
         wrapper.run();
 
         ASSERT_FALSE(wrapper.converged);
         ASSERT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 2);
-        ASSERT_EQ(wrapper.designPoints.size(), 3u);
-        EXPECT_EQ(wrapper.designPoints[0], wrapper.designPoint->ContributingDesignPoints[0]);
-        EXPECT_EQ(wrapper.designPoints[1], wrapper.designPoint->ContributingDesignPoints[1]);
-        EXPECT_EQ(wrapper.designPoints[2], wrapper.designPoint);
         ASSERT_EQ(calls.size(), 5u);
         EXPECT_EQ(wrapper.modelRuns, 5);
         EXPECT_EQ(project->designPoint, wrapper.designPoint);
         EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 2u);
         EXPECT_NEAR(wrapper.designPoint->Beta, 2.41, 0.01);
-    }
-
-    TEST(GaussianProxyModelTest, TracksSampleWithHighestPredictionUncertainty)
-    {
-        auto stochasts = std::vector<std::shared_ptr<Statistics::Stochast>>{ProjectBuilder::getNormalStochast()};
-        auto correlation = std::make_shared<Statistics::CorrelationMatrix>(true);
-        correlation->Init(stochasts);
-        auto converter = std::make_shared<Models::UConverter>(stochasts, correlation);
-        converter->initializeForRun();
-
-        Proxies::ProxyModel proxy(std::make_shared<Models::ZModel>());
-        proxy.setConverter(converter);
-        for (double uValue : {-2.0, 0.0, 2.0})
-        {
-            Models::Sample uSample(std::vector<double>{uValue});
-            proxy.trainingSamples.emplace_back(converter->getXValues(uSample));
-            proxy.trainingSamples.back().Z = uValue;
-        }
-        proxy.settings->MethodType = Proxies::ProxyMethodType::GPR;
-        proxy.initializeForRun();
-
-        double highestDeviation = -1.0;
-        double expectedValue = 0.0;
-        for (double uValue : {-1.5, 0.25, 1.5})
-        {
-            Models::Sample uSample(std::vector<double>{uValue});
-            Models::ModelSample sample(converter->getXValues(uSample));
-            proxy.invoke(sample);
-            ASSERT_TRUE(std::isfinite(sample.ZDeviation));
-            if (sample.ZDeviation > highestDeviation)
-            {
-                highestDeviation = sample.ZDeviation;
-                expectedValue = sample.Values[0];
-            }
-        }
-
-        const auto mostUncertainSample = proxy.getMostUncertainSample();
-        ASSERT_TRUE(mostUncertainSample.has_value());
-        EXPECT_DOUBLE_EQ(mostUncertainSample->Values[0], expectedValue);
-
-        proxy.resetMostUncertainSample();
-        EXPECT_FALSE(proxy.getMostUncertainSample().has_value());
     }
 
     TEST(ProxyReliabilityProjectTest, UsesGaussianProxyModelForGprSettings)
@@ -560,7 +513,6 @@ namespace Deltares::Probabilistic::Test
         });
         wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::GPR;
         wrapper.proxySettings->NumberOfRuns = 1;
-        wrapper.zTolerance = 0;
 
         wrapper.run();
 
@@ -650,7 +602,6 @@ namespace Deltares::Probabilistic::Test
         });
         wrapper.proxySettings->MethodType = Proxies::ProxyMethodType::SecondOrder;
         wrapper.proxySettings->NumberOfRuns = 1;
-        wrapper.zTolerance = 0;
         wrapper.run();
         EXPECT_FALSE(wrapper.converged);
         EXPECT_EQ(wrapper.designPoint->ContributingDesignPoints.size(), 0);

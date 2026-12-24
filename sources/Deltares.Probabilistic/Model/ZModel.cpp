@@ -221,6 +221,8 @@ namespace Deltares::Models
 
         if (!alreadyExecuted)
         {
+            sample.OutputValues.resize(this->outputParameters.size());
+
             if (measureCalculationTime && isRepositoryAllowed)
             {
 
@@ -297,6 +299,7 @@ namespace Deltares::Models
 
             if (!alreadyExecuted)
             {
+                sample->OutputValues.resize(this->outputParameters.size());
                 executeSamples.push_back(sample);
             }
         }

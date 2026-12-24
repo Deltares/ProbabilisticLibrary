@@ -111,16 +111,18 @@ namespace Deltares::Models
         Tag = sampleStruct->Tag;
     }
 
-    bool ModelSample::hasSameValues(const ModelSample& other) const
+    bool ModelSample::hasSameValues(const ModelSample& other, const double tolerance) const
     {
         if (this->Values.size() != other.Values.size())
         {
             return false;
         }
 
-        for (int i = 0; i < this->Values.size(); i++)
+        const double absoluteTolerance = std::abs(tolerance);
+
+        for (size_t i = 0; i < this->Values.size(); i++)
         {
-            if (this->Values[i] != other.Values[i])
+            if (std::abs(this->Values[i] - other.Values[i]) > absoluteTolerance)
             {
                 return false;
             }

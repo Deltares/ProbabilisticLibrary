@@ -34,9 +34,6 @@ namespace Deltares::Reliability
 
         std::shared_ptr<Proxies::ProxySettings> proxySettings = std::make_shared<Proxies::ProxySettings>();
 
-        /** Maximum absolute true-model z-value at the proxy design point. */
-        double zTolerance = 1e-4;
-
         bool converged = false;
         int modelRuns = 0;
 

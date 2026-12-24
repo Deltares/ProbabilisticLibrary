@@ -20,6 +20,7 @@
 // All rights reserved.
 //
 #pragma once
+#include <optional>
 #include <vector>
 
 #include "ProxyCoefficients.h"
@@ -49,11 +50,37 @@ namespace Deltares::Proxies
         virtual ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples);
 
         /**
+         * \brief Gets a training sample for refinement if available.
+         * \return Empty optional when no sample is available (default behavior).
+         */
+        virtual std::optional<Models::ModelSample> getTrainingSample() const
+        {
+            return std::nullopt;
+        }
+
+        /**
          * \brief Indicates whether the proxy can be updated with new training samples
          */
         virtual bool canUpdate()
         {
             return true;
+        }
+
+        /**
+         * \brief Indicates whether the final result should be added for update
+         */
+        virtual bool updateFinal()
+        {
+            return true;
+        }
+
+        /**
+         * \brief Gets an indication how important it is that the sample should be added to the training samples
+         * \return Learn indication, where a higher value indicates a higher importance
+         */
+        virtual double getLearnValue(const Models::ModelSample& sample)
+        {
+            return std::nan("");
         }
 
     protected:

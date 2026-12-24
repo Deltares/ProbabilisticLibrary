@@ -57,12 +57,6 @@ public sealed class ProxyReliabilityProject : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    public double ZTolerance
-    {
-        get => Interface.GetValue(id, "z_tolerance");
-        set => Interface.SetValue(id, "z_tolerance", value);
-    }
-
     public ReliabilityProject ReliabilityProject
     {
         get => reliabilityProject;
@@ -71,11 +65,6 @@ public sealed class ProxyReliabilityProject : IDisposable
     public ProxySettings ProxySettings
     {
         get => proxySettings;
-    }
-
-    public DesignPoint InitialDesignPoint
-    {
-        set => Interface.SetIntValue(id, "initial_design_point", value?.GetId() ?? 0);
     }
 
     public DesignPoint DesignPoint => GetDesignPoint("design_point");

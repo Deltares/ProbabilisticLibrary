@@ -45,15 +45,10 @@ namespace Deltares::Proxies
         ~ProxyModelRunner() override = default;
 
         void initializeForRun() override;
-        void setAllowProxy(bool allowProxy);
-
-    protected:
-        bool isProxyAllowed() const override { return allowProxy; }
-
+        
     private:
         std::shared_ptr<Models::UConverter> uConverter;
         std::shared_ptr<Proxies::ProxyModel> proxyModel;
-        bool allowProxy = true;
     };
 }
 

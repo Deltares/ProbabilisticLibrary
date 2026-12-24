@@ -76,18 +76,6 @@ namespace Deltares::Proxies
         proxyCoefficients = proxyMethod->train(samplesForTraining);
     }
 
-    void ProxyModel::resetMostUncertainSample()
-    {
-        std::lock_guard lock(mostUncertainSampleMutex);
-        mostUncertainSample.reset();
-    }
-
-    std::optional<Models::ModelSample> ProxyModel::getMostUncertainSample() const
-    {
-        std::lock_guard lock(mostUncertainSampleMutex);
-        return mostUncertainSample;
-    }
-
     void ProxyModel::initializeTrainingSamples()
     {
         trainingSamples.clear();
@@ -98,7 +86,7 @@ namespace Deltares::Proxies
 
         std::vector<Models::ModelSample> initialSamples = proxyTrainer->getTrainingSet();
 
-        for (auto newSample : initialSamples)
+        for (const auto& newSample : initialSamples)
         {
             this->trainingSamples.push_back(newSample);
         }
@@ -211,13 +199,9 @@ namespace Deltares::Proxies
 
     void ProxyModel::invoke(Models::ModelSample& sample)
     {
-        if (!enabled)
-        {
-            model->invoke(sample);
-            return;
-        }
-
+        sample.OutputValues.resize(this->outputParameters.size());
         Models::ModelSample proxySample = sample.clone();
+
         proxySample.Values = getVaryingValues(sample.Values);
 
         proxyMethod->invoke(proxySample, proxyCoefficients);
@@ -227,22 +211,58 @@ namespace Deltares::Proxies
         sample.ZDeviation = proxySample.ZDeviation;
 
         this->model->zValueConverter->updateZValue(sample);
+
+        if (!std::isnan(sample.ZDeviation))
+        {
+            double newLearn = proxyMethod->getLearnValue(sample);
+            if (!std::isnan(newLearn) && newLearn > learn && !this->hasTrained(sample))
+            {
+                learn = newLearn;
+                newTrainingSamples.push_back(sample.clone());
+            }
+        }
+
         sample.UsedProxy = true;
     }
 
     void ProxyModel::invoke(const std::vector<Models::ModelSample*>& samples)
     {
-        if (!enabled)
-        {
-            model->invoke(samples);
-            return;
-        }
-
         for (const auto sample : samples)
         {
             invoke(*sample);
         }
     }
+
+    bool ProxyModel::hasTrained(const Models::ModelSample& sample) const
+    {
+        const double tolerance = 1E-4;
+
+        for (const auto& trainedSample : trainingSamples)
+        {
+            if (trainedSample.hasSameValues(sample, tolerance))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    bool ProxyModel::pushNewTrainingSamples()
+    {
+        bool hasAdded = false;
+
+        for (const auto& sample :newTrainingSamples)
+        {
+            trainingSamples.push_back(sample);
+            hasAdded = true;
+        }
+
+        newTrainingSamples.clear();
+        learn = 0.0;
+        return hasAdded;
+    }
+
 
     void ProxyModel::validate(Logging::ValidationReport& report, const std::string& subject) const
     {

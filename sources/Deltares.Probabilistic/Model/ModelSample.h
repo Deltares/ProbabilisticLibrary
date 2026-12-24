@@ -59,7 +59,7 @@ namespace Deltares::Models
 
         int Tag = 0;
 
-        bool hasSameValues(const ModelSample& other) const;
+        bool hasSameValues(const ModelSample& other, const double tolerance = 0.0) const;
 
         /**
          * \brief Resets all contents of the sample to its default values

@@ -53,45 +53,25 @@ namespace Deltares::Server
         int GetIntValue(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_) override
         {
             if (property_ == "total_model_runs") return project->modelRuns;
-            else if (property_ == "iteration") return project->iteration;
-            else if (property_ == "design_points_count") return static_cast<int>(project->designPoints.size());
             else return StoredObjectHandler::GetIntValue(project, property_);
         }
 
         void SetIntValue(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_, int value) override
         {
-            if (property_ == "reliability_project")
-            {
-                auto reliabilityProject = reliabilityProjectHandler->GetObject(value);
-                if (!reliabilityProject) throw Reliability::ProbabilisticLibraryException("Unknown reliability project.");
-                project->reliabilityProject = reliabilityProject;
-            }
-            else if (property_ == "proxy_settings")
-            {
-                auto settings = proxySettingsHandler->GetObject(value);
-                if (!settings) throw Reliability::ProbabilisticLibraryException("Unknown proxy settings.");
-                project->proxySettings = settings;
-            }
-            else if (property_ == "initial_design_point")
-            {
-                auto point = designPointHandler->GetObject(value);
-                if (value != 0 && !point) throw Reliability::ProbabilisticLibraryException("Unknown initial design point.");
-                project->initialDesignPoint = point;
-            }
-            else if (property_ == "iteration") project->iteration = value;
+            if (property_ == "reliability_project") project->reliabilityProject = reliabilityProjectHandler->GetObject(value);
+            else if (property_ == "proxy_settings") project->proxySettings = proxySettingsHandler->GetObject(value);
             else StoredObjectHandler::SetIntValue(project, property_, value);
         }
 
         double GetValue(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_) override
         {
-            if (property_ == "z_tolerance") return project->zTolerance;
-            else if (property_ == "uncertainty_offset") return project->uncertaintyOffset;
+            if (property_ == "uncertainty_offset") return project->uncertaintyOffset;
             else return StoredObjectHandler::GetValue(project, property_);
         }
 
         void SetValue(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_, double value) override
         {
-            if (property_ == "z_tolerance") project->zTolerance = value;
+            if (property_ == "uncertainty_offset") project->uncertaintyOffset = value;
             else StoredObjectHandler::SetValue(project, property_, value);
         }
 
@@ -101,34 +81,9 @@ namespace Deltares::Server
             else return StoredObjectHandler::GetBoolValue(project, property_);
         }
 
-        void SetBoolValue(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_, bool value) override
-        {
-            if (property_ == "update_required") project->updateRequired = value;
-            else if (property_ == "callback_failed") project->callbackFailed = value;
-            else StoredObjectHandler::SetBoolValue(project, property_, value);
-        }
-
-        int GetIndexedIdValue(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_, int index) override
-        {
-            if (property_ == "design_points") return designPointHandler->GetObjectId(project->designPoints.at(index));
-            else return StoredObjectHandler::GetIndexedIdValue(project, property_, index);
-        }
-
-        void SetEmptyCallBack(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& property_, Models::EmptyCallBack callback) override
-        {
-            if (property_ == "build_proxy") project->buildProxy = callback;
-            else if (property_ == "check_design_point") project->checkDesignPoint = callback;
-            else if (property_ == "process_design_point") project->processDesignPoint = callback;
-            else if (property_ == "check_update") project->checkUpdate = callback;
-            else if (property_ == "update_proxy") project->updateProxy = callback;
-            else if (property_ == "set_uncertainty_offset") project->setUncertaintyOffset = callback;
-            else StoredObjectHandler::SetEmptyCallBack(project, property_, callback);
-        }
-
         void Execute(const std::shared_ptr<Reliability::ProxyReliabilityProject>& project, const std::string& method_) override
         {
             if (method_ == "run") project->run();
-            else if (method_ == "run_with_external_proxy") project->runWithExternalProxy();
             else if (method_ == "stop") project->reliabilityProject->stop();
             else StoredObjectHandler::Execute(project, method_);
         }

@@ -57,31 +57,9 @@ namespace Deltares::Server
 
         void SetIntValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_, int value) override
         {
-            if (property_ == "run_project")
-            {
-                auto runProject = runProjectHandler->GetObject(value);
-                if (!runProject) throw Reliability::ProbabilisticLibraryException("Unknown run project.");
-                project->runProject = runProject;
-            }
-            else if (property_ == "proxy_settings")
-            {
-                auto settings = proxySettingsHandler->GetObject(value);
-                if (!settings) throw Reliability::ProbabilisticLibraryException("Unknown proxy settings.");
-                project->proxySettings = settings;
-            }
+            if (property_ == "run_project") project->runProject = runProjectHandler->GetObject(value);
+            else if (property_ == "proxy_settings") project->proxySettings = proxySettingsHandler->GetObject(value);
             else StoredObjectHandler::SetIntValue(project, property_, value);
-        }
-
-        double GetValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_) override
-        {
-            if (property_ == "z_tolerance") return project->zTolerance;
-            else return StoredObjectHandler::GetValue(project, property_);
-        }
-
-        void SetValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_, double value) override
-        {
-            if (property_ == "z_tolerance") project->zTolerance = value;
-            else StoredObjectHandler::SetValue(project, property_, value);
         }
 
         bool GetBoolValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_) override
