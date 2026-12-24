@@ -127,6 +127,7 @@ namespace Deltares::Server
 			else if (property_ == "add_full_factorial") return settings->AddFullFactorial;
 			else if (property_ == "use_noise") return settings->UseNoise;
 			else if (property_ == "calculate_uncertainty") return settings->CalculateUncertainty;
+			else if (property_ == "save_proxy_evaluations") return settings->SaveProxyEvaluations;
 			else return StoredObjectHandler::GetBoolValue(settings, property_);
 		}
 
@@ -139,6 +140,7 @@ namespace Deltares::Server
 			else if (property_ == "add_full_factorial") settings->AddFullFactorial = value;
 			else if (property_ == "use_noise") settings->UseNoise = value;
 			else if (property_ == "calculate_uncertainty") settings->CalculateUncertainty = value;
+			else if (property_ == "save_proxy_evaluations") settings->SaveProxyEvaluations = value;
 			else StoredObjectHandler::SetBoolValue(settings, property_, value);
 		}
 

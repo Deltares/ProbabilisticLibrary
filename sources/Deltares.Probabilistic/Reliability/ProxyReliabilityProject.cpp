@@ -184,7 +184,9 @@ namespace Deltares::Reliability
         proxy->setConverter(converter);
 
         // replace the model by the proxy model
+        bool saveEvaluations = reliabilityProject->settings->RunSettings->SaveEvaluations;
         reliabilityProject->model = proxy;
+        reliabilityProject->settings->RunSettings->SaveEvaluations = proxySettings->SaveProxyEvaluations;
 
         for (int iteration = 0; iteration < proxySettings->NumberOfRuns; ++iteration)
         {
@@ -195,6 +197,7 @@ namespace Deltares::Reliability
             else
             {
                 designPoint->Identifier = "Response surface iteration " + std::to_string(iteration);
+                designPoints.push_back(designPoint);
 
                 proxy->trainProxyMethod();
             }
@@ -203,18 +206,34 @@ namespace Deltares::Reliability
             reliabilityProject->run();
 
             designPoint = reliabilityProject->designPoint;
-            designPoints.push_back(designPoint);
 
             for (const auto& result : designPoint->ReliabilityResults)
             {
                 result->ProxyIteration = iteration;
             }
 
-            if (reliabilityProject->runSettings->SaveEvaluations)
+            if (saveEvaluations)
             {
-                for (const auto& trainingSample : proxy->trainingSamples)
+                if (designPoint->Evaluations.empty())
                 {
-                    designPoint->Evaluations.push_back(std::make_shared<Models::Evaluation>(trainingSample));
+                    for (const auto& trainingSample : proxy->trainingSamples)
+                    {
+                        designPoint->Evaluations.push_back(std::make_shared<Models::Evaluation>(trainingSample));
+                    }
+                }
+                else
+                {
+                    std::vector<std::shared_ptr<Models::Evaluation>> trainingEvaluations;
+                    trainingEvaluations.reserve(proxy->trainingSamples.size());
+                    for (const auto& trainingSample : proxy->trainingSamples)
+                    {
+                        trainingEvaluations.push_back(std::make_shared<Models::Evaluation>(trainingSample));
+                    }
+
+                    designPoint->Evaluations.insert(
+                        designPoint->Evaluations.begin(),
+                        trainingEvaluations.begin(),
+                        trainingEvaluations.end());
                 }
             }
 
@@ -257,5 +276,6 @@ namespace Deltares::Reliability
 
         // reset the original model
         reliabilityProject->model = model;
+        reliabilityProject->settings->RunSettings->SaveEvaluations = saveEvaluations;
     }
 }

@@ -29,7 +29,7 @@ namespace Deltares::Models
         Beta = sample.Beta;
         Iteration = sample.IterationIndex;
         Weight = sample.Weight;
-        usedProxy = sample.UsedProxy;
+        UsedProxy = sample.UsedProxy;
         InputValues = sample.Values;
         OutputValues = sample.OutputValues;
         Tag = sample.Tag;

@@ -52,7 +52,7 @@ namespace Deltares::Models
         /**
          * \brief Indicates whether the sample results were calculated by a proxy or not
          */
-        bool usedProxy = false;
+        bool UsedProxy = false;
 
         std::vector<double> InputValues;
         std::vector<double> OutputValues;

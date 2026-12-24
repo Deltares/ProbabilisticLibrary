@@ -38,6 +38,7 @@ namespace Deltares.Probabilistic.Logging
             this.Z = Interface.GetValue(id, "z");
             this.Quantile = Interface.GetValue(id, "quantile");
             this.Weight = Interface.GetValue(id, "weight");
+            this.UsedProxy = Interface.GetBoolValue(id, "used_proxy");
             this.InputValues = Interface.GetArrayValue(id, "input_values");
             this.OutputValues = Interface.GetArrayValue(id, "output_values");
             this.Tag = tagRepository.RetrieveTag(Interface.GetIntValue(id, "tag"));
@@ -50,6 +51,7 @@ namespace Deltares.Probabilistic.Logging
         public double Z { get; set; }
         public double Quantile { get; set; }
         public double Weight { get; set; }
+        public bool UsedProxy { get; set; }
         public double[] InputValues { get; private set; }
         public double[] OutputValues { get; private set; }
         public object Tag { get; set; }

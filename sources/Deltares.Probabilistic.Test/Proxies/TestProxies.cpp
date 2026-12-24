@@ -254,8 +254,8 @@ namespace Deltares::Probabilistic::Test
 
         Models::Evaluation eval2 = modelRunner->getEvaluation(sample);
 
-        EXPECT_FALSE(eval1.usedProxy);
-        EXPECT_TRUE(eval2.usedProxy);
+        EXPECT_FALSE(eval1.UsedProxy);
+        EXPECT_TRUE(eval2.UsedProxy);
 
         for (size_t i = 0; i < eval1.OutputValues.size(); i++)
         {

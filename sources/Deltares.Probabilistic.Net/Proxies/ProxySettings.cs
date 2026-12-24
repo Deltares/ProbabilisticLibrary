@@ -234,6 +234,12 @@ public class ProxySettings
         set => Interface.SetBoolValue(id, "calculate_uncertainty", value);
     }
 
+    public bool SaveProxyEvaluations
+    {
+        get => Interface.GetBoolValue(id, "save_proxy_evaluations");
+        set => Interface.SetBoolValue(id, "save_proxy_evaluations", value);
+    }
+
     public double UncertaintyBand
     {
         get => Interface.GetValue(id, "uncertainty_band");

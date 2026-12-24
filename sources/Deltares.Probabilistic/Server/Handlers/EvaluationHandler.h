@@ -35,7 +35,6 @@ namespace Deltares::Server
     class EvaluationHandler : public StoredObjectHandler<Models::Evaluation>
     {
     public:
-
         std::string GetIdentifier() override
         {
             return ModelObjectTypeConverter::ConvertToString(ModelObjectType::Evaluation);
@@ -80,6 +79,18 @@ namespace Deltares::Server
             if (property_ == "iteration") evaluation->Iteration = value;
             else if (property_ == "tag") evaluation->Tag = value;
             else StoredObjectHandler::SetIntValue(evaluation, property_, value);
+        }
+
+        bool GetBoolValue(const std::shared_ptr<Models::Evaluation>& evaluation, const std::string& property_) override
+        {
+            if (property_ == "used_proxy") return evaluation->UsedProxy;
+            else return StoredObjectHandler::GetBoolValue(evaluation, property_);
+        }
+
+        void SetBoolValue(const std::shared_ptr<Models::Evaluation>& evaluation, const std::string& property_, bool value) override
+        {
+            if (property_ == "used_proxy") evaluation->UsedProxy = value;
+            else StoredObjectHandler::SetBoolValue(evaluation, property_, value);
         }
     };
 }

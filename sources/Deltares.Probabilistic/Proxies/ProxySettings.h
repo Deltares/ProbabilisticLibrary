@@ -186,6 +186,7 @@ namespace Deltares::Proxies
         Proxies::ConvergenceFunctionType ConvergenceFunctionType = Proxies::ConvergenceFunctionType::Stable;
         bool UseNoise = false;
         bool CalculateUncertainty = false;
+        bool SaveProxyEvaluations = false;
         double UncertaintyBand = 0.05;
         int StableIterations = 1;
 
