@@ -129,6 +129,15 @@ def model_sellmeijer(k, L, d70, D):
     
     return delta_h_c
 
+# Z-function for piping according to Sellmeijer
+def z_sellmeijer(h, h_exit, m_p, k, L, d70, D):
+
+    delta_h_c = model_sellmeijer(k, L, d70, D)
+
+    Z = m_p * delta_h_c - (h - h_exit)
+
+    return Z
+
 # simple Z-function
 def linear_a_b(a, b):
     Z = 1.9 - (a+b)
