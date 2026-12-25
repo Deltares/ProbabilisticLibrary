@@ -1348,6 +1348,6 @@ class LengthEffectProject(FrozenObject):
             designPointId = interface.GetIdValue(self._id, 'design_point')
             if designPointId > 0:
                 variables = self._design_point_cross_section.get_variables()
-                self._design_point = DesignPoint(designPointId, variables, self._design_point_cross_section)
+                self._design_point = DesignPoint(designPointId, variables, [self._design_point_cross_section])
         return self._design_point
 
