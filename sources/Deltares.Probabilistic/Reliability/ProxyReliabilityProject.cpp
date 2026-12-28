@@ -33,6 +33,7 @@ namespace Deltares::Reliability
         designPoint = nullptr;
         lowDesignPoint.reset();
         highDesignPoint.reset();
+        proxyCoefficients.reset();
         modelRuns = 0;
 
         reliabilityProject->designPoint = nullptr;
@@ -154,6 +155,7 @@ namespace Deltares::Reliability
         }
 
         modelRuns = model->getModelRuns();
+        proxyCoefficients = std::make_shared<Proxies::ProxyCoefficientSet>(proxy->proxyCoefficients);
 
         // reset the original model
         reliabilityProject->model = model;

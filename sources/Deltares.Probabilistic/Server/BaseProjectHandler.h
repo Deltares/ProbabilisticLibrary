@@ -54,6 +54,7 @@ namespace Deltares::Server
         bool GetBoolValue(int id, const std::string& property_) override;
         void SetBoolValue(int id, const std::string& property_, bool value) override;
         std::string GetStringValue(int id, const std::string& property_) override;
+        std::string GetIndexedStringValue(int id, const std::string& property_, int index) override;
         void SetStringValue(int id, const std::string& property_, const std::string& value) override;
         void SetArrayValue(int id, const std::string& property_, double* values, int size) override;
         std::vector<int> GetArrayIntValue(int id, const std::string& property_) override;

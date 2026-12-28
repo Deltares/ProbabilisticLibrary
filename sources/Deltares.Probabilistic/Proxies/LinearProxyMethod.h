@@ -23,7 +23,7 @@
 #include <vector>
 
 #include "ProxyMethod.h"
-#include "ProxyCoefficients.h"
+#include "ProxyCoefficientSet.h"
 #include "../Model/ModelSample.h"
 #include "../Model/ZModel.h"
 

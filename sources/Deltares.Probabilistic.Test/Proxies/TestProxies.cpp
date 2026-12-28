@@ -378,7 +378,7 @@ namespace Deltares::Probabilistic::Test
         Models::ModelSample result(std::vector<double>{0.0, 0.0});
         proxy.invoke(result);
 
-        EXPECT_EQ(proxy.proxyCoefficients.zCoefficients.coefficients.size(), 3u);
+        EXPECT_EQ(proxy.proxyCoefficients.zCoefficients->coefficients.size(), 3u);
         EXPECT_NEAR(result.Z, 3.2, 1e-10);
         ASSERT_EQ(result.OutputValues.size(), 1u);
         EXPECT_NEAR(result.OutputValues[0], 6.4, 1e-10);
@@ -412,7 +412,7 @@ namespace Deltares::Probabilistic::Test
             double expected = 1.0 + 2.0 * 0.25 + 3.0 * 0.5;
             if (count >= 5) expected += 4.0 * 0.25 * 0.25 + 5.0 * 0.5 * 0.5;
             if (count >= 6) expected += 6.0 * 0.25 * 0.5;
-            EXPECT_EQ(coefficients.zCoefficients.coefficients.size(), count);
+            EXPECT_EQ(coefficients.zCoefficients->coefficients.size(), count);
             EXPECT_NEAR(result.Z, expected, 1e-10);
         }
     }

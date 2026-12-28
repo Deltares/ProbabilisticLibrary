@@ -116,6 +116,11 @@ namespace Deltares::Server
         return admin.GetObjectHandler(id)->GetStringValue(id, property_);
     }
 
+    std::string BaseProjectHandler::GetIndexedStringValue(int id, const std::string& property_, int index)
+    {
+        return admin.GetObjectHandler(id)->GetIndexedStringValue(id, property_, index);
+    }
+
     void BaseProjectHandler::SetStringValue(int id, const std::string& property_, const std::string& value)
     {
         admin.GetObjectHandler(id)->SetStringValue(id, property_, value);

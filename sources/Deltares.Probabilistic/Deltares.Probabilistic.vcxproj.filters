@@ -254,7 +254,7 @@
     <ClCompile Include="Proxies\LinearProxyMethod.cpp" />
     <ClCompile Include="Proxies\ProxyTrainer.cpp" />
     <ClCompile Include="Proxies\SingleProxyTrainer.cpp" />
-    <ClCompile Include="Proxies\ProxyCoefficients.cpp" />
+    <ClCompile Include="Proxies\ProxyCoefficientSet.cpp" />
     <ClCompile Include="Model\DefaultValueConverter.cpp" />
     <ClCompile Include="Proxies\ProxyCoefficient.cpp" />
     <ClCompile Include="Utils\ProbabilisticLibraryException.cpp" />
@@ -592,7 +592,7 @@
     <ClInclude Include="Proxies\LinearProxyMethod.h" />
     <ClInclude Include="Proxies\ProxyTrainer.h" />
     <ClInclude Include="Proxies\SingleProxyTrainer.h" />
-    <ClInclude Include="Proxies\ProxyCoefficients.h" />
+    <ClInclude Include="Proxies\ProxyCoefficientSet.h" />
     <ClInclude Include="Model\DefaultValueConverter.h" />
     <ClInclude Include="Proxies\ProxyCoefficient.h" />
     <ClInclude Include="Statistics\BaseCorrelation.h" />
@@ -714,6 +714,9 @@
     <ClInclude Include="Reliability\ProxyRunProject.h" />
     <ClInclude Include="Server\Handlers\ProxyRunProjectHandler.h" />
     <ClInclude Include="Proxies\LinearGridProxyTrainer.h" />
+    <ClInclude Include="Server\Handlers\ProxyCoefficientHandler.h" />
+    <ClInclude Include="Server\Handlers\ProxyCoefficientSetHandler.h" />
+    <ClInclude Include="Utils\StringSupport.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

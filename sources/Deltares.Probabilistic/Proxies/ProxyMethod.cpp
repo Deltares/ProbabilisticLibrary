@@ -25,16 +25,16 @@
 
 namespace Deltares::Proxies
 {
-    void ProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients)
+    void ProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficientSet& proxyCoefficients)
     {
         size_t outputSize = proxyCoefficients.coefficients.size();
         sample.OutputValues = std::vector<double>(outputSize);
 
         for (size_t index = 0; index < sample.OutputValues.size(); index++)
         {
-            if (proxyCoefficients.coefficients[index].valid)
+            if (proxyCoefficients.coefficients[index]->valid)
             {
-                sample.OutputValues[index] = invokeValue(sample.Values, proxyCoefficients.coefficients[index]);
+                sample.OutputValues[index] = invokeValue(sample.Values, *proxyCoefficients.coefficients[index]);
             }
             else
             {
@@ -42,9 +42,9 @@ namespace Deltares::Proxies
             }
         }
 
-        if (proxyCoefficients.zCoefficients.valid)
+        if (proxyCoefficients.zCoefficients->valid)
         {
-            sample.Z = invokeValue(sample.Values, proxyCoefficients.zCoefficients);
+            sample.Z = invokeValue(sample.Values, *proxyCoefficients.zCoefficients);
         }
         else
         {
@@ -52,9 +52,9 @@ namespace Deltares::Proxies
         }
     }
 
-    ProxyCoefficients ProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
+    ProxyCoefficientSet ProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
     {
-        ProxyCoefficients proxyCoefficients;
+        ProxyCoefficientSet proxyCoefficients;
 
         for (size_t index = 0; index < trainingSamples[0]->OutputValues.size(); index++)
         {
@@ -62,7 +62,7 @@ namespace Deltares::Proxies
 
             if (std::ranges::all_of(proxyValues, [](double x) { return Numeric::NumericSupport::isValidValue(x); }))
             {
-                proxyCoefficients.coefficients.push_back(trainValue(trainingSamples, proxyValues, stochastNames));
+                proxyCoefficients.coefficients.push_back(std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, proxyValues, stochastNames)));
             }
             else
             {
@@ -72,13 +72,13 @@ namespace Deltares::Proxies
 
         std::vector<double> zValues = Models::ModelSample::select(trainingSamples, [](Models::ModelSample* p) { return p->Z; });
 
-        if (std::ranges::all_of(zValues, [](double x) { return Numeric::NumericSupport::isValidValue(x); }))
+        if (proxyCoefficients.coefficients.empty())
         {
-            proxyCoefficients.zCoefficients = trainValue(trainingSamples, zValues, stochastNames);
+            proxyCoefficients.zCoefficients = std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, zValues, stochastNames));
         }
         else
         {
-            proxyCoefficients.zCoefficients = ProxyCoefficient();
+            proxyCoefficients.zCoefficients = nullptr;
         }
 
         proxyCoefficients.names = getCoefficientNames(stochastNames);

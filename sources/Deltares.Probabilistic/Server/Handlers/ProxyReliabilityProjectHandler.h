@@ -24,6 +24,7 @@
 #include "StoredObjectHandler.h"
 #include "ReliabilityProjectHandler.h"
 #include "ProxySettingsHandler.h"
+#include "ProxyCoefficientSetHandler.h"
 #include "../../Reliability/ProxyReliabilityProject.h"
 
 namespace Deltares::Server
@@ -33,6 +34,7 @@ namespace Deltares::Server
     public:
         ReliabilityProjectHandler* reliabilityProjectHandler = nullptr;
         ProxySettingsHandler* proxySettingsHandler = nullptr;
+        ProxyCoefficientSetHandler* proxyCoefficientSetHandler = nullptr;
         DesignPointHandler* designPointHandler = nullptr;
 
         std::string GetIdentifier() override
@@ -44,6 +46,7 @@ namespace Deltares::Server
         {
             if (property_ == "reliability_project") return reliabilityProjectHandler->GetObjectId(project->reliabilityProject);
             else if (property_ == "proxy_settings") return proxySettingsHandler->GetObjectId(project->proxySettings);
+            else if (property_ == "proxy_coefficients") return proxyCoefficientSetHandler->GetObjectId(project->proxyCoefficients);
             else if (property_ == "design_point") return designPointHandler->GetObjectId(project->designPoint);
             else if (property_ == "low_design_point") return designPointHandler->GetObjectId(project->lowDesignPoint);
             else if (property_ == "high_design_point") return designPointHandler->GetObjectId(project->highDesignPoint);
@@ -60,6 +63,7 @@ namespace Deltares::Server
         {
             if (property_ == "reliability_project") project->reliabilityProject = reliabilityProjectHandler->GetObject(value);
             else if (property_ == "proxy_settings") project->proxySettings = proxySettingsHandler->GetObject(value);
+            else if (property_ == "proxy_coefficients") project->proxyCoefficients = proxyCoefficientSetHandler->GetObject(value);
             else StoredObjectHandler::SetIntValue(project, property_, value);
         }
 

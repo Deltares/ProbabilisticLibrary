@@ -65,6 +65,7 @@ namespace Deltares::Numeric
         static double interpolate(double x, const std::vector<double>& xValues, const std::vector<double>& yValues,
             bool extrapolate = false, InterpolationType interpolationType = InterpolationType::Linear);
         static double limit(const double x, double minVal, double maxVal);
+        static double reduceSmallValueToZero(double value, double tolerance = 1E-10);
 
         /**
          * \brief Gets the full factorial combination of a number of lists

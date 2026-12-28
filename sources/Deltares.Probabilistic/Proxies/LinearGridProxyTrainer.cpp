@@ -4,7 +4,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <limits>
 
 #include "../Reliability/StochastSettingsSet.h"
 #include "../Utils/ProbabilisticLibraryException.h"

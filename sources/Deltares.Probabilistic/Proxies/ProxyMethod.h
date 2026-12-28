@@ -24,7 +24,7 @@
 #include <string>
 #include <vector>
 
-#include "ProxyCoefficients.h"
+#include "ProxyCoefficientSet.h"
 #include "../Model/ModelSample.h"
 
 namespace Deltares::Proxies
@@ -42,7 +42,7 @@ namespace Deltares::Proxies
          * \param sample Sample for which the model results will be calculated
          * \param proxyCoefficients The coefficients needed for the proxy to calculate the output values
          */
-        virtual void invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients);
+        virtual void invoke(Models::ModelSample& sample, ProxyCoefficientSet& proxyCoefficients);
 
         /**
          * \brief Gets the names of the coefficients for the proxy method
@@ -59,7 +59,7 @@ namespace Deltares::Proxies
          * \param trainingSamples Samples which are used for training
          * \param stochastNames Names of the varying stochasts aligned with sample values
          */
-        virtual ProxyCoefficients train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames);
+        virtual ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames);
 
         /**
          * \brief Gets a training sample for refinement if available.

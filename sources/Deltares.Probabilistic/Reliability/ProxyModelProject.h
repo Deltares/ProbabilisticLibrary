@@ -24,6 +24,12 @@
 #include <memory>
 
 #include "../Proxies/ProxySettings.h"
+#include "../Proxies/ProxyCoefficientSet.h"
+
+namespace Deltares::Proxies
+{
+    class ProxyCoefficients;
+}
 
 namespace Deltares::Reliability
 {
@@ -33,6 +39,7 @@ namespace Deltares::Reliability
         virtual ~ProxyModelProject() = default;
 
         std::shared_ptr<Proxies::ProxySettings> proxySettings = std::make_shared<Proxies::ProxySettings>();
+        std::shared_ptr<Proxies::ProxyCoefficientSet> proxyCoefficients;
 
         bool converged = false;
         int modelRuns = 0;

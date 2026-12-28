@@ -768,6 +768,18 @@ namespace Deltares::Numeric
         }
     }
 
+    double NumericSupport::reduceSmallValueToZero(double value, double tolerance)
+    {
+        if (std::abs(value) < tolerance)
+        {
+            return 0.0;
+        }
+        else
+        {
+            return value;
+        }
+    }
+
     std::vector<double> NumericSupport::LinearSpaced(const int length, const double start, const double stop)
     {
         if (length < 0)

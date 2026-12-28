@@ -201,6 +201,8 @@
     <ClInclude Include="Server\Handlers\OptimizationResultHandler.h" />
     <ClInclude Include="Server\Handlers\OptimizationSettingsHandler.h" />
     <ClInclude Include="Server\Handlers\BaseCorrelationMatrixHandler.h" />
+    <ClInclude Include="Server\Handlers\ProxyCoefficientHandler.h" />
+    <ClInclude Include="Server\Handlers\ProxyCoefficientSetHandler.h" />
     <ClInclude Include="Server\Handlers\ProxyReliabilityProjectHandler.h" />
     <ClInclude Include="Server\Handlers\ProxyRunProjectHandler.h" />
     <ClInclude Include="Server\Handlers\ProxySettingsHandler.h" />
@@ -259,7 +261,7 @@
     <ClInclude Include="Reliability\CombinedLimitStateFunction.h" />
     <ClInclude Include="Model\ModelSample.h" />
     <ClInclude Include="Model\ModelSampleStruct.h" />
-    <ClInclude Include="Proxies\ProxyCoefficients.h" />
+    <ClInclude Include="Proxies\ProxyCoefficientSet.h" />
     <ClInclude Include="Model\Validatable.h" />
     <ClInclude Include="Proxies\ProxySettings.h" />
     <ClInclude Include="Proxies\ProxyModel.h" />
@@ -522,6 +524,7 @@
     <ClInclude Include="Model\DefaultValueConverter.h" />
     <ClInclude Include="Math\StatisticsCalculator.h" />
     <ClInclude Include="Server\Handlers\ConvergenceReportHandler.h" />
+    <ClInclude Include="Utils\StringSupport.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Optimization\BFGS.cpp" />
@@ -559,7 +562,7 @@
     <ClCompile Include="Combine\WeightedSumCombiner.cpp" />
     <ClCompile Include="Combine\HohenbichlerExcludingCombiner.cpp" />
     <ClCompile Include="Reliability\CombinedLimitStateFunction.cpp" />
-    <ClCompile Include="Proxies\ProxyCoefficients.cpp" />
+    <ClCompile Include="Proxies\ProxyCoefficientSet.cpp" />
     <ClCompile Include="Model\Validatable.cpp" />
     <ClCompile Include="Proxies\ProxySettings.cpp" />
     <ClCompile Include="Proxies\ProxyModel.cpp" />

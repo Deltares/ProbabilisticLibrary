@@ -68,6 +68,8 @@ namespace Deltares::Server
         CopulaCorrelation,
         ConvergenceReport,
         ProxySettings,
+        ProxyCoefficient,
+        ProxyCoefficientSet,
         ProxyReliabilityProject,
         ProxyRunProject,
     };

@@ -30,6 +30,7 @@ public sealed class ProxyReliabilityProject : IDisposable
     private int id;
     private readonly ReliabilityProject reliabilityProject;
     private readonly ProxySettings proxySettings;
+    private ProxyCoefficientSet proxyCoefficients;
 
     public ProxyReliabilityProject(ReliabilityProject reliabilityProject, ProxySettings proxySettings)
     {
@@ -65,6 +66,21 @@ public sealed class ProxyReliabilityProject : IDisposable
     public ProxySettings ProxySettings
     {
         get => proxySettings;
+    }
+
+    public ProxyCoefficientSet ProxyCoefficients
+    {
+        get
+        {
+            int coefficientSetId = Interface.GetIdValue(id, "proxy_coefficients");
+            proxyCoefficients = ObjectFactory.GetObject<ProxyCoefficientSet>(coefficientSetId);
+            return proxyCoefficients;
+        }
+        set
+        {
+            Interface.SetIntValue(id, "proxy_coefficients", value?.GetId() ?? 0);
+            proxyCoefficients = value;
+        }
     }
 
     public DesignPoint DesignPoint => GetDesignPoint("design_point");

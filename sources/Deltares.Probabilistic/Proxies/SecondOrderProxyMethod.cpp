@@ -24,6 +24,7 @@
 #include <cmath>
 
 #include "../Utils/ProbabilisticLibraryException.h"
+#include "../Math/NumericSupport.h"
 
 namespace Deltares::Proxies
 {
@@ -59,7 +60,7 @@ namespace Deltares::Proxies
         return names;
     }
 
-    ProxyCoefficients SecondOrderProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
+    ProxyCoefficientSet SecondOrderProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
     {
         if (trainingSamples.empty() || !trainingSamples.front())
         {
@@ -195,9 +196,11 @@ namespace Deltares::Proxies
             for (size_t j = i + 1; j < featureCount; ++j)
                 value -= xValues[i * featureCount + j] * coefficient.coefficients(j);
             coefficient.coefficients(i) = value / xValues[i * featureCount + i];
+            coefficient.coefficients(i) = Numeric::NumericSupport::reduceSmallValueToZero(coefficient.coefficients(i));
             if (!std::isfinite(coefficient.coefficients(i)))
                 throw Reliability::ProbabilisticLibraryException("Second-order proxy fit is singular or contains invalid values.");
         }
+
         return coefficient;
     }
 

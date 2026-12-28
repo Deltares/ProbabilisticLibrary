@@ -88,7 +88,7 @@ namespace Deltares::Proxies
         return std::nan("");
     }
 
-    ProxyCoefficients GaussianProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
+    ProxyCoefficientSet GaussianProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
     {
         if (trainingSamples.empty())
         {
@@ -123,7 +123,7 @@ namespace Deltares::Proxies
         return {};
     }
 
-    void GaussianProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficients& proxyCoefficients)
+    void GaussianProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficientSet& proxyCoefficients)
     {
         if (sample.OutputValues.size() != outputRegressions.size())
         {

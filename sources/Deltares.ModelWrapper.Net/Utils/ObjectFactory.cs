@@ -30,11 +30,15 @@ public static class ObjectFactory
     private static int lastId = 0;
     private static object lockObject = new object();
 
-    public static T GetObject<T>(int id)
+    public static T GetObject<T>(int id) where T : class
     {
         lock (lockObject)
         {
-            if (objects.ContainsKey(id))
+            if (id == 0)
+            {
+                return null;
+            }
+            else if (objects.ContainsKey(id))
             {
                 return (T)objects[id].Target;
             }

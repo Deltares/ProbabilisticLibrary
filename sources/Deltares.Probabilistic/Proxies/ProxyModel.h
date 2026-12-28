@@ -24,6 +24,7 @@
 #include <memory>
 #include <vector>
 
+#include "ProxyCoefficientSet.h"
 #include "../Model/ModelSample.h"
 #include "../Model/UConverter.h"
 #include "../Model/ZModel.h"
@@ -50,7 +51,7 @@ namespace Deltares::Proxies
         /**
          * \brief Coefficients for the proxy model
          */
-        ProxyCoefficients proxyCoefficients;
+        ProxyCoefficientSet proxyCoefficients;
 
         /**
          * \brief Sets the underlying model

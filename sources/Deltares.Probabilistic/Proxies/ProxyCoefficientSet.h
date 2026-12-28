@@ -19,6 +19,25 @@
 // Stichting Deltares and remain full property of Stichting Deltares at all times.
 // All rights reserved.
 //
-#include "ProxyCoefficients.h"
+#pragma once
+#include <memory>
+#include <vector>
+
+#include "../Math/Vector1D.h"
+#include "ProxyCoefficient.h"
+
+namespace Deltares::Proxies
+{
+    /**
+     * \brief Collection of proxy coefficients for a model
+     */
+    class ProxyCoefficientSet
+    {
+    public:
+        std::vector<std::string> names;
+        std::shared_ptr<ProxyCoefficient> zCoefficients;
+        std::vector<std::shared_ptr<ProxyCoefficient>> coefficients;
+    };
+}
 
 

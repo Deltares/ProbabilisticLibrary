@@ -78,8 +78,12 @@ namespace Deltares::Server
         optimizationHandlers.optimizationSettingsHandler.SetBaseHandler(&statisticsHandlers.modelProjectSettingsHandler);
 
         proxySettingsHandler.stochastSettingsHandler = &statisticsHandlers.stochastSettingsHandler;
+
+        proxyCoefficientSetHandler.proxyCoefficientHandler = &proxyCoefficientHandler;
+
         proxyReliabilityProjectHandler.reliabilityProjectHandler = &reliabilityHandlers.reliabilityProjectHandler;
         proxyReliabilityProjectHandler.proxySettingsHandler = &proxySettingsHandler;
+        proxyReliabilityProjectHandler.proxyCoefficientSetHandler = &proxyCoefficientSetHandler;
         proxyReliabilityProjectHandler.designPointHandler = &reliabilityHandlers.designPointHandler;
 
         proxyRunProjectHandler.runProjectHandler = &statisticsHandlers.runProjectHandler;
@@ -94,6 +98,8 @@ namespace Deltares::Server
         Register(&sensitivityProjectHandler);
         Register(&uncertaintyProjectHandler);
         Register(&proxySettingsHandler);
+        Register(&proxyCoefficientHandler);
+        Register(&proxyCoefficientSetHandler);
         Register(&proxyReliabilityProjectHandler);
         Register(&proxyRunProjectHandler);
     }

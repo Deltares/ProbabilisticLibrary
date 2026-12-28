@@ -19,24 +19,42 @@
 // Stichting Deltares and remain full property of Stichting Deltares at all times.
 // All rights reserved.
 //
-#pragma once
-#include <vector>
+using Deltares.Probabilistic.Utils;
 
-#include "../Math/Vector1D.h"
-#include "ProxyCoefficient.h"
+namespace Deltares.Probabilistic.Proxies2;
 
-namespace Deltares::Proxies
+public class ProxyCoefficient
 {
-    /**
-     * \brief Collection of proxy coefficients for a model
-     */
-    class ProxyCoefficients
+    private readonly int id;
+
+    public ProxyCoefficient()
     {
-    public:
-        std::vector<std::string> names;
-        ProxyCoefficient zCoefficients;
-        std::vector<ProxyCoefficient> coefficients;
-    };
+        id = Interface.Create("proxy_coefficient");
+        ObjectFactory.Register(this, id);
+    }
+
+    internal ProxyCoefficient(int id)
+    {
+        this.id = id;
+        ObjectFactory.Register(this, id);
+    }
+
+    ~ProxyCoefficient()
+    {
+        ObjectFactory.Destroy(id);
+    }
+
+    internal int GetId() => id;
+
+    public string Name
+    {
+        get => Interface.GetStringValue(id, "name");
+        set => Interface.SetStringValue(id, "name", value);
+    }
+
+    public double[] Coefficients
+    {
+        get => Interface.GetArrayValue(id, "coefficients");
+        set => Interface.SetArrayValue(id, "coefficients", value);
+    }
 }
-
-

@@ -37,15 +37,13 @@
 #include "Handlers/StatisticsHandlers.h"
 #include "Handlers/UncertaintyProjectHandler.h"
 #include "Handlers/ProxySettingsHandler.h"
+#include "Handlers/ProxyCoefficientHandler.h"
+#include "Handlers/ProxyCoefficientSetHandler.h"
 #include "Handlers/ProxyReliabilityProjectHandler.h"
 #include "Handlers/ProxyRunProjectHandler.h"
 
 namespace Deltares::Server
 {
-    /**
-     * Handles access to object properties in a generic way
-     * \remark The Project handler is single threaded except for destroying objects: this may run in another thread
-     **/ 
     class ProjectHandler : public BaseProjectHandler
     {
     public:
@@ -70,6 +68,8 @@ namespace Deltares::Server
         SensitivityProjectHandler sensitivityProjectHandler;
         UncertaintyProjectHandler uncertaintyProjectHandler;
         ProxySettingsHandler proxySettingsHandler;
+        ProxyCoefficientHandler proxyCoefficientHandler;
+        ProxyCoefficientSetHandler proxyCoefficientSetHandler;
         ProxyReliabilityProjectHandler proxyReliabilityProjectHandler;
         ProxyRunProjectHandler proxyRunProjectHandler;
     };

@@ -38,7 +38,7 @@ namespace
 
 namespace Deltares::Proxies
 {
-    ProxyCoefficients LinearGridProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
+    ProxyCoefficientSet LinearGridProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
     {
         if (trainingSamples.empty())
         {
@@ -129,18 +129,18 @@ namespace Deltares::Proxies
             gridSampleIndices[linearIndex] = i;
         }
 
-        ProxyCoefficients coefficients;
+        ProxyCoefficientSet coefficients;
         coefficients.coefficients.resize(outputCount);
         for (auto& coefficient : coefficients.coefficients)
         {
-            coefficient.valid = true;
+            coefficient->valid = true;
         }
 
-        coefficients.zCoefficients.valid = true;
+        coefficients.zCoefficients->valid = true;
         return coefficients;
     }
 
-    void LinearGridProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficients&)
+    void LinearGridProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficientSet&)
     {
         if (samples.empty())
         {
