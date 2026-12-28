@@ -32,12 +32,12 @@ namespace Deltares::Proxies
     {
         std::vector<std::string> names;
         names.reserve(1 + stochastNames.size());
-        names.push_back("constant");
+        names.push_back("1");
 
         for (size_t i = 0; i < stochastNames.size(); ++i)
         {
             const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
-            names.push_back("linear(" + baseName + ")");
+            names.push_back(baseName);
         }
 
         return names;
@@ -54,7 +54,7 @@ namespace Deltares::Proxies
         return z;
     }
 
-    ProxyCoefficient LinearProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<double>& proxyValues,  const std::vector<std::string>& stochastNames)
+    ProxyCoefficient LinearProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<double>& proxyValues)
     {
         Numeric::Vector1D results(trainingSamples.size());
         Numeric::Vector1D weights(trainingSamples.size());

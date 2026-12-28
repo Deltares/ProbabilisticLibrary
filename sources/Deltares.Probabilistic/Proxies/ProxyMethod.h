@@ -102,9 +102,7 @@ namespace Deltares::Proxies
          * \param proxyValues Values to be proxied
          * \param stochastNames Names of the varying stochasts aligned with sample values
          */
-        virtual ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-            const std::vector<double>& proxyValues,
-            const std::vector<std::string>& stochastNames) = 0;
+        virtual ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<double>& proxyValues) = 0;
 
         /**
          * \brief Gets the output value for one particular output value calculated by the proxy

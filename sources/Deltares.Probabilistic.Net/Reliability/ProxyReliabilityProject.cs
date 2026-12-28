@@ -28,9 +28,12 @@ namespace Deltares.Probabilistic.Reliability;
 public sealed class ProxyReliabilityProject : IDisposable
 {
     private int id;
-    private readonly ReliabilityProject reliabilityProject;
-    private readonly ProxySettings proxySettings;
-    private ProxyCoefficientSet proxyCoefficients;
+    private readonly ReliabilityProject reliabilityProject = null;
+    private readonly ProxySettings proxySettings = null;
+    private ProxyCoefficientSet proxyCoefficients = null;
+    private DesignPoint designPoint = null;
+    private DesignPoint lowDesignPoint = null;
+    private DesignPoint highDesignPoint = null;
 
     public ProxyReliabilityProject(ReliabilityProject reliabilityProject, ProxySettings proxySettings)
     {
@@ -72,8 +75,12 @@ public sealed class ProxyReliabilityProject : IDisposable
     {
         get
         {
-            int coefficientSetId = Interface.GetIdValue(id, "proxy_coefficients");
-            proxyCoefficients = ObjectFactory.GetObject<ProxyCoefficientSet>(coefficientSetId);
+            if (proxyCoefficients == null)
+            {
+                int coefficientSetId = Interface.GetIdValue(id, "proxy_coefficients");
+                proxyCoefficients = ObjectFactory.GetObject<ProxyCoefficientSet>(coefficientSetId);
+            }
+
             return proxyCoefficients;
         }
         set
@@ -83,11 +90,50 @@ public sealed class ProxyReliabilityProject : IDisposable
         }
     }
 
-    public DesignPoint DesignPoint => GetDesignPoint("design_point");
+    public DesignPoint DesignPoint
+    {
+        get
+        {
+            if (designPoint == null)
+            {
+                int designPointId = Interface.GetIdValue(id, "design_point");
+                designPoint = ObjectFactory.GetObject<DesignPoint>(designPointId);
+                designPoint.SetTagRepository(reliabilityProject.ResultTags);
+            }
 
-    public DesignPoint LowDesignPoint => GetDesignPoint("low_design_point");
+            return designPoint;
+        }
+    }
 
-    public DesignPoint HighDesignPoint => GetDesignPoint("high_design_point");
+    public DesignPoint LowDesignPoint
+    {
+        get
+        {
+            if (lowDesignPoint == null)
+            {
+                int designPointId = Interface.GetIdValue(id, "low_design_point");
+                lowDesignPoint = ObjectFactory.GetObject<DesignPoint>(designPointId);
+                lowDesignPoint.SetTagRepository(reliabilityProject.ResultTags);
+            }
+
+            return lowDesignPoint;
+        }
+    }
+
+    public DesignPoint HighDesignPoint
+    {
+        get
+        {
+            if (highDesignPoint == null)
+            {
+                int designPointId = Interface.GetIdValue(id, "high_design_point");
+                highDesignPoint = ObjectFactory.GetObject<DesignPoint>(designPointId);
+                highDesignPoint.SetTagRepository(reliabilityProject.ResultTags);
+            }
+
+            return highDesignPoint;
+        }
+    }
 
     public bool Converged => Interface.GetBoolValue(id, "converged");
 
@@ -95,7 +141,10 @@ public sealed class ProxyReliabilityProject : IDisposable
 
     public void Run()
     {
-        reliabilityProject.InvalidateDesignPoint();
+        designPoint = null;
+        lowDesignPoint = null;
+        highDesignPoint = null;
+        proxyCoefficients = null;
         Interface.Execute(id, "run");
         GC.KeepAlive(reliabilityProject);
         GC.KeepAlive(proxySettings);
@@ -104,18 +153,5 @@ public sealed class ProxyReliabilityProject : IDisposable
     public void Stop()
     {
         Interface.Execute(id, "stop");
-    }
-
-    private DesignPoint GetDesignPoint(string property)
-    {
-        int pointId = Interface.GetIdValue(id, property);
-        if (pointId == 0)
-        {
-            return null;
-        }
-
-        DesignPoint point = ObjectFactory.GetObject<DesignPoint>(pointId);
-        point.SetTagRepository(reliabilityProject.ResultTags);
-        return point;
     }
 }

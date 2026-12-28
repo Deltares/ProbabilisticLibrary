@@ -33,18 +33,18 @@ namespace Deltares::Proxies
         std::vector<std::string> names;
         const size_t n = stochastNames.size();
         names.reserve(1 + 2 * n + (n * n - n) / 2);
-        names.push_back("constant");
+        names.push_back("1");
 
         for (size_t j = 0; j < n; ++j)
         {
             const std::string baseName = stochastNames[j].empty() ? "x" + std::to_string(j + 1) : stochastNames[j];
-            names.push_back("linear(" + baseName + ")");
+            names.push_back(baseName);
         }
 
         for (size_t j = 0; j < n; ++j)
         {
             const std::string baseName = stochastNames[j].empty() ? "x" + std::to_string(j + 1) : stochastNames[j];
-            names.push_back("quadratic(" + baseName + ")");
+            names.push_back(baseName + " * " + baseName);
         }
 
         for (size_t j = 0; j < n; ++j)
@@ -53,7 +53,7 @@ namespace Deltares::Proxies
             for (size_t k = 0; k < j; ++k)
             {
                 const std::string nameK = stochastNames[k].empty() ? "x" + std::to_string(k + 1) : stochastNames[k];
-                names.push_back("cross(" + nameJ + "," + nameK + ")");
+                names.push_back(nameJ + " * " + nameK);
             }
         }
 
@@ -82,9 +82,7 @@ namespace Deltares::Proxies
         return ProxyMethod::train(trainingSamples, stochastNames);
     }
 
-    ProxyCoefficient SecondOrderProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples,
-        const std::vector<double>& proxyValues,
-        const std::vector<std::string>&)
+    ProxyCoefficient SecondOrderProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues)
     {
         const size_t sampleCount = trainingSamples.size();
         const size_t inputCount = trainingSamples.front()->Values.size();

@@ -245,9 +245,7 @@ namespace Deltares::Proxies
         }
     }
 
-    ProxyCoefficient LinearGridProxyMethod::trainValue(const std::vector<Models::ModelSample*>&,
-        const std::vector<double>&,
-        const std::vector<std::string>&)
+    ProxyCoefficient LinearGridProxyMethod::trainValue(const std::vector<Models::ModelSample*>&, const std::vector<double>&)
     {
         return {};
     }

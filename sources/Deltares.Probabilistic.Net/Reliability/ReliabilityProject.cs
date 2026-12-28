@@ -99,21 +99,14 @@ namespace Deltares.Probabilistic.Reliability
             }
         }
 
-
-
         protected override int GetMaxParallelProcesses()
         {
             return Settings.MaxParallelProcesses;
         }
 
-        internal void InvalidateDesignPoint()
-        {
-            designPoint = null;
-        }
-
         public void Run()
         {
-            InvalidateDesignPoint();
+            designPoint = null;
             Interface.Execute(id, "run");
         }
 

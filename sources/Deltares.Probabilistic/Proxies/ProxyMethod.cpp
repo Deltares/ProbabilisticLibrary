@@ -42,7 +42,7 @@ namespace Deltares::Proxies
             }
         }
 
-        if (proxyCoefficients.zCoefficients->valid)
+        if (proxyCoefficients.zCoefficients != nullptr)
         {
             sample.Z = invokeValue(sample.Values, *proxyCoefficients.zCoefficients);
         }
@@ -62,7 +62,7 @@ namespace Deltares::Proxies
 
             if (std::ranges::all_of(proxyValues, [](double x) { return Numeric::NumericSupport::isValidValue(x); }))
             {
-                proxyCoefficients.coefficients.push_back(std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, proxyValues, stochastNames)));
+                proxyCoefficients.coefficients.push_back(std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, proxyValues)));
             }
             else
             {
@@ -74,7 +74,7 @@ namespace Deltares::Proxies
 
         if (proxyCoefficients.coefficients.empty())
         {
-            proxyCoefficients.zCoefficients = std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, zValues, stochastNames));
+            proxyCoefficients.zCoefficients = std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, zValues));
         }
         else
         {

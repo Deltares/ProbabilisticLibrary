@@ -78,11 +78,7 @@ namespace Deltares::Reliability
 
         for (int iteration = 0; !converged; ++iteration)
         {
-            if (iteration == 0)
-            {
-                proxy->initializeForRun();
-            }
-            else
+            if (iteration > 0)
             {
                 designPoint->Identifier = "Response surface iteration " + std::to_string(iteration);
                 designPoints.push_back(designPoint);

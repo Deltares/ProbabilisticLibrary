@@ -52,9 +52,7 @@ namespace Deltares::Proxies
 
 
     protected:
-        ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>&,
-            const std::vector<double>&,
-            const std::vector<std::string>&) override
+        ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>&, const std::vector<double>&) override
         {
             throw Reliability::ProbabilisticLibraryException("Gaussian proxy training uses Gaussian process models.");
         }

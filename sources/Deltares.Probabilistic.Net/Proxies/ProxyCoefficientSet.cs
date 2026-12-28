@@ -36,7 +36,7 @@ public class ProxyCoefficientSet
         ObjectFactory.Register(this, id);
     }
 
-    internal ProxyCoefficientSet(int id)
+    public ProxyCoefficientSet(int id)
     {
         this.id = id;
         ObjectFactory.Register(this, id);
@@ -60,7 +60,7 @@ public class ProxyCoefficientSet
         get
         {
             int coefficientId = Interface.GetIdValue(id, "z_coefficients");
-            return coefficientId == 0 ? null : ObjectFactory.GetObject<ProxyCoefficient>(coefficientId);
+            return ObjectFactory.GetObject<ProxyCoefficient>(coefficientId);
         }
         set => Interface.SetIntValue(id, "z_coefficients", value?.GetId() ?? 0);
     }
@@ -74,7 +74,7 @@ public class ProxyCoefficientSet
                 coefficients = new CallBackList<ProxyCoefficient>(CoefficientsChanged);
                 foreach (int coefficientId in Interface.GetArrayIdValue(id, "coefficients"))
                 {
-                    coefficients.AddWithoutCallBack(ObjectFactory.GetObject<ProxyCoefficient>(coefficientId));
+                    coefficients.AddWithoutCallBack(new ProxyCoefficient(coefficientId));
                 }
             }
 
