@@ -32,8 +32,7 @@ namespace Deltares::Proxies
     {
     public:
         std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames) override;
-        ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples,
-            const std::vector<std::string>& stochastNames) override;
+        ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames) override;
         void invoke(Models::ModelSample& sample, ProxyCoefficientSet& proxyCoefficients) override;
 
         bool canUpdate() override
@@ -54,6 +53,8 @@ namespace Deltares::Proxies
         std::vector<std::vector<double>> gridAxes;
         std::vector<size_t> gridStrides;
         std::vector<size_t> gridSampleIndices;
+
+        std::string getCoefficientName(const std::vector<std::string>& stochastNames, std::vector<double>& values);
 
         static constexpr size_t InvalidSampleIndex = std::numeric_limits<size_t>::max();
     };

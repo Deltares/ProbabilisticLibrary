@@ -29,7 +29,7 @@ namespace Deltares::Proxies
     {
     public:
         std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames) override;
-        ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames) override;
+        ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames) override;
 
     protected:
         ProxyCoefficient trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues) override;

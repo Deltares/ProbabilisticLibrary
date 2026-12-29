@@ -59,14 +59,19 @@ namespace Deltares::Proxies
         std::vector<Models::ModelSample> varyingTrainingSamples;
         varyingTrainingSamples.reserve(trainingSamples.size());
 
+        std::vector<std::string> inputNames = uConverter->getVaryingStochastNames();
+        std::vector<std::string> outputNames;
+        for (auto& parameter : this->outputParameters)
+        {
+            outputNames.push_back(parameter->name);
+        }
+
         for (const Models::ModelSample& trainingSample : trainingSamples)
         {
             Models::ModelSample varyingSample = trainingSample.clone();
             varyingSample.Values = getVaryingValues(varyingSample.Values);
             varyingTrainingSamples.push_back(std::move(varyingSample));
         }
-
-        std::vector<std::string> names = uConverter->getVaryingStochastNames();
 
         std::vector<Models::ModelSample*> samplesForTraining;
         samplesForTraining.reserve(varyingTrainingSamples.size());
@@ -75,7 +80,7 @@ namespace Deltares::Proxies
             samplesForTraining.push_back(&trainingSample);
         }
 
-        proxyCoefficients = proxyMethod->train(samplesForTraining, names);
+        proxyCoefficients = proxyMethod->train(samplesForTraining, inputNames, outputNames);
     }
 
     void ProxyModel::initializeTrainingSamples()
@@ -118,23 +123,23 @@ namespace Deltares::Proxies
         switch (settings->MethodType)
         {
         case ProxyMethodType::FirstOrder:
+        {
+            if (settings->InitializationType == ProxyInitializationType::Double)
             {
-                if (settings->InitializationType == ProxyInitializationType::Double)
-                {
-                    return std::make_unique<PiecewiseLinearProxyMethod>();
-                }
-                return std::make_unique<FirstOrderLinearProxyMethod>();
+                return std::make_unique<PiecewiseLinearProxyMethod>();
             }
+            return std::make_unique<FirstOrderLinearProxyMethod>();
+        }
         case ProxyMethodType::SecondOrder:
             return std::make_unique<SecondOrderProxyMethod>();
         case ProxyMethodType::LinearGrid:
             return std::make_unique<LinearGridProxyMethod>();
         case ProxyMethodType::GPR:
-            {
-                auto method = std::make_unique<GaussianProxyMethod>();
-                method->settings = *settings;
-                return method;
-            }
+        {
+            auto method = std::make_unique<GaussianProxyMethod>();
+            method->settings = *settings;
+            return method;
+        }
         default:  // NOLINT(clang-diagnostic-covered-switch-default)
             throw Reliability::ProbabilisticLibraryException("Unsupported ProxyMethodType: ",
                 static_cast<int>(settings->MethodType));
@@ -254,7 +259,7 @@ namespace Deltares::Proxies
     {
         bool hasAdded = false;
 
-        for (const auto& sample :newTrainingSamples)
+        for (const auto& sample : newTrainingSamples)
         {
             trainingSamples.push_back(sample);
             hasAdded = true;

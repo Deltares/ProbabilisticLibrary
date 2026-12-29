@@ -35,8 +35,7 @@ namespace Deltares::Proxies
         ProxySettings settings;
 
         std::vector<std::string> getCoefficientNames(const std::vector<std::string>& stochastNames) override;
-        ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples,
-            const std::vector<std::string>& stochastNames) override;
+        ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames) override;
 
         void invoke(Models::ModelSample& sample, ProxyCoefficientSet& proxyCoefficients) override;
 

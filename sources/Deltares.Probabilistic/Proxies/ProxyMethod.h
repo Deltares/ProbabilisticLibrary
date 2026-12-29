@@ -58,8 +58,9 @@ namespace Deltares::Proxies
          * \brief Trains the proxy method
          * \param trainingSamples Samples which are used for training
          * \param stochastNames Names of the varying stochasts aligned with sample values
+         * \param outputNames Names of the output parameters
          */
-        virtual ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames);
+        virtual ProxyCoefficientSet train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames);
 
         /**
          * \brief Gets a training sample for refinement if available.

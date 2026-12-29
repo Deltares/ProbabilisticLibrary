@@ -52,7 +52,7 @@ namespace Deltares::Proxies
         }
     }
 
-    ProxyCoefficientSet ProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
+    ProxyCoefficientSet ProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames)
     {
         ProxyCoefficientSet proxyCoefficients;
 
@@ -62,7 +62,9 @@ namespace Deltares::Proxies
 
             if (std::ranges::all_of(proxyValues, [](double x) { return Numeric::NumericSupport::isValidValue(x); }))
             {
-                proxyCoefficients.coefficients.push_back(std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, proxyValues)));
+                std::shared_ptr<ProxyCoefficient> coefficient = std::make_shared<ProxyCoefficient>(trainValue(trainingSamples, proxyValues));
+                coefficient->name = outputNames[index];
+                proxyCoefficients.coefficients.push_back(coefficient);
             }
             else
             {

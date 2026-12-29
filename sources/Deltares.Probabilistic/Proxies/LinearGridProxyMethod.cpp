@@ -23,8 +23,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <limits>
+#include <format>
 
+#include "../Model/UConverter.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
 namespace
@@ -38,7 +39,7 @@ namespace
 
 namespace Deltares::Proxies
 {
-    ProxyCoefficientSet LinearGridProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>&)
+    ProxyCoefficientSet LinearGridProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples,  const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames)
     {
         if (trainingSamples.empty())
         {
@@ -129,15 +130,59 @@ namespace Deltares::Proxies
             gridSampleIndices[linearIndex] = i;
         }
 
-        ProxyCoefficientSet coefficients;
-        coefficients.coefficients.resize(outputCount);
-        for (auto& coefficient : coefficients.coefficients)
+        ProxyCoefficientSet coefficientSet;
+        coefficientSet.coefficients.resize(inputCount + outputCount);
+
+        for (size_t i = 0; i < inputCount; i++)
         {
+            std::shared_ptr<ProxyCoefficient> coefficient = std::make_shared<ProxyCoefficient>();
+            coefficient->name = stochastNames[i];
+            coefficient->coefficients = Numeric::Vector1D(samples.size());
+            for (size_t j = 0; j < samples.size(); j++)
+            {
+                coefficient->coefficients(j) = samples[j][i];
+            }
+
             coefficient->valid = true;
+
+            coefficientSet.coefficients[i] = coefficient;
         }
 
-        coefficients.zCoefficients->valid = true;
-        return coefficients;
+        for (size_t i = 0; i < outputCount; i++)
+        {
+            std::shared_ptr<ProxyCoefficient> coefficient = std::make_shared<ProxyCoefficient>();
+            coefficient->name = outputNames[i];
+            coefficient->coefficients = Numeric::Vector1D(outputValues.size());
+            for (size_t j = 0; j < outputValues.size(); j++)
+            {
+                coefficient->coefficients(j) = outputValues[j][i];
+            }
+
+            coefficient->valid = true;
+
+            coefficientSet.coefficients[i + inputCount] = coefficient;
+        }
+
+        if (outputCount == 0)
+        {
+            coefficientSet.zCoefficients = std::make_shared<ProxyCoefficient>();
+            coefficientSet.zCoefficients->valid = true;
+            coefficientSet.zCoefficients->coefficients = Numeric::Vector1D(zValues.size());
+            for (size_t j = 0; j < zValues.size(); j++)
+            {
+                coefficientSet.zCoefficients->coefficients(j) = zValues[j];
+            }
+
+            coefficientSet.zCoefficients->valid = true;
+        }
+
+        coefficientSet.names.resize(samples.size());
+        for (size_t i = 0; i < samples.size(); i++)
+        {
+            coefficientSet.names[i] = getCoefficientName(stochastNames, samples[i]);
+        }
+
+        return coefficientSet;
     }
 
     void LinearGridProxyMethod::invoke(Models::ModelSample& sample, ProxyCoefficientSet&)
@@ -263,9 +308,26 @@ namespace Deltares::Proxies
         for (size_t i = 0; i < stochastNames.size(); ++i)
         {
             const std::string baseName = stochastNames[i].empty() ? "x" + std::to_string(i + 1) : stochastNames[i];
-            names.push_back("grid_axis(" + baseName + ")");
+            names.push_back(baseName);
         }
 
         return names;
+    }
+
+    std::string LinearGridProxyMethod::getCoefficientName(const std::vector<std::string>& stochastNames, std::vector<double>& values)
+    {
+        std::string name;
+
+        for (size_t k = 0; k < values.size(); k++)
+        {
+            if (k > 0)
+            {
+                name += ", ";
+            }
+
+            name += stochastNames[k] + " = " + std::format("{:.5g}", values[k]);
+        }
+
+        return name;
     }
 }

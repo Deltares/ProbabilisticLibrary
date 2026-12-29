@@ -60,7 +60,7 @@ namespace Deltares::Proxies
         return names;
     }
 
-    ProxyCoefficientSet SecondOrderProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames)
+    ProxyCoefficientSet SecondOrderProxyMethod::train(std::vector<Models::ModelSample*>& trainingSamples, const std::vector<std::string>& stochastNames, const std::vector<std::string>& outputNames)
     {
         if (trainingSamples.empty() || !trainingSamples.front())
         {
@@ -79,7 +79,7 @@ namespace Deltares::Proxies
                 throw Reliability::ProbabilisticLibraryException("Second-order proxy training samples have inconsistent dimensions.");
             }
         }
-        return ProxyMethod::train(trainingSamples, stochastNames);
+        return ProxyMethod::train(trainingSamples, stochastNames, outputNames);
     }
 
     ProxyCoefficient SecondOrderProxyMethod::trainValue(const std::vector<Models::ModelSample*>& trainingSamples, const std::vector<double>& proxyValues)

@@ -205,9 +205,8 @@ namespace Deltares::Probabilistic::Test
         first.OutputValues = {10.0};
         second.OutputValues = {18.0};
         std::vector<Models::ModelSample*> samples{ &first, &second };
-        std::vector<std::string> names = {"x", "y"};
         Proxies::LinearGridProxyMethod method;
-        auto coefficients = method.train(samples, names);
+        auto coefficients = method.train(samples, { "x", "y" }, {"z"});
         Models::ModelSample interpolated(std::vector<double>{2.0, 2.0});
         method.invoke(interpolated, coefficients);
         EXPECT_DOUBLE_EQ(interpolated.Z, 7.0);
@@ -405,8 +404,7 @@ namespace Deltares::Probabilistic::Test
             std::vector<Models::ModelSample*> samples;
             for (auto& sample : storage) samples.push_back(&sample);
             Proxies::SecondOrderProxyMethod method;
-            std::vector<std::string> names = { "x", "y" };
-            auto coefficients = method.train(samples, names);
+            auto coefficients = method.train(samples, { "x", "y" }, { "z" });
             Models::ModelSample result(std::vector<double>{0.25, 0.5});
             method.invoke(result, coefficients);
             double expected = 1.0 + 2.0 * 0.25 + 3.0 * 0.5;
@@ -421,16 +419,15 @@ namespace Deltares::Probabilistic::Test
     {
         Proxies::SecondOrderProxyMethod method;
         std::vector<Models::ModelSample*> samples;
-        std::vector<std::string> names = { "x", "y" };
-        EXPECT_THROW(method.train(samples, names), Reliability::ProbabilisticLibraryException);
+        EXPECT_THROW(method.train(samples, { "x", "y" }, { "z" }), Reliability::ProbabilisticLibraryException);
         Models::ModelSample first(std::vector<double>{0.0});
         samples.push_back(&first);
-        EXPECT_THROW(method.train(samples, names), Reliability::ProbabilisticLibraryException);
+        EXPECT_THROW(method.train(samples, {"x", "y"}, {"z"}), Reliability::ProbabilisticLibraryException);
         Models::ModelSample second(std::vector<double>{0.0, 1.0});
         samples.push_back(&second);
-        EXPECT_THROW(method.train(samples, names), Reliability::ProbabilisticLibraryException);
+        EXPECT_THROW(method.train(samples, { "x", "y" }, { "z" }), Reliability::ProbabilisticLibraryException);
         samples[1] = nullptr;
-        EXPECT_THROW(method.train(samples, names), Reliability::ProbabilisticLibraryException);
+        EXPECT_THROW(method.train(samples, { "x", "y" }, { "z" }), Reliability::ProbabilisticLibraryException);
     }
 
     TEST(GaussianProxyModelTest, TrainsAndReturnsPredictionUncertainty)
