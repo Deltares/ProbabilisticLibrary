@@ -176,14 +176,29 @@ namespace Deltares::Server
         admin.GetObjectHandler(id)->SetArrayValue(id, property_, values, size);
     }
 
-    std::vector<int> BaseProjectHandler::GetArrayIntValue(int id, const std::string& property_)
+    void BaseProjectHandler::GetArrayValue(int id, const std::string& property_, double* values, int size)
     {
-        return std::vector<int>(0);
+        admin.GetObjectHandler(id)->GetArrayValue(id, property_, values, size);
+    }
+
+    void BaseProjectHandler::GetArrayIntValue(int id, const std::string& property_, int* values, int size)
+    {
+        admin.GetObjectHandler(id)->GetArrayIntValue(id, property_, values, size);
     }
 
     void BaseProjectHandler::SetArrayIntValue(int id, const std::string& property_, int* values, int size)
     {
         admin.GetObjectHandler(id)->SetArrayIntValue(id, property_, values, size);
+    }
+
+    void BaseProjectHandler::GetArrayIdValue(int id, const std::string& property_, int* values, int size)
+    {
+        admin.GetObjectHandler(id)->GetArrayIdValue(id, property_, values, size);
+    }
+
+    void BaseProjectHandler::GetArgValues(int id, const std::string& property_, double* values, int size, double* outputValues)
+    {
+        admin.GetObjectHandler(id)->GetArgValues(id, property_, values, size, outputValues);
     }
 
     double BaseProjectHandler::GetArgValue(int id, const std::string& property_, double argument)

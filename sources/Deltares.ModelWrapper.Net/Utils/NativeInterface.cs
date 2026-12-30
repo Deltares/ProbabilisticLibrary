@@ -135,6 +135,12 @@ public static class NativeInterface
     public static extern void FillArrayValue(int id, byte[] property, double[] values, uint size);
 
     [DllImport("CWrapper", CallingConvention = CallingConvention.Cdecl)]
+    public static extern void FillArrayIntValue(int id, byte[] property, int[] values, uint size);
+
+    [DllImport("CWrapper", CallingConvention = CallingConvention.Cdecl)]
+    public static extern void FillArrayIdValue(int id, byte[] property, int[] values, uint size);
+
+    [DllImport("CWrapper", CallingConvention = CallingConvention.Cdecl)]
     public static extern void SetArrayValue(int id, byte[] property, IntPtr values, uint size);
 
     [DllImport("CWrapper", CallingConvention = CallingConvention.Cdecl)]

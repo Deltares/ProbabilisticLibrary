@@ -481,6 +481,28 @@ namespace Deltares::Server
         }
     }
 
+    void ExternalServerHandler::GetArrayIntValue(int id, const std::string& property, int* values, int size)
+    {
+        std::string result = Send("get_array_int_value:" + std::to_string(id) + ":" + property);
+
+        std::vector<std::string> results = StringSplit(result, ":");
+        for (size_t i = 0; i < results.size(); i++)
+        {
+            values[i] = std::stoi(results[i]);
+        }
+    }
+
+    void ExternalServerHandler::GetArrayIdValue(int id, const std::string& property, int* values, int size)
+    {
+        std::string result = Send("get_array_id_value:" + std::to_string(id) + ":" + property);
+
+        std::vector<std::string> results = StringSplit(result, ":");
+        for (size_t i = 0; i < results.size(); i++)
+        {
+            values[i] = std::stoi(results[i]);
+        }
+    }
+
     void ExternalServerHandler::SetArrayValue(int id, const std::string& property, double* values, int size)
     {
         std::vector<std::string> strings;

@@ -130,9 +130,14 @@ namespace Deltares::Server
         handler->SetArrayValue(id, property_, values, size);
     }
 
-    std::vector<int> ProjectServer::GetArrayIntValue(int id, std::string property_)
+    void ProjectServer::GetArrayIntValue(int id, std::string property_, int* values, int size)
     {
-        return handler->GetArrayIntValue(id, property_);
+        return handler->GetArrayIntValue(id, property_, values, size);
+    }
+
+    void ProjectServer::GetArrayIdValue(int id, std::string property_, int* values, int size)
+    {
+        return handler->GetArrayIdValue(id, property_, values, size);
     }
 
     void ProjectServer::SetArrayIntValue(int id, std::string property_, int* values, int size)

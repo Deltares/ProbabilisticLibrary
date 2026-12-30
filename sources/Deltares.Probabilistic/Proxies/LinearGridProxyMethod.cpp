@@ -176,12 +176,6 @@ namespace Deltares::Proxies
             coefficientSet.zCoefficients->valid = true;
         }
 
-        coefficientSet.names.resize(samples.size());
-        for (size_t i = 0; i < samples.size(); i++)
-        {
-            coefficientSet.names[i] = getCoefficientName(stochastNames, samples[i]);
-        }
-
         return coefficientSet;
     }
 

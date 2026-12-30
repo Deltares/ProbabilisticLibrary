@@ -361,6 +361,34 @@ extern "C" DLL_PUBLIC void SetArrayIntValue(int id, const char* property, int* v
     }
 }
 
+extern "C" DLL_PUBLIC void FillArrayIntValue(int id, const char* property, int* values, int size)
+{
+    try
+    {
+        ProjectServer::Instance().last_exception = "";
+        std::string propertyStr(property);
+        ProjectServer::Instance().GetArrayIntValue(id, propertyStr, values, size);
+    }
+    catch (const std::exception& e)
+    {
+        ProjectServer::Instance().last_exception = std::string(e.what());
+    }
+}
+
+extern "C" DLL_PUBLIC void FillArrayIdValue(int id, const char* property, int* values, int size)
+{
+    try
+    {
+        ProjectServer::Instance().last_exception = "";
+        std::string propertyStr(property);
+        ProjectServer::Instance().GetArrayIdValue(id, propertyStr, values, size);
+    }
+    catch (const std::exception& e)
+    {
+        ProjectServer::Instance().last_exception = std::string(e.what());
+    }
+}
+
 extern "C"  DLL_PUBLIC double GetArgValue(int id, const char* property, double argument)
 {
     try
@@ -645,5 +673,5 @@ extern "C" DLL_PUBLIC void GetException(char* result_c, size_t size)
     copyStringToCharPointer(ProjectServer::Instance().last_exception, result_c, size);
     ProjectServer::Instance().last_exception = "";
 }
-
+    
 

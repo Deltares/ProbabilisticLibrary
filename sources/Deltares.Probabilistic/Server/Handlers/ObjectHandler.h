@@ -53,9 +53,32 @@ namespace Deltares::Server
         virtual std::string GetIndexedStringValue(int id, const std::string& property_, int index) { return ""; }
         virtual void SetStringValue(int id, const std::string& property_, const std::string& value) {}
         virtual void SetArrayValue(int id, const std::string& property_, double* values, int size) {}
-        virtual void GetArrayValue(int id, const std::string& property_, double* values, int size) {}
         virtual void GetArgValues(int id, const std::string& property_, double* values, int size, double* outputValues) {}
-        virtual std::vector<int> GetArrayIntValue(int id, const std::string& property_) { return std::vector<int>(); }
+
+        virtual void GetArrayValue(int id, const std::string& property_, double* values, int size)
+        {
+            for (int i = 0; i < size; i++)
+            {
+                values[i] = GetIndexedValue(id, property_, i);
+            }
+        }
+
+        virtual void GetArrayIntValue(int id, const std::string& property_, int* values, int size)
+        {
+            for (int i = 0; i < size; i++)
+            {
+                values[i] = GetIndexedIntValue(id, property_, i);
+            }
+        }
+
+        virtual void GetArrayIdValue(int id, const std::string& property_, int* values, int size)
+        {
+            for (int i = 0; i < size; i++)
+            {
+                values[i] = GetIndexedIdValue(id, property_, i);
+            }
+        }
+
         virtual void SetArrayIntValue(int id, const std::string& property_, int* values, int size) {}
         virtual double GetArgValue(int id, const std::string& property_, double argument) { return 0; }
         virtual void SetArgValue(int id, const std::string& property_, double argument, double value) {}

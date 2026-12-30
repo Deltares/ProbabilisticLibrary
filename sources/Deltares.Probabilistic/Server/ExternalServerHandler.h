@@ -85,6 +85,8 @@ namespace Deltares::Server
         void GetArrayValue(int id, const std::string& property, double* values, int size) override;
         void SetArrayValue(int id, const std::string& property, double* values, int size) override;
         void SetArrayIntValue(int id, const std::string& property_, int* values, int size) override;
+        void GetArrayIntValue(int id, const std::string& property, int* values, int size) override;
+        void GetArrayIdValue(int id, const std::string& property, int* values, int size) override;
         void GetArgValues(int id, const std::string& property, double* values, int size, double* outputValues) override;
         int GetIdValue(int id, const std::string& property_) override;
         int GetIndexedIdValue(int id, const std::string& property_, int index) override;

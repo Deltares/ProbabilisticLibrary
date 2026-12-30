@@ -74,7 +74,8 @@ namespace Deltares::Server
         void SetStringValue(int id, std::string property_, std::string value);
         void GetArrayValue(int id, std::string property_, double* values, int size);
         void SetArrayValue(int id, std::string property_, double* values, int size);
-        std::vector<int> GetArrayIntValue(int id, std::string property_);
+        void GetArrayIntValue(int id, std::string property_, int* values, int size);
+        void GetArrayIdValue(int id, std::string property_, int* values, int size);
         void SetArrayIntValue(int id, std::string property_, int* values, int size);
         double GetArgValue(int id, std::string property_, double argument);
         void GetArgValues(int id, std::string property_, double* values, int size, double* outputValues);

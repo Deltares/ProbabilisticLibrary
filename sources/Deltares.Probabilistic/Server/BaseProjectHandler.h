@@ -57,8 +57,11 @@ namespace Deltares::Server
         std::string GetIndexedStringValue(int id, const std::string& property_, int index) override;
         void SetStringValue(int id, const std::string& property_, const std::string& value) override;
         void SetArrayValue(int id, const std::string& property_, double* values, int size) override;
-        std::vector<int> GetArrayIntValue(int id, const std::string& property_) override;
+        void GetArrayValue(int id, const std::string& property_, double* values, int size) override;
+        void GetArgValues(int id, const std::string& property_, double* values, int size, double* outputValues) override;
+        void GetArrayIntValue(int id, const std::string& property_, int* values, int size) override;
         void SetArrayIntValue(int id, const std::string& property_, int* values, int size) override;
+        void GetArrayIdValue(int id, const std::string& property_, int* values, int size) override;
         double GetArgValue(int id, const std::string& property_, double argument) override;
         void SetArgValue(int id, const std::string& property_, double argument, double value) override;
         double GetIndexedValue(int id, const std::string& property_, int index) override;

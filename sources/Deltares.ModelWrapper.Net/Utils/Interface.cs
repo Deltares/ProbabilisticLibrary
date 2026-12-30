@@ -223,15 +223,10 @@ namespace Deltares.Probabilistic.Utils
         public static double[] GetArrayValue(int id, string property)
         {
             int count = GetIntValue(id, property + "_count");
-            CheckException();
-
             double[] values = new double[count];
 
-            for (int i = 0; i < count; i++)
-            {
-                values[i] = NativeInterface.GetIndexedValue(id, Utf8(property), i);
-                CheckException();
-            }
+            NativeInterface.FillArrayValue(id, Utf8(property), values, (uint)count);
+            CheckException();
 
             return values;
         }
@@ -239,15 +234,10 @@ namespace Deltares.Probabilistic.Utils
         public static int[] GetArrayIntValue(int id, string property)
         {
             int count = GetIntValue(id, property + "_count");
-            CheckException();
-
             int[] values = new int[count];
 
-            for (int i = 0; i < count; i++)
-            {
-                values[i] = NativeInterface.GetIndexedIntValue(id, Utf8(property), i);
-                CheckException();
-            }
+            NativeInterface.FillArrayIntValue(id, Utf8(property), values, (uint)count);
+            CheckException();
 
             return values;
         }
@@ -255,15 +245,10 @@ namespace Deltares.Probabilistic.Utils
         public static int[] GetArrayIdValue(int id, string property)
         {
             int count = GetIntValue(id, property + "_count");
-            CheckException();
-
             int[] values = new int[count];
 
-            for (int i = 0; i < count; i++)
-            {
-                values[i] = NativeInterface.GetIndexedIdValue(id, Utf8(property), i);
-                CheckException();
-            }
+            NativeInterface.FillArrayIdValue(id, Utf8(property), values, (uint)count);
+            CheckException();
 
             return values;
         }
@@ -372,10 +357,10 @@ namespace Deltares.Probabilistic.Utils
             CheckException();
         }
 
-        public static void SetMultipleModelSampleCallback(int id, string property, MultipleModelSampleCallback multipleModelSampleCallBack)
+        public static void SetMultipleModelSampleCallback(int id, string property, MultipleModelSampleCallback multipleModelSampleCallback)
         {
-            keepMultipleModelSampleCallback = multipleModelSampleCallBack;
-            NativeInterface.SetMultipleModelSampleCallback(id, property, multipleModelSampleCallBack);
+            keepMultipleModelSampleCallback = multipleModelSampleCallback;
+            NativeInterface.SetMultipleModelSampleCallback(id, property, multipleModelSampleCallback);
             CheckException();
         }
 
