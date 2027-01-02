@@ -21,19 +21,17 @@
 //
 #pragma once
 
-#include "StoredObjectHandler.h"
+#include "DerivedObjectHandler.h"
 #include "RunProjectHandler.h"
-#include "ProxySettingsHandler.h"
 #include "EvaluationHandler.h"
-#include "../../Reliability/ProxyRunProject.h"
+#include "../../Proxies/ProxyRunProject.h"
 
 namespace Deltares::Server
 {
-    class ProxyRunProjectHandler : public StoredObjectHandler<Reliability::ProxyRunProject>
+    class ProxyRunProjectHandler : public DerivedObjectHandler<Proxies::ProxyRunProject, Proxies::ProxyModelProject>
     {
     public:
         RunProjectHandler* runProjectHandler = nullptr;
-        ProxySettingsHandler* proxySettingsHandler = nullptr;
         EvaluationHandler* evaluationHandler = nullptr;
 
         std::string GetIdentifier() override
@@ -41,38 +39,17 @@ namespace Deltares::Server
             return ProbabilityObjectTypeConverter::ConvertToString(ProbabilityObjectType::ProxyRunProject);
         }
 
-        int GetIdValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_) override
+        int GetIdValue(const std::shared_ptr<Proxies::ProxyRunProject>& project, const std::string& property_) override
         {
             if (property_ == "run_project") return runProjectHandler->GetObjectId(project->runProject);
-            else if (property_ == "proxy_settings") return proxySettingsHandler->GetObjectId(project->proxySettings);
             else if (property_ == "evaluation") return evaluationHandler->GetObjectId(project->evaluation);
-            else return StoredObjectHandler::GetIdValue(project, property_);
+            else return DerivedObjectHandler::GetIdValue(project, property_);
         }
 
-        int GetIntValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_) override
-        {
-            if (property_ == "total_model_runs") return project->modelRuns;
-            else return StoredObjectHandler::GetIntValue(project, property_);
-        }
-
-        void SetIntValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_, int value) override
+        void SetIntValue(const std::shared_ptr<Proxies::ProxyRunProject>& project, const std::string& property_, int value) override
         {
             if (property_ == "run_project") project->runProject = runProjectHandler->GetObject(value);
-            else if (property_ == "proxy_settings") project->proxySettings = proxySettingsHandler->GetObject(value);
-            else StoredObjectHandler::SetIntValue(project, property_, value);
-        }
-
-        bool GetBoolValue(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& property_) override
-        {
-            if (property_ == "converged") return project->converged;
-            else return StoredObjectHandler::GetBoolValue(project, property_);
-        }
-
-        void Execute(const std::shared_ptr<Reliability::ProxyRunProject>& project, const std::string& method_) override
-        {
-            if (method_ == "run") project->run();
-            else if (method_ == "stop") project->stop();
-            else StoredObjectHandler::Execute(project, method_);
+            else DerivedObjectHandler::SetIntValue(project, property_, value);
         }
     };
 }

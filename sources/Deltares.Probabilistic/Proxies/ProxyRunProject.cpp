@@ -21,14 +21,11 @@
 //
 #include "ProxyRunProject.h"
 
-#include <cmath>
-
 #include "../Proxies/ProxyModel.h"
 #include "../Model/UConverter.h"
-#include "../Model/ModelSample.h"
 #include "../Utils/ProbabilisticLibraryException.h"
 
-namespace Deltares::Reliability
+namespace Deltares::Proxies
 {
     void ProxyRunProject::run()
     {
@@ -39,17 +36,16 @@ namespace Deltares::Reliability
         runProject->evaluation = nullptr;
         runProject->modelRuns = 0;
 
-        const double trainingDirection = proxySettings->GetQualitativeValue(proxySettings->Direction);
-        if (!std::isfinite(trainingDirection) || trainingDirection == proxySettings->GetQualitativeValue(Proxies::QualitativeValue::Medium))
+        if (!proxySettings->isValid())
         {
-            throw ProbabilisticLibraryException("Invalid proxy iteration or training settings.");
+            throw Reliability::ProbabilisticLibraryException("Invalid proxy iteration or training settings.");
         }
 
         auto converter = std::make_shared<Models::UConverter>(runProject->stochasts, runProject->correlation);
         converter->initializeForRun();
         if (converter->getVaryingStochastCount() == 0)
         {
-            throw ProbabilisticLibraryException("Proxy run project requires varying stochastic inputs.");
+            throw Reliability::ProbabilisticLibraryException("Proxy run project requires varying stochastic inputs.");
         }
 
         // keep the original model
@@ -74,5 +70,6 @@ namespace Deltares::Reliability
 
         // restore the original model
         runProject->model = model;
+        proxyCoefficients = std::make_shared<Proxies::ProxyCoefficientSet>(proxy->proxyCoefficients);
     }
 }

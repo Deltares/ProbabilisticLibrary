@@ -70,6 +70,7 @@ namespace Deltares::Server
         ProxySettings,
         ProxyCoefficient,
         ProxyCoefficientSet,
+        ProxyModelProject,
         ProxyReliabilityProject,
         ProxyRunProject,
     };

@@ -73,6 +73,7 @@ namespace Deltares::Server
         case ProbabilityObjectType::ProxySettings: return "proxy_settings";
         case ProbabilityObjectType::ProxyCoefficient: return "proxy_coefficient";
         case ProbabilityObjectType::ProxyCoefficientSet: return "proxy_coefficients";
+        case ProbabilityObjectType::ProxyModelProject: return "proxy_model_project";
         case ProbabilityObjectType::ProxyReliabilityProject: return "proxy_reliability_project";
         case ProbabilityObjectType::ProxyRunProject: return "proxy_run_project";
         default: throw Reliability::ProbabilisticLibraryException("probability object type");

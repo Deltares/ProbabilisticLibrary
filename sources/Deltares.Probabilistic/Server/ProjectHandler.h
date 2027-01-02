@@ -39,6 +39,7 @@
 #include "Handlers/ProxySettingsHandler.h"
 #include "Handlers/ProxyCoefficientHandler.h"
 #include "Handlers/ProxyCoefficientSetHandler.h"
+#include "Handlers/ProxyModelProjectHandler.h"
 #include "Handlers/ProxyReliabilityProjectHandler.h"
 #include "Handlers/ProxyRunProjectHandler.h"
 
@@ -72,5 +73,6 @@ namespace Deltares::Server
         ProxyCoefficientSetHandler proxyCoefficientSetHandler;
         ProxyReliabilityProjectHandler proxyReliabilityProjectHandler;
         ProxyRunProjectHandler proxyRunProjectHandler;
+        ProxyModelProjectHandler proxyModelProjectHandler;
     };
 }

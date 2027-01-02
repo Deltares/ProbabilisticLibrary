@@ -176,9 +176,10 @@
     <ClInclude Include="Proxies\PiecewiseLinearProxyMethod.h" />
     <ClInclude Include="Proxies\RandomProxyTrainer.h" />
     <ClInclude Include="Proxies\SecondOrderProxyMethod.h" />
-    <ClInclude Include="Reliability\ProxyModelProject.h" />
+    <ClInclude Include="Proxies\ProxyModelProject.h" />
+    <ClInclude Include="Server\Handlers\ProxyModelProjectHandler.h" />
     <ClInclude Include="Reliability\ProxyReliabilityProject.h" />
-    <ClInclude Include="Reliability\ProxyRunProject.h" />
+    <ClInclude Include="Proxies\ProxyRunProject.h" />
     <ClInclude Include="Server\Handlers\ProbabilityObjectType.h" />
     <ClInclude Include="Server\Handlers\OptimizationObjectType.h" />
     <ClInclude Include="Model\ConvergenceReport.h" />
@@ -540,7 +541,7 @@
     <ClCompile Include="Proxies\RandomProxyTrainer.cpp" />
     <ClCompile Include="Proxies\SecondOrderProxyMethod.cpp" />
     <ClCompile Include="Reliability\ProxyReliabilityProject.cpp" />
-    <ClCompile Include="Reliability\ProxyRunProject.cpp" />
+    <ClCompile Include="Proxies\ProxyRunProject.cpp" />
     <ClCompile Include="Server\Handlers\ProbabilityObjectType.cpp" />
     <ClCompile Include="Server\Handlers\OptimizationObjectType.cpp" />
     <ClCompile Include="Server\Handlers\ModelObjectType.cpp" />

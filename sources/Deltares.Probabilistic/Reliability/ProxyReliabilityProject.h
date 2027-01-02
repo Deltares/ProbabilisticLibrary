@@ -22,14 +22,14 @@
 #pragma once
 
 #include "ReliabilityProject.h"
-#include "ProxyModelProject.h"
+#include "../Proxies/ProxyModelProject.h"
 
 namespace Deltares::Reliability
 {
     /**
      * \brief Iteratively trains a proxy and runs a reliability project on it.
      */
-    class ProxyReliabilityProject : public ProxyModelProject
+    class ProxyReliabilityProject : public Proxies::ProxyModelProject
     {
     public:
         std::shared_ptr<ReliabilityProject> reliabilityProject = std::make_shared<ReliabilityProject>();

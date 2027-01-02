@@ -21,30 +21,21 @@
 //
 #pragma once
 
-#include <memory>
-
-#include "../Proxies/ProxySettings.h"
-#include "../Proxies/ProxyCoefficientSet.h"
+#include "ProxyModelProject.h"
+#include "../Model/RunProject.h"
 
 namespace Deltares::Proxies
 {
-    class ProxyCoefficients;
-}
-
-namespace Deltares::Reliability
-{
-    class ProxyModelProject
+    class ProxyRunProject : public ProxyModelProject
     {
     public:
-        virtual ~ProxyModelProject() = default;
+        std::shared_ptr<Models::RunProject> runProject = std::make_shared<Models::RunProject>();
+        std::shared_ptr<Models::Evaluation> evaluation = nullptr;
 
-        std::shared_ptr<Proxies::ProxySettings> proxySettings = std::make_shared<Proxies::ProxySettings>();
-        std::shared_ptr<Proxies::ProxyCoefficientSet> proxyCoefficients;
-
-        bool converged = false;
-        int modelRuns = 0;
-
-        virtual void run() = 0;
-        virtual void stop() = 0;
+        void run() override;
+        void stop() override
+        {
+            runProject->stop();
+        }
     };
 }

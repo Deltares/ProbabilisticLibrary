@@ -307,7 +307,7 @@
     <ClCompile Include="Proxies\PiecewiseLinearProxyMethod.cpp" />
     <ClCompile Include="Proxies\LinearGridProxyMethod.cpp" />
     <ClCompile Include="Proxies\FirstOrderLinearProxyMethod.cpp" />
-    <ClCompile Include="Reliability\ProxyRunProject.cpp" />
+    <ClCompile Include="Proxies\ProxyRunProject.cpp" />
     <ClCompile Include="Proxies\LinearGridProxyTrainer.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -710,13 +710,14 @@
     <ClInclude Include="Proxies\PiecewiseLinearProxyMethod.h" />
     <ClInclude Include="Proxies\LinearGridProxyMethod.h" />
     <ClInclude Include="Proxies\FirstOrderLinearProxyMethod.h" />
-    <ClInclude Include="Reliability\ProxyModelProject.h" />
-    <ClInclude Include="Reliability\ProxyRunProject.h" />
+    <ClInclude Include="Proxies\ProxyModelProject.h" />
+    <ClInclude Include="Proxies\ProxyRunProject.h" />
     <ClInclude Include="Server\Handlers\ProxyRunProjectHandler.h" />
     <ClInclude Include="Proxies\LinearGridProxyTrainer.h" />
     <ClInclude Include="Server\Handlers\ProxyCoefficientHandler.h" />
     <ClInclude Include="Server\Handlers\ProxyCoefficientSetHandler.h" />
     <ClInclude Include="Utils\StringSupport.h" />
+    <ClInclude Include="Server\Handlers\ProxyModelProjectHandler.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Statistics">

@@ -19,10 +19,11 @@
 // Stichting Deltares and remain full property of Stichting Deltares at all times.
 // All rights reserved.
 //
-using System;
 using Deltares.Probabilistic.Logging;
 using Deltares.Probabilistic.Proxies;
+using Deltares.Probabilistic.Proxies2;
 using Deltares.Probabilistic.Utils;
+using System;
 
 namespace Deltares.Probabilistic.Reliability
 {
@@ -31,6 +32,7 @@ namespace Deltares.Probabilistic.Reliability
         private int id;
         private readonly RunProject runProject;
         private readonly ProxySettings proxySettings;
+        private ProxyCoefficientSet proxyCoefficients = null;
 
         public ProxyRunProject(RunProject runProject, ProxySettings proxySettings)
         {
@@ -58,15 +60,28 @@ namespace Deltares.Probabilistic.Reliability
             GC.SuppressFinalize(this);
         }
 
-        public double ZTolerance
-        {
-            get => Interface.GetValue(id, "z_tolerance");
-            set => Interface.SetValue(id, "z_tolerance", value);
-        }
-
         public RunProject RunProject => runProject;
 
         public ProxySettings ProxySettings => proxySettings;
+
+        public ProxyCoefficientSet ProxyCoefficients
+        {
+            get
+            {
+                if (proxyCoefficients == null)
+                {
+                    int coefficientSetId = Interface.GetIdValue(id, "proxy_coefficients");
+                    proxyCoefficients = ObjectFactory.GetObject<ProxyCoefficientSet>(coefficientSetId);
+                }
+
+                return proxyCoefficients;
+            }
+            set
+            {
+                Interface.SetIntValue(id, "proxy_coefficients", value?.GetId() ?? 0);
+                proxyCoefficients = value;
+            }
+        }
 
         public Evaluation Evaluation => runProject.Realization;
 

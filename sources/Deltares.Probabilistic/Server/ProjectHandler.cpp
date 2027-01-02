@@ -81,14 +81,16 @@ namespace Deltares::Server
 
         proxyCoefficientSetHandler.proxyCoefficientHandler = &proxyCoefficientHandler;
 
+        proxyModelProjectHandler.proxySettingsHandler = &proxySettingsHandler;
+        proxyModelProjectHandler.proxyCoefficientSetHandler = &proxyCoefficientSetHandler;
+
         proxyReliabilityProjectHandler.reliabilityProjectHandler = &reliabilityHandlers.reliabilityProjectHandler;
-        proxyReliabilityProjectHandler.proxySettingsHandler = &proxySettingsHandler;
-        proxyReliabilityProjectHandler.proxyCoefficientSetHandler = &proxyCoefficientSetHandler;
         proxyReliabilityProjectHandler.designPointHandler = &reliabilityHandlers.designPointHandler;
+        proxyReliabilityProjectHandler.SetBaseHandler(&proxyModelProjectHandler);
 
         proxyRunProjectHandler.runProjectHandler = &statisticsHandlers.runProjectHandler;
-        proxyRunProjectHandler.proxySettingsHandler = &proxySettingsHandler;
         proxyRunProjectHandler.evaluationHandler = &modelHandlers.evaluationHandler;
+        proxyRunProjectHandler.SetBaseHandler(&proxyModelProjectHandler);
 
         Register(&uncertaintyResultHandler);
         Register(&sensitivityResultHandler);

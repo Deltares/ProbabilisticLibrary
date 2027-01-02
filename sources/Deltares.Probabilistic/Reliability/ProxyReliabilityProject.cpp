@@ -39,11 +39,14 @@ namespace Deltares::Reliability
         reliabilityProject->designPoint = nullptr;
         reliabilityProject->modelRuns = 0;
 
-        const double trainingDirection = proxySettings->GetQualitativeValue(proxySettings->Direction);
-
-        if (proxySettings->NumberOfRuns < 1 || !std::isfinite(trainingDirection) || trainingDirection == proxySettings->GetQualitativeValue(Proxies::QualitativeValue::Medium))
+        if (!proxySettings->isValid())
         {
             throw ProbabilisticLibraryException("Invalid proxy iteration or training settings.");
+        }
+
+        if (!reliabilityProject->isValid())
+        {
+            throw ProbabilisticLibraryException("Invalid reliability project settings.");
         }
 
         auto converter = std::make_shared<Models::UConverter>(reliabilityProject->stochasts, reliabilityProject->correlation);
